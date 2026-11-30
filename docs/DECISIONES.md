@@ -1,0 +1,19 @@
+# DECISIONES VIGENTES (leer esto primero; manda sobre todo lo demás)
+Dueño: Gaston. Instrucción general (30-nov-2026): **hacer todo según el front aprobado** (`reference/Main.dc.html` + capturas). Relevar y adecuar el CMS y las tablas a ese front; dejar lista la estructura. Gaston no lee documentación larga: se informa en pocas líneas.
+
+## Regla de resolución de conflictos
+1. Front aprobado (prototipo + capturas) > 2. decisiones de abajo > 3. SPEC/CLAUDE/cms-alcance > 4. CMS v2 (solo guía de pantallas, nunca de contenido) > 5. ayuda-memoria.
+Si el front no define algo: aplicar el default de `plan-fase0-1.md` y registrarlo; preguntar solo si bloquea.
+
+## Decididas por Gaston
+- Banderas: SVG de set abierto (MIT; verificar licencia). Conservar las 12 SVG del prototipo.
+- Consentimiento: 2 casillas (privacidad obligatoria + marketing destildada), registradas en `consent_log`.
+- Hero: el carrusel NO se pausa nunca (ni hover, foco ni reduced-motion). Sin botón de pausa. Resto de animaciones sí respetan reduced-motion.
+- CTA hero: Conocé Tekiio→/quienes-somos · Explorá las localizaciones→/soluciones (fiscales) · Explorá nuestras soluciones→/soluciones (especializadas). «Capacitaciones» y «Blog» ocultos hasta tener destino.
+- Archivos para Gaston: siempre entregar como archivo clickeable en la barra lateral (ruta dentro del directorio de trabajo, nunca rutas largas).
+
+## Defaults aplicados (sin objeción)
+Carrusel industrias = 8 · mp4 locales en el hero · sin dirección/horarios/mapa en Contacto (campos sí en BD) · sin MFA · Servicios oculto (flag) · industria de casos = etiqueta libre + FK opcional · CSS del front se conserva (no migrar a componentes DS salvo test visual) · rutas `/{es|en|pt}/…` con patrón del CMS v2.
+
+## Dónde está cada cosa
+INVENTARIO (qué construir) `docs/INVENTARIO.md` · esquema `docs/supabase-schema.sql` · clases/DS `docs/ds-gaps.md` · conflictos `docs/contradicciones.md` · plan `docs/plan-fase0-1.md` · progreso `docs/PROGRESO.md`.

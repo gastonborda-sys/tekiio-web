@@ -1,0 +1,42 @@
+[
+ {
+  "sign": "+",
+  "v": 300,
+  "unit": "",
+  "label": "Casos de éxito",
+  "img": "/_blob/dea1eed2d4e591079fd43437a34aed58",
+  "pos": "30% 50%"
+ },
+ {
+  "sign": "",
+  "v": 93,
+  "unit": "%",
+  "label": "Tasa de permanencia",
+  "img": "/_blob/b64430ec738f873a41e023e8d55f208c",
+  "pos": "40% 50%"
+ },
+ {
+  "sign": "+",
+  "v": 82,
+  "unit": "%",
+  "label": "Cobertura en América Latina",
+  "img": "/_blob/6eae9423386e3019fa7fb468460a420f",
+  "pos": "60% 50%"
+ },
+ {
+  "sign": "",
+  "v": 9,
+  "unit": "",
+  "label": "Países con presencia local",
+  "img": "/_blob/162be0c1108d10f1b92ad04b3b1e64a8",
+  "pos": "40% 50%"
+ },
+ {
+  "sign": "+",
+  "v": 150,
+  "unit": "",
+  "label": "Talento humano",
+  "img": "/_blob/82684e293e01e713ef5809a94f583620",
+  "pos": "30% 50%"
+ }
+]

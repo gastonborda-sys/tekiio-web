@@ -1,0 +1,154 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Fotos": {
+      "files": {
+        "metrica-casos-de-exito.jpg": {
+          "name": "metrica-casos-de-exito.jpg",
+          "blob": "1077829f28af3f8f30dbc900a9a76143",
+          "size": 224752,
+          "type": "image/jpeg"
+        },
+        "metrica-tasa-de-permanencia.jpg": {
+          "name": "metrica-tasa-de-permanencia.jpg",
+          "blob": "54ad76c5f56d764f8f07448e561eb6f4",
+          "size": 176472,
+          "type": "image/jpeg"
+        },
+        "metrica-cobertura-latam.jpg": {
+          "name": "metrica-cobertura-latam.jpg",
+          "blob": "9d587f9888b8a7780fdc875ce81e46a6",
+          "size": 219683,
+          "type": "image/jpeg"
+        },
+        "metrica-paises-presencia.jpg": {
+          "name": "metrica-paises-presencia.jpg",
+          "blob": "783600a0483b6f341c7d14d172b26b6e",
+          "size": 298005,
+          "type": "image/jpeg"
+        },
+        "metrica-talento-humano.jpg": {
+          "name": "metrica-talento-humano.jpg",
+          "blob": "0dfdfa239f196e928377990bb310fb87",
+          "size": 144454,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Fotos",
+      "order": [
+        "metrica-casos-de-exito.jpg",
+        "metrica-tasa-de-permanencia.jpg",
+        "metrica-cobertura-latam.jpg",
+        "metrica-paises-presencia.jpg",
+        "metrica-talento-humano.jpg"
+      ]
+    },
+    "Iconos": {
+      "files": {},
+      "name": "Iconos",
+      "order": []
+    },
+    "Industrias": {
+      "files": {
+        "F37.png": {
+          "blob": "0d8d8ebc35e26ae5f756a5f27229f33d",
+          "name": "F37.png",
+          "sha256": "3224a2c994d20607961cf0a5d1e8b795f03a6a7340e15edb3ebb4a172a7eb81f",
+          "size": 1798022,
+          "type": "image/png"
+        },
+        "F38.png": {
+          "blob": "d1807a986d82baaa99bdf248862aecc4",
+          "name": "F38.png",
+          "sha256": "98c9c851fa300b70cee70bd5fda3c4488ddcd54fa5f32239ff7827efc06fc183",
+          "size": 2048801,
+          "type": "image/png"
+        },
+        "F39.png": {
+          "blob": "0348932c5dce87cf43ee9361a66eb297",
+          "name": "F39.png",
+          "sha256": "14c82a1a406897c3ea5681563542ef55de920b48b1bd6768e8944a888be42a59",
+          "size": 1932727,
+          "type": "image/png"
+        },
+        "F40.png": {
+          "blob": "eb5b132cb28912fa7f3014a3658b060f",
+          "name": "F40.png",
+          "sha256": "eabf228d3c5fc2e41bf2d4241fec3c2b306a6951d7b5e7b5b5b9860301529bd9",
+          "size": 1829236,
+          "type": "image/png"
+        },
+        "F41.png": {
+          "blob": "106e82a38e997b793266616a9c623f76",
+          "name": "F41.png",
+          "sha256": "c232059191e847472337efa845f897300d830e92c3bdd1dd6a23d8a49d1f2f52",
+          "size": 2176611,
+          "type": "image/png"
+        },
+        "F42.png": {
+          "blob": "3804804a4b25f5d28d7b9cb44d992bcf",
+          "name": "F42.png",
+          "sha256": "4c063fad8c0bc04bb426edb5ad241c92d60f1e98660c243e466e197035334157",
+          "size": 2099684,
+          "type": "image/png"
+        }
+      },
+      "name": "Industrias",
+      "order": []
+    },
+    "Other": {
+      "files": {},
+      "name": "Other",
+      "order": []
+    },
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    },
+    "png": {
+      "files": {},
+      "name": "png",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-06T17:55:04.724Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Other",
+    "notes",
+    "png",
+    "Fotos",
+    "Iconos",
+    "Industrias"
+  ],
+  "lastChange": {
+    "by": "Gaston",
+    "at": "2026-11-04T21:18:03Z",
+    "via": "chat",
+    "note": "Cinco fotos de métricas (Home y Quiénes somos) en Fotos"
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "global": "React",
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "TekiioDesignSystem_6d691f",
+  "sections": {},
+  "title": "Tekiio Design System"
+}

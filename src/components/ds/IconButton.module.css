@@ -1,0 +1,4 @@
+.ib{min-width:44px;min-height:44px;border-radius:var(--radius-pill);border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--duration-med) var(--ease-standard)}
+.ghost{background:transparent;color:var(--color-teal)}
+.solid{background:var(--color-cyan);color:var(--color-navy)}
+.outline{background:transparent;color:var(--color-teal);box-shadow:inset 0 0 0 1.5px var(--color-teal)}

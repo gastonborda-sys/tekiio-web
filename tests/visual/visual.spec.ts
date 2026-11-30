@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
+import fs from 'fs';
+
+const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
+const ROUTES: Record<string, string> = {            // vista -> ruta real (COMPLETAR)
+  home: '/es', soluciones: '/es/soluciones', industrias: '/es/industrias', casos: '/es/casos-de-exito',
+  'quienes-somos': '/es/quienes-somos', contacto: '/es/contacto', legal: '/es/legales',
+};
+const WIDTHS = [375, 768, 1440];
+const MAX_DIFF_RATIO = 0.08; // 8% de píxeles; ajustar con Gaston
+
+for (const [name, path] of Object.entries(ROUTES)) for (const w of WIDTHS) {
+  test(`${name} @${w}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 812 : w < 1000 ? 1024 : 900 }, reducedMotion: 'reduce' });
+    await ctx.addInitScript(() => localStorage.setItem('tk-cookies', JSON.stringify({ an: false, mk: false, t: 1 })));
+    const page = await ctx.newPage(); await page.goto(BASE + path); await page.waitForTimeout(1200);
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
+    const got = PNG.sync.read(await page.screenshot({ fullPage: true }));
+    const ref = await sharp(`reference/screens/${w}-${name}.webp`).png().toBuffer();
+    const exp = PNG.sync.read(ref);
+    const h = Math.min(got.height, exp.height), diff = new PNG({ width: w, height: h });
+    const crop = (p: PNG) => { const o = new PNG({ width: w, height: h }); PNG.bitblt(p, o, 0, 0, w, h, 0, 0); return o; };
+    const n = pixelmatch(crop(got).data, crop(exp).data, diff.data, w, h, { threshold: 0.2 });
+    fs.mkdirSync('test-results/visual', { recursive: true });
+    fs.writeFileSync(`test-results/visual/${name}-${w}-diff.png`, PNG.sync.write(diff));
+    expect(Math.abs(got.height - exp.height) / exp.height, 'alto de página').toBeLessThan(0.1);
+    expect(n / (w * h), 'píxeles distintos').toBeLessThan(MAX_DIFF_RATIO);
+  });
+}

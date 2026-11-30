@@ -1,0 +1,84 @@
+[
+ {
+  "id": "telcomnfe",
+  "logo": "/_blob/eaaf8009c8f5631871ebda29a48db8e8",
+  "lh": 30,
+  "img": "/_blob/272482d9ec5122b15b2077ad88511f70",
+  "name": "TelcomNFe",
+  "ind": "Servicios financieros",
+  "emp": 500,
+  "cty": "Brasil",
+  "sol": "Oracle NetSuite + integración TelcomNFe",
+  "kw": "facturacion electronica nfcom telecomunicaciones fiscal impuestos brasil integracion"
+ },
+ {
+  "id": "xtract",
+  "logo": "/_blob/95c54cb6d9afaf35553acf1825207f57",
+  "lh": 40,
+  "img": "/_blob/c7129d411f988fd0550ff0eb038ca98b",
+  "name": "Xtract",
+  "ind": "Servicios financieros",
+  "emp": 0,
+  "cty": "",
+  "sol": "Automatización de facturas de proveedores en NetSuite",
+  "kw": "cuentas a pagar facturas proveedores automatizacion xtract inteligencia artificial"
+ },
+ {
+  "id": "tecnoaccion",
+  "img": "/_blob/c7129d411f988fd0550ff0eb038ca98b",
+  "name": "Tecno Acción",
+  "ind": "Tecnología",
+  "emp": 100,
+  "cty": "Argentina",
+  "sol": "Automatización de cuentas a pagar con Xtract en NetSuite",
+  "kw": "cuentas a pagar facturas proveedores xtract dagma tecnologia servicios it"
+ },
+ {
+  "id": "betwarrior",
+  "name": "BetWarrior",
+  "ind": "Startups",
+  "emp": 200,
+  "cty": "Argentina",
+  "sol": "Implementación de Oracle NetSuite + localización Argentina",
+  "kw": "implementacion localizacion argentina escalabilidad",
+  "img": "/_blob/e073e396d11c1b90fe1888adf2a4b62d",
+  "logo": "/_blob/4f7e01e9b02ab73d7c2e9dec9beaaf57",
+  "lh": 30
+ },
+ {
+  "id": "flybondi",
+  "logo": "/_blob/6116b652c7bb1f0522146e49b4e93847",
+  "lh": 44,
+  "img": "/_blob/859a770b18faba6b1d510b8db7426390",
+  "name": "Flybondi",
+  "ind": "Transporte y logística",
+  "emp": 1600,
+  "cty": "Argentina",
+  "sol": "NetSuite Financials Mid-Market + OneWorld + módulos avanzados",
+  "kw": "finanzas multisubsidiaria oneworld migracion aerolinea"
+ },
+ {
+  "id": "fch",
+  "logo": "/_blob/632115a2ec0d18351664418620d99c29",
+  "lh": 40,
+  "img": "/_blob/b5a918ea11b58259944e935be9333ac0",
+  "name": "Fundación Chile",
+  "ind": "Sin fines de lucro",
+  "emp": 0,
+  "cty": "Chile",
+  "sol": "Oracle NetSuite + localización Chile",
+  "kw": "localizacion chile implementacion"
+ },
+ {
+  "id": "payjoy",
+  "name": "PayJoy",
+  "ind": "Servicios financieros",
+  "emp": 0,
+  "cty": "América Latina",
+  "sol": "Oracle NetSuite + cumplimiento y localización para la expansión en 6 países de LATAM",
+  "kw": "expansion latam soporte gestionado",
+  "img": "/_blob/a051df7b77b8f2d944487f5827645049",
+  "logo": "/_blob/c80f59f9c8ddf2201323c717bc800a59",
+  "lh": 36
+ }
+]

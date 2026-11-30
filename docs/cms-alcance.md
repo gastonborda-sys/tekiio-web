@@ -1,0 +1,12 @@
+# Alcance CMS y decisiones cerradas (Gaston, nov-2026)
+- **Enfoque:** esquema de datos COMPLETO desde el día 1; pantallas del CMS por etapas.
+- **Stack:** Next.js (React/TS) + Supabase (Postgres, Auth, Storage, RLS) + Vercel + Git. Dos entornos: **Testing** (validar/presentar) y **Producción**, ambos gratis: dos proyectos Supabase free; cron diario (Supabase scheduled function o GitHub Action) para evitar la pausa por inactividad del de Testing. Vercel Hobby asumido por decisión del cliente.
+- **Auth:** email + contraseña, "Mantener sesión", recuperar contraseña por mail. **Sin MFA.** Roles: Admin + Editor + roles personalizados con matriz de permisos por módulo (como CMS v2).
+- **Editor:** un tipo de sección por bloque del front.
+- **Multimedia:** imágenes/SVG/PDF en Storage (límite free 1 GB); videos solo por URL (YouTube/Vimeo).
+- **Formularios:** módulo "Formularios de contacto" (uno por sección: Contacto, y a futuro Work with us en Quiénes somos). Motivos iniciales: los de `reference/data/reasons.json`. Cada motivo define destino: casillas fijas y/o BDR según país detectado por IP + copias (marketing@tekiio.com y Magdalena; sin BDR → solo esas). Editable desde CMS.
+- **País por IP:** header del hosting server-side.
+- **Etapa 1 UI CMS:** login, contenidos (páginas, soluciones, industrias, casos, recursos), editor de secciones, multimedia, SEO básico, leads (listado/detalle/CSV) y formulario con ruteo (ruteo/BDR por seed hasta tener pantalla).
+- **Etapa 2 UI CMS:** Navegación/footer, Idiomas, Cookies/analítica, Formularios y BDR, Usuarios y roles personalizados, Redirecciones 301, Analítica/Search Console (GA4 Data API), integración CRM.
+- **Contenido:** carrusel de industrias = 8 fichas; Servicios oculto y fuera del CMS; Tecno Acción se completa desde el CMS; BetWarrior y Flybondi cualitativos (sin cifras); métricas editables como recurso; videos de casos por URL opcional.
+- **Pendientes de datos del cliente:** BDR por país (ABM), logo/foto/país de Tecno Acción, validación de métricas/timeline, URLs 301 del sitio anterior.
