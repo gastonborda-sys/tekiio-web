@@ -1,0 +1,107 @@
+[
+ {
+  "id": "lg-priv",
+  "title": "Política de privacidad",
+  "updated": "Última actualización: noviembre de 2026",
+  "articles": [
+   {
+    "h": "1. Quiénes somos y alcance",
+    "html": "<p>Tekiio (en adelante, “Tekiio”, “nosotros”) es una compañía de tecnología empresarial que implementa y da soporte a soluciones Oracle NetSuite y servicios asociados en América Latina, España y Estados Unidos. Esta Política de privacidad explica cómo tratamos los datos personales de las personas que visitan este sitio web, nos contactan a través de sus formularios o interactúan con nuestros contenidos.</p><p>Tekiio es responsable del tratamiento de los datos personales descritos en este documento. Para cualquier consulta sobre el tratamiento de sus datos puede escribirnos a <a href=\"mailto:marketing@tekiio.com\">marketing@tekiio.com</a>.</p>"
+   },
+   {
+    "h": "2. Datos que recopilamos",
+    "html": "<p>Recopilamos únicamente los datos necesarios para los fines descritos en esta política:</p><ul><li><b>Datos que usted nos facilita</b>: nombre, apellido, empresa, país, correo electrónico, teléfono, motivo de contacto y el contenido del mensaje que decida enviarnos mediante el formulario de contacto.</li><li><b>Datos de navegación</b>: dirección IP, tipo de dispositivo y navegador, idioma, páginas visitadas, fecha y hora de acceso y país aproximado de ingreso, obtenidos mediante cookies y tecnologías similares según sus preferencias.</li><li><b>Datos de comunicación</b>: registro de las comunicaciones que mantenemos con usted a partir de su consulta.</li></ul>"
+   },
+   {
+    "h": "3. Para qué usamos sus datos",
+    "html": "<p>Tratamos los datos personales para las siguientes finalidades y con las bases que se indican:</p><ul><li>Responder consultas y solicitudes de información comercial, y derivarlas al equipo correspondiente de su país (base: su consentimiento y la gestión de su solicitud).</li><li>Contactarlo para evaluar sus necesidades y presentar nuestras soluciones, servicios y casos de éxito (base: interés legítimo y medidas precontractuales).</li><li>Enviarle novedades, invitaciones a capacitaciones y contenidos de Tekiio, cuando haya aceptado recibirlos; puede retirar su consentimiento en cualquier momento (base: consentimiento).</li><li>Medir y mejorar el funcionamiento, la seguridad y el contenido del sitio (base: interés legítimo o consentimiento, según el tipo de cookie).</li><li>Cumplir obligaciones legales y atender requerimientos de autoridades competentes (base: obligación legal).</li></ul>"
+   },
+   {
+    "h": "4. Con quién compartimos sus datos",
+    "html": "<p>No vendemos datos personales. Podemos compartirlos con:</p><ul><li>Las sociedades del grupo Tekiio y los equipos comerciales y de marketing de los países donde operamos, para atender su consulta.</li><li>Proveedores que nos prestan servicios (alojamiento del sitio, herramientas de correo, gestión de relaciones con clientes y analítica), que actúan siguiendo nuestras instrucciones y bajo obligaciones de confidencialidad y seguridad.</li><li>Autoridades públicas, cuando una norma aplicable o una resolución lo exija.</li></ul>"
+   },
+   {
+    "h": "5. Transferencias internacionales",
+    "html": "<p>Por la naturaleza regional de nuestra operación, sus datos pueden ser tratados en países distintos al suyo. En esos casos adoptamos medidas razonables para que reciban un nivel de protección adecuado, conforme a la normativa de protección de datos aplicable.</p>"
+   },
+   {
+    "h": "6. Conservación",
+    "html": "<p>Conservamos los datos mientras sean necesarios para las finalidades indicadas y durante los plazos exigidos por la ley. Las consultas comerciales se conservan mientras dure la relación o el interés comercial; cuando ya no sean necesarias, se eliminan o se anonimizan.</p>"
+   },
+   {
+    "h": "7. Sus derechos",
+    "html": "<p>Usted puede ejercer, en los términos de la normativa aplicable en su país, los derechos de acceso, rectificación, actualización, supresión, oposición, limitación del tratamiento, portabilidad y revocación del consentimiento.</p><p>Para ejercerlos, escríbanos a <a href=\"mailto:marketing@tekiio.com\">marketing@tekiio.com</a> indicando su nombre, país y el derecho que desea ejercer. También puede presentar un reclamo ante la autoridad de protección de datos de su país.</p>"
+   },
+   {
+    "h": "8. Seguridad",
+    "html": "<p>Aplicamos medidas técnicas y organizativas razonables para proteger los datos personales frente a accesos no autorizados, pérdida, alteración o divulgación, incluyendo conexiones cifradas y controles de acceso. Ningún sistema es completamente infalible, por lo que le recomendamos no incluir información sensible en sus mensajes.</p>"
+   },
+   {
+    "h": "9. Menores de edad",
+    "html": "<p>Este sitio está dirigido a profesionales y empresas. No recopilamos de manera intencional datos de menores de edad.</p>"
+   },
+   {
+    "h": "10. Enlaces a sitios de terceros",
+    "html": "<p>El sitio puede incluir enlaces a redes sociales y otros sitios externos. Tekiio no controla sus prácticas de privacidad; le recomendamos revisar las políticas de cada uno.</p>"
+   },
+   {
+    "h": "11. Cambios en esta política",
+    "html": "<p>Podemos actualizar esta política para reflejar cambios en nuestros servicios o en la normativa. Publicaremos la versión vigente en esta página, indicando la fecha de última actualización.</p>"
+   },
+   {
+    "h": "12. Contacto",
+    "html": "<p>Si tiene preguntas sobre esta política o sobre el tratamiento de sus datos personales, escríbanos a <a href=\"mailto:marketing@tekiio.com\">marketing@tekiio.com</a>.</p>"
+   }
+  ]
+ },
+ {
+  "id": "lg-cook",
+  "title": "Política de cookies",
+  "updated": "Última actualización: noviembre de 2026",
+  "articles": [
+   {
+    "h": "1. Qué son las cookies",
+    "html": "<p>Las cookies son pequeños archivos que se almacenan en su dispositivo cuando visita un sitio web. Permiten que el sitio funcione correctamente, recuerde sus preferencias y nos ayude a entender cómo se utiliza. Además de cookies, podemos usar tecnologías similares como almacenamiento local y etiquetas de seguimiento; en esta política las llamamos genéricamente “cookies”.</p>"
+   },
+   {
+    "h": "2. Qué cookies utilizamos",
+    "html": "<div class=\"lg-ck\"><div><span class=\"tag\">Siempre activas</span><h4>Esenciales</h4><p>Necesarias para que el sitio funcione: navegación, seguridad, idioma y el registro de sus preferencias de cookies. No pueden desactivarse.</p></div><div><span class=\"tag\">Opcionales</span><h4>Analíticas</h4><p>Nos ayudan a conocer cómo se usa el sitio (páginas visitadas, tiempo de permanencia, origen del tráfico) para mejorar su contenido y rendimiento. Los datos se analizan de forma agregada.</p></div><div><span class=\"tag\">Opcionales</span><h4>Marketing</h4><p>Permiten medir la eficacia de nuestras campañas y mostrarle contenidos de Tekiio más relevantes en otros sitios y plataformas.</p></div></div>"
+   },
+   {
+    "h": "3. Cómo administrar sus preferencias",
+    "html": "<p>Al ingresar por primera vez, le pedimos que acepte, rechace o configure las cookies opcionales. Puede cambiar su decisión en cualquier momento desde el enlace “Configurar cookies” del pie de página o con el botón siguiente.</p><p><button type=\"button\" class=\"lg-link\">Configurar cookies</button></p><p>También puede bloquear o eliminar cookies desde la configuración de su navegador; tenga en cuenta que desactivar las cookies esenciales puede afectar el funcionamiento del sitio.</p>"
+   },
+   {
+    "h": "4. Más información",
+    "html": "<p>El tratamiento de los datos personales obtenidos mediante cookies se rige por nuestra Política de privacidad. Para consultas sobre esta política escríbanos a <a href=\"mailto:marketing@tekiio.com\">marketing@tekiio.com</a>.</p>"
+   }
+  ]
+ },
+ {
+  "id": "lg-acc",
+  "title": "Declaración de accesibilidad",
+  "updated": "Última actualización: noviembre de 2026",
+  "articles": [
+   {
+    "h": "1. Nuestro compromiso",
+    "html": "<p>Tekiio trabaja para que su sitio web pueda ser utilizado por la mayor cantidad de personas posible, incluidas las personas con discapacidad, y toma como referencia las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA.</p>"
+   },
+   {
+    "h": "2. Medidas adoptadas",
+    "html": "<p>Estructura semántica de encabezados y regiones, navegación completa por teclado con foco visible, textos alternativos en imágenes informativas, contraste de color suficiente, formularios con etiquetas y mensajes de error claros, y animaciones que se reducen o desactivan cuando el dispositivo tiene activada la preferencia de movimiento reducido.</p>"
+   },
+   {
+    "h": "3. Compatibilidad",
+    "html": "<p>El sitio está diseñado para funcionar en las versiones vigentes de los navegadores más usados, en computadoras, tabletas y teléfonos, y con tecnologías de apoyo habituales como lectores de pantalla y ampliadores.</p>"
+   },
+   {
+    "h": "4. Limitaciones conocidas",
+    "html": "<p>Algunos contenidos de terceros, como videos o mapas incrustados, pueden no cumplir todos los criterios de accesibilidad. Seguimos mejorando el sitio de forma continua.</p>"
+   },
+   {
+    "h": "5. Comentarios y contacto",
+    "html": "<p>Si encontrás una barrera de accesibilidad o necesitás acceder a un contenido en otro formato, escribinos a marketing@tekiio.com indicando la página y el problema detectado. Te responderemos a la brevedad.</p>"
+   }
+  ]
+ }
+]

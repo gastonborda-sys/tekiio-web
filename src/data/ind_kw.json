@@ -1,0 +1,13 @@
+{
+ "Fintech": "pagos tarjetas banca finanzas",
+ "Logística": "distribucion transporte envios camion flota",
+ "E-commerce": "tienda online marketplace carrito ventas",
+ "Servicios": "profesionales consultoria empresas de servicios",
+ "Agricultura": "agro campo cultivos agroindustria",
+ "Tecnología": "software startups it saas",
+ "Educación": "universidades colegios institutos formacion",
+ "Manufactura": "fabrica produccion industria planta",
+ "Retail": "comercio tiendas sucursales ventas minoristas",
+ "Hospitality": "hoteles restaurantes turismo hospitalidad",
+ "Telecomunicaciones": "telefonia antenas conectividad redes telecom"
+}

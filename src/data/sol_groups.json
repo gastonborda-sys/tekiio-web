@@ -1,0 +1,16 @@
+[
+ {
+  "id": "fiscal",
+  "label": "Localizaciones fiscales LATAM",
+  "short": "Localizaciones fiscales",
+  "title": "Cada país tiene sus requisitos. Tu sistema tiene que contemplarlos.",
+  "text": "Adaptamos NetSuite a los procesos fiscales de cada mercado mediante localizaciones que incorporan configuraciones, automatizaciones y flujos específicos por país."
+ },
+ {
+  "id": "esp",
+  "label": "Soluciones especializadas",
+  "short": "Soluciones especializadas",
+  "title": "Una plataforma, soluciones a la medida de tu operación.",
+  "text": "Implementamos y adaptamos Oracle NetSuite y la extendemos con soluciones propias, conectores y desarrollos que responden a procesos específicos de cada negocio."
+ }
+]

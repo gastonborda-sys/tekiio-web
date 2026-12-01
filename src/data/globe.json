@@ -1,0 +1,58 @@
+[
+ [
+  "AR",
+  "Argentina",
+  "Buenos Aires",
+  -39,
+  -65
+ ],
+ [
+  "UY",
+  "Uruguay",
+  "Montevideo",
+  -32.5,
+  -55.8
+ ],
+ [
+  "BR",
+  "Brasil",
+  "São Paulo",
+  -23.5,
+  -46.6
+ ],
+ [
+  "CL",
+  "Chile",
+  "Santiago de Chile",
+  -33.4,
+  -71
+ ],
+ [
+  "CO",
+  "Colombia",
+  "Bogotá",
+  4.7,
+  -74.1
+ ],
+ [
+  "MX",
+  "México",
+  "Ciudad de México",
+  19.4,
+  -99.1
+ ],
+ [
+  "US",
+  "Estados Unidos",
+  "Miami, FL",
+  26,
+  -80.2
+ ],
+ [
+  "ES",
+  "España",
+  "Madrid",
+  40.4,
+  -3.7
+ ]
+]

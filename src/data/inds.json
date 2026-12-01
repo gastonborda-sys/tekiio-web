@@ -1,0 +1,57 @@
+[
+ {
+  "label": "Fintech",
+  "icon": "/_blob/dc3ba67bfd118aa4b290ae67190df0f2",
+  "img": "/_blob/3c395fc5c949e57d70bcc7b99c255d3b"
+ },
+ {
+  "label": "Logística",
+  "icon": "/_blob/7fcaea5269bd1c9fd4ceb5de4227a457",
+  "img": "/_blob/2ced1a0934a103402be955ff895a8078"
+ },
+ {
+  "label": "E-commerce",
+  "icon": "/_blob/db06c8f14244858a5cbec2f92bcf0f54",
+  "img": "/_blob/f10b0cad9f15b47ba19ac74cc7fb4add"
+ },
+ {
+  "label": "Servicios",
+  "icon": "/_blob/1e6c4bccdc3e1b7105936aba347c9380",
+  "img": "/_blob/1086b1461bd4ce6823bd25ef0c53e45e"
+ },
+ {
+  "label": "Agricultura",
+  "icon": "/_blob/c4d763deca9850fc6ebc7e0d7a12d815",
+  "img": "/_blob/c6ffd5066a11624dab0eec0f58137965"
+ },
+ {
+  "label": "Tecnología",
+  "icon": "/_blob/e8c8e332696050d41cf109eede3cdc43",
+  "img": "/_blob/2e1bb7d59559096886e72031e15c2f3e"
+ },
+ {
+  "label": "Educación",
+  "icon": "/_blob/a515b5cec4240e1f2c789437bfb4e603",
+  "img": "/_blob/1d6f3ebe61d9a66afb1c02ad2319378e"
+ },
+ {
+  "label": "Manufactura",
+  "icon": "/_blob/b9192a77ac4e4004d2177f8887dbf43f",
+  "img": "/_blob/c3ea7038c7a3d368518aafae4ef3fc5c"
+ },
+ {
+  "label": "Retail",
+  "icon": "/_blob/cfe694eaeec7ca7ce1ef780c00144325",
+  "img": "/_blob/a972d4f86b08d3b7e4508fa08b4ceb4b"
+ },
+ {
+  "label": "Hospitality",
+  "icon": "/_blob/8cf6c3b4e7a0a4f34e956ef183647397",
+  "img": "/_blob/d565ef3a15de17541bc638717d79faa8"
+ },
+ {
+  "label": "Telecomunicaciones",
+  "icon": "/_blob/874e89a783bace658b22f2091e78f200",
+  "img": "/_blob/4660843739f86bb9f47e8144f67a75ba"
+ }
+]
