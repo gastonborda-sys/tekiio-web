@@ -27,7 +27,7 @@ type F = { name: string; last: string; company: string; email: string; phone: st
 const EMPTY: F = { name: '', last: '', company: '', email: '', phone: '', reason: '', msg: '', priv: false, mkt: false };
 export function ContactForm({ lang, countries: C, reasons }: { lang: string; countries: SiteData['countries']; reasons: string[] }) {
   const { name, dialOf, filter } = useMemo(() => makeHelpers(C), [C]);
-  const size = useBtnSize(); const [f, setF] = useState<F>(EMPTY); const [errs, setErrs] = useState<Record<string, string>>({}); const [sent, setSent] = useState(false);
+  const size = useBtnSize(); const [f, setF] = useState<F>(EMPTY); const [sending, setSending] = useState(false); const [sendErr, setSendErr] = useState(''); const [hp, setHp] = useState(''); const [errs, setErrs] = useState<Record<string, string>>({}); const [sent, setSent] = useState(false);
   const [cIso, setCIso] = useState(''); const [cText, setCText] = useState(''); const [cOpen, setCOpen] = useState(false); const [cSel, setCSel] = useState(0); const [cTouched, setCTouched] = useState(false); const [cChanges, setCChanges] = useState(0);
   const [pIso, setPIso] = useState(''); const [pOpen, setPOpen] = useState(false); const [pQ, setPQ] = useState(''); const [pSel, setPSel] = useState(0); const [pManual, setPManual] = useState(false);
   const cbox = useRef<HTMLDivElement>(null); const pbox = useRef<HTMLDivElement>(null);
@@ -58,8 +58,13 @@ export function ContactForm({ lang, countries: C, reasons }: { lang: string; cou
     if (f.phone.trim() && !/^[0-9 ()\-.]{6,20}$/.test(f.phone.trim())) er.phone = T.badPhone;
     if (!f.priv) er.priv = 'Aceptá la Política de privacidad para continuar.'; // copy derivado de D-3
     if (Object.keys(er).length) { setErrs(er); const first = ['name', 'last', 'company', 'country', 'email', 'phone', 'reason', 'priv'].find((k) => er[k]); setTimeout(() => document.getElementById(first === 'priv' ? 'ct-priv' : 'ct-' + first)?.focus(), 0); return; }
-    const lead = { form: 'contact', firstName: f.name.trim(), lastName: f.last.trim(), company: f.company.trim(), email: f.email.trim(), country: name(cIso), countryIso: cIso, phone: f.phone.trim() ? `+${dialOf(pIso) ?? ''} ${f.phone.trim()}` : '', interest: f.reason, msg: f.msg.trim(), consentReply: f.priv, consentMarketing: f.mkt, lang, landing: '/contacto' };
-    console.info('[Tekiio] lead (Fase 1, no se envía):', lead); setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+    const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].map((k) => [k, new URLSearchParams(location.search).get(k) ?? '']).filter((x) => x[1]));
+    const payload = { firstName: f.name.trim(), lastName: f.last.trim(), company: f.company.trim(), email: f.email.trim(), countryIso: cIso, phoneDial: String(dialOf(pIso) ?? ''), phone: f.phone.trim(), reason: f.reason, message: f.msg.trim(), consentReply: f.priv, consentMarketing: f.mkt, lang, landing: location.pathname, utm, website: hp };
+    setSending(true); setSendErr('');
+    fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(async (r) => { if (r.ok) { setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } else setSendErr(r.status === 429 ? 'Recibimos varias consultas desde tu conexión. Probá de nuevo en un rato.' : 'No pudimos enviar tu consulta. Probá de nuevo.'); })
+      .catch(() => setSendErr('No pudimos enviar tu consulta. Probá de nuevo.')).finally(() => setSending(false)); // copy de error derivado
+    return;
   };
   const reset = () => { setSent(false); setErrs({}); setF(EMPTY); };
   const err = (k: string) => (errs[k] ? 'err' : '');
@@ -112,7 +117,9 @@ export function ContactForm({ lang, countries: C, reasons }: { lang: string; cou
             <label className="ct-chk" style={{ marginTop: 12 }}><input id="ct-mkt" type="checkbox" checked={f.mkt} onChange={(e) => set('mkt', e.target.checked)} /><Tick /><span>{T.mkt}</span></label>
           </div>
         </div>
-        <div className="ct-send"><div className="ds-btn"><Button size={size} onClick={() => submit()}>{T.send}</Button></div></div>
+        <input type="text" name="website" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+        {sendErr && <p className="ct-e" role="alert">{sendErr}</p>}
+        <div className="ct-send"><div className="ds-btn"><Button size={size} loading={sending} onClick={() => submit()}>{T.send}</Button></div></div>
       </form>
     </>
   );

@@ -13,3 +13,10 @@ Después: Redeploy. Sin las variables el sitio sigue funcionando con la semilla 
 - `scripts/seed.mjs` regenera `supabase/seed.sql` desde `src/data/*.json`.
 - Imágenes: `media_assets.storage_path` apunta a `/img/…` del propio sitio; pasan a Supabase Storage cuando exista el CMS de multimedia.
 - Copy fijo de cada página (títulos de secciones, CTAs, textos de formulario) sigue en el código; pasa a `page_sections` al construir el editor del CMS.
+
+## Leads (Fase 4) — variables de entorno del servidor (Vercel, solo Production)
+- `SUPABASE_SERVICE_ROLE_KEY` — clave **secret** de `tekiio.web` (NUNCA con prefijo NEXT_PUBLIC). Sin ella `/api/leads` responde 503.
+- `RESEND_API_KEY` + `LEADS_FROM` (remitente de un dominio verificado) — email a BDR/marketing/Magdalena. Sin ellas el lead se guarda y la entrega queda `pending` en `lead_deliveries`.
+- `TURNSTILE_SECRET_KEY` (+ `NEXT_PUBLIC_TURNSTILE_SITE_KEY`) — captcha, opcional hasta decidir proveedor.
+- `IP_HASH_SALT` — texto aleatorio largo para hashear IPs.
+Flujo: valida → honeypot → captcha → rate limit (5/hora/IP) → guarda lead + consent_log → rutea (BDR del país o marketing + Magdalena) → email → registra entrega.
