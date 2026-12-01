@@ -5,25 +5,22 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ds/Button';
 import { useBtnSize } from '@/lib/hooks';
 import { img } from '@/lib/content';
-import { iconOf } from '@/lib/cases';
-import { SOL_ITEMS, type SolItem } from '@/lib/solutions';
-import groups from '@/data/sol_groups.json';
-import detail from '@/data/sol_detail.json';
-import steps from '@/data/steps.json';
-import pnp from '@/data/pnp.json';
+import { iconUrl } from '@/lib/content';
+import type { SolItem, SolDetail, SiteData } from '@/lib/data/types';
 import flags from '@/data/flags_svg.json';
-type Det = { kicker: string; title: string; desc: string; demo?: boolean; valueTitle?: string; valueText?: string; cardsTitle?: string; cards?: { ic: string; t: string; d?: string; chips?: string[] }[]; flow?: { title: string; nodes: string[]; note?: string } | null; blocks?: { title: string; items: string[] }[] };
-const DET = detail as unknown as Record<string, Det>; const FL = flags as Record<string, string>;
+export type SolutionsData = Pick<SiteData, 'solGroups' | 'solItems' | 'solDetail' | 'steps' | 'pnp' | 'icons'>;
+const FL = flags as Record<string, string>;
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 const iconSrc = (it: SolItem) => (it.iso && FL[it.iso] ? FL[it.iso]! : img(it.icon));
 const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-export function SolutionsView({ lang, initialId }: { lang: string; initialId: string }) {
+export function SolutionsView({ lang, initialId, data }: { lang: string; initialId: string; data: SolutionsData }) {
+  const { solGroups: groups, solItems: SOL_ITEMS, solDetail: DET, steps, pnp, icons } = data; const iconOf = (k: string) => iconUrl(icons, k);
   const router = useRouter(); const size = useBtnSize();
   const first = SOL_ITEMS.find((s) => s.id === initialId) ?? SOL_ITEMS[0]!;
   const [tab, setTab] = useState(first.g); const [sel, setSel] = useState(first.id); const booted = useRef(false);
   // `?g=esp` (CTA del hero) se lee en el cliente: useSearchParams obligaba a renderizar toda la vista solo en el navegador (sin HTML prerenderizado)
   useEffect(() => { if (booted.current) return; booted.current = true; if (new URLSearchParams(location.search).get('g') === 'esp' && initialId === 'fiscal-ar') { setTab(1); setSel(SOL_ITEMS.find((s) => s.g === 1)!.id); } }, [initialId]);
-  const items = SOL_ITEMS.filter((s) => s.g === tab); const it = SOL_ITEMS.find((s) => s.id === sel) ?? items[0]!; const det = DET[it.id]; const grp = groups[tab]!; const grpOf = groups[it.g]!;
+  const items = SOL_ITEMS.filter((s) => s.g === tab); const it = SOL_ITEMS.find((s) => s.id === sel) ?? items[0]!; const det: SolDetail | undefined = DET[it.id]; const grp = groups[tab]!; const grpOf = groups[it.g]!;
   const contact = () => router.push(`/${lang}/contacto`);
   const scrollTo = (id: string, always = true) => setTimeout(() => { const el = document.getElementById(id); if (el && (always || window.innerWidth < 1024)) el.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' }); }, 80);
   const pick = (id: string) => { setSel(id); scrollTo(DET[id] ? 'sol-fic' : 'sol-pv'); };
@@ -81,7 +78,7 @@ export function SolutionsView({ lang, initialId }: { lang: string; initialId: st
               {det.cards.map((c, k) => (<li key={c.t} className="fc" style={d(k * 70)}><span className="ic"><img src={iconOf(c.ic)} alt="" aria-hidden="true" /></span><b>{c.t}</b>{c.d && <span className="d">{c.d}</span>}{!!c.chips?.length && <span className="chs">{c.chips.map((h) => <span key={h} className="ch">{h}</span>)}</span>}</li>))}
             </ul></div>)}
             {det.flow && (<div className="sl-fic-c"><h3>{det.flow.title}</h3><ol className="fl-r">{det.flow.nodes.map((n, k) => (<li key={n}><span className="nn">{k + 1}</span>{n}</li>))}</ol>{det.flow.note && <p className="sd-note">{det.flow.note}</p>}</div>)}
-            <div className="sl-fic-c"><h3>Cómo trabajamos</h3><ol className="stp">{(steps as [string, string, string][]).map((x, k) => (<li key={x[1]} style={d(k * 80)}><span className="n">{`0${k + 1}`}</span><span className="ic"><img src={iconOf(x[0])} alt="" aria-hidden="true" /></span><b>{x[1]}</b><span className="d">{x[2]}</span></li>))}</ol></div>
+            <div className="sl-fic-c"><h3>Cómo trabajamos</h3><ol className="stp">{steps.map((x, k) => (<li key={x[1]} style={d(k * 80)}><span className="n">{`0${k + 1}`}</span><span className="ic"><img src={iconOf(x[0])} alt="" aria-hidden="true" /></span><b>{x[1]}</b><span className="d">{x[2]}</span></li>))}</ol></div>
           </div>
         )}
       </div>
@@ -92,7 +89,7 @@ export function SolutionsView({ lang, initialId }: { lang: string; initialId: st
             <p data-rv style={d(140)}>Los conectores preconstruidos vinculan el ERP con plataformas de comercio electrónico, sistemas de punto de venta y otras herramientas de negocio. Las SuiteApps amplían las capacidades de NetSuite con funcionalidades específicas, como las localizaciones fiscales de Tekiio. Ambas se configuran y validan según los procesos de tu empresa.</p></div>
         </div>
         <h3 data-rv style={d(0)}>Beneficios</h3>
-        <ul className="pnp-g">{(pnp as [string, string, string][]).map((b, k) => (<li key={b[1]} className="pnp-c" data-rv style={d(k * 80)}><span className="ic"><img src={iconOf(b[0])} alt="" aria-hidden="true" /></span><b>{b[1]}</b><span className="d">{b[2]}</span></li>))}</ul>
+        <ul className="pnp-g">{pnp.map((b, k) => (<li key={b[1]} className="pnp-c" data-rv style={d(k * 80)}><span className="ic"><img src={iconOf(b[0])} alt="" aria-hidden="true" /></span><b>{b[1]}</b><span className="d">{b[2]}</span></li>))}</ul>
         <div className="ds-btn" data-rv style={d(200)}><Button size={size} onClick={() => { setTab(1); setSel('ns-conect'); window.scrollTo(0, 0); }}>Explorá nuestras integraciones y SuiteApps</Button></div>
       </div></section>
       <div className="sl-fin"><div className="sl-fin-in">

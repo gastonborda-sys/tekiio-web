@@ -2,21 +2,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LANGS, isLang } from '@/lib/i18n';
-import { img } from '@/lib/content';
-import { CASES, CASE_DET, caseBySlug, caseImage, caseSlug, iconOf } from '@/lib/cases';
+import { img, iconUrl } from '@/lib/content';
+import { getSiteData } from '@/lib/data';
+import { caseBySlug, caseImage, caseSlug } from '@/lib/cases';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { MoreCases } from '@/components/cases/MoreCases';
 import type { CSSProperties } from 'react';
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
-export function generateStaticParams() { return LANGS.flatMap((l) => CASES.map((c) => ({ lang: l.code, slug: caseSlug(c) }))); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const c = caseBySlug((await params).slug); return { title: c ? `${c.name} · Caso de éxito` : 'Caso de éxito' }; }
+export async function generateStaticParams() { const { cases } = await getSiteData(); return LANGS.flatMap((l) => cases.map((c) => ({ lang: l.code, slug: caseSlug(c) }))); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const c = caseBySlug((await getSiteData()).cases, (await params).slug); return { title: c ? `${c.name} · Caso de éxito` : 'Caso de éxito' }; }
 // ref: Main.dc.html:L1623-L1660 (K5–K11) · captura *-caso-ficha (Flybondi)
 export default async function Caso({ params }: { params: Promise<{ lang: string; slug: string }> }) {
-  const { lang, slug } = await params; const c = caseBySlug(slug); if (!isLang(lang) || !c) notFound();
-  const det = CASE_DET[c.id]; const kpi = [['banca', 'Industria', c.ind], c.emp ? ['clientes', 'Empresa', `+${c.emp} empleados`] : null, c.cty ? ['logi', 'País / región', c.cty] : null, ['apps', 'Solución', c.sol]].filter(Boolean) as [string, string, string][];
+  const { lang, slug } = await params; const data = await getSiteData(); const c = caseBySlug(data.cases, slug); if (!isLang(lang) || !c) notFound();
+  const iconOf = (k: string) => iconUrl(data.icons, k); const det = data.caseDet[c.id]; const kpi = [['banca', 'Industria', c.ind], c.emp ? ['clientes', 'Empresa', `+${c.emp} empleados`] : null, c.cty ? ['logi', 'País / región', c.cty] : null, ['apps', 'Solución', c.sol]].filter(Boolean) as [string, string, string][];
   return (
     <section id="cdw" className="cdw pg" aria-labelledby="cdw-t">
-      <div className="hx cx-hero"><img src={img(caseImage(c))} alt="" aria-hidden="true" /><div className="ct-in">
+      <div className="hx cx-hero"><img src={img(caseImage(data, c))} alt="" aria-hidden="true" /><div className="ct-in">
         <Link className="cx-back" href={`/${lang}/casos-de-exito`}><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M10 5l-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Casos de éxito</Link>
         <p className="ct-eb" data-rv style={d(0)}><i aria-hidden="true" /><span>Caso de éxito</span></p>
         <h1 id="cdw-t" data-rv="sweep" style={d(80)}><span>{c.name}</span></h1>
@@ -27,7 +28,7 @@ export default async function Caso({ params }: { params: Promise<{ lang: string;
         <div className="cx-intro">
           {det?.intro && <p>{det.intro}</p>}
           {!det && <p className="cx-pend">La ficha completa de este caso está en preparación.</p>}
-          <div className="cx-banner" aria-hidden="true"><img className="bg" src={img(caseImage(c))} alt="" />{c.logo ? <img className="lg" src={img(c.logo)} alt="" /> : <span>{c.name}</span>}</div>
+          <div className="cx-banner" aria-hidden="true"><img className="bg" src={img(caseImage(data, c))} alt="" />{c.logo ? <img className="lg" src={img(c.logo)} alt="" /> : <span>{c.name}</span>}</div>
         </div>
         {det?.blocks.map((b, i) => (
           <div key={i} className={`cx-b ${i % 2 ? 'alt' : ''}`}><h2>{b.h}</h2>{b.t && <p>{b.t}</p>}
@@ -35,7 +36,7 @@ export default async function Caso({ params }: { params: Promise<{ lang: string;
         ))}
         {det?.res && <div className="cx-res"><small>Resultado</small><p>{det.res}</p></div>}
       </div>
-      <MoreCases lang={lang} items={CASES.filter((x) => x.id !== c.id)} />
+      <MoreCases lang={lang} items={data.cases.filter((x) => x.id !== c.id)} />
       <CtaBand lang={lang} b={det?.cta ?? '¿Tu empresa enfrenta un desafío similar?'} text="Contanos tu necesidad y armamos la solución para tu operación." />
     </section>
   );

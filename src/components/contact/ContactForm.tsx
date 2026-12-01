@@ -6,23 +6,27 @@ import Link from 'next/link';
 import { Button } from '@/components/ds/Button';
 import { useBtnSize } from '@/lib/hooks';
 import { Flag } from './Flag';
-import countries from '@/data/countries.json';
 import tzc from '@/data/tzc.json';
-import reasons from '@/data/reasons.json';
 import contact from '@/data/contact_t.json';
-const T = contact.es; const C = countries as [string, string, number][]; const TZ = tzc as Record<string, string>;
+import type { SiteData } from '@/lib/data/types';
+const T = contact.es; const TZ = tzc as Record<string, string>;
 const cNorm = (x: string) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const name = (iso: string) => C.find((c) => c[0] === iso)?.[1] ?? ''; const dialOf = (iso: string) => C.find((c) => c[0] === iso)?.[2];
-function filter(q: string) {
-  const n = cNorm(q).replace(/^\+/, ''); if (!n) return C; const a: typeof C = [], b: typeof C = [];
-  C.forEach((c) => { const nm = cNorm(c[1]); if (nm.startsWith(n) || String(c[2]).startsWith(n) || c[0].toLowerCase() === n) a.push(c); else if (nm.includes(n) || cNorm(c[0]) === n) b.push(c); });
-  return a.concat(b);
-}
+type Country = SiteData['countries'][number];
+const makeHelpers = (C: Country[]) => {
+  const name = (iso: string) => C.find((c) => c[0] === iso)?.[1] ?? ''; const dialOf = (iso: string) => C.find((c) => c[0] === iso)?.[2];
+  function filter(q: string) {
+    const n = cNorm(q).replace(/^\+/, ''); if (!n) return C; const a: Country[] = [], b: Country[] = [];
+    C.forEach((c) => { const nm = cNorm(c[1]); if (nm.startsWith(n) || String(c[2]).startsWith(n) || c[0].toLowerCase() === n) a.push(c); else if (nm.includes(n) || cNorm(c[0]) === n) b.push(c); });
+    return a.concat(b);
+  }
+  return { name, dialOf, filter };
+};
 const Chev = ({ s = 20 }: { s?: number }) => (<svg className="chev" width={s} height={s} viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
 const Tick = () => (<span className="bx" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>);
 type F = { name: string; last: string; company: string; email: string; phone: string; reason: string; msg: string; priv: boolean; mkt: boolean };
 const EMPTY: F = { name: '', last: '', company: '', email: '', phone: '', reason: '', msg: '', priv: false, mkt: false };
-export function ContactForm({ lang }: { lang: string }) {
+export function ContactForm({ lang, countries: C, reasons }: { lang: string; countries: SiteData['countries']; reasons: string[] }) {
+  const { name, dialOf, filter } = useMemo(() => makeHelpers(C), [C]);
   const size = useBtnSize(); const [f, setF] = useState<F>(EMPTY); const [errs, setErrs] = useState<Record<string, string>>({}); const [sent, setSent] = useState(false);
   const [cIso, setCIso] = useState(''); const [cText, setCText] = useState(''); const [cOpen, setCOpen] = useState(false); const [cSel, setCSel] = useState(0); const [cTouched, setCTouched] = useState(false); const [cChanges, setCChanges] = useState(0);
   const [pIso, setPIso] = useState(''); const [pOpen, setPOpen] = useState(false); const [pQ, setPQ] = useState(''); const [pSel, setPSel] = useState(0); const [pManual, setPManual] = useState(false);
@@ -37,12 +41,12 @@ export function ContactForm({ lang }: { lang: string }) {
     document.addEventListener('click', h); return () => document.removeEventListener('click', h);
   }, [cOpen, pOpen, cIso]);
   useEffect(() => { if (cOpen || pOpen) setTimeout(() => document.querySelector('.ct-pop.open .ct-o.sel')?.scrollIntoView({ block: 'nearest' }), 0); }, [cOpen, pOpen, cSel, pSel]);
-  const cList = useMemo(() => (cOpen ? filter(cIso && cText === name(cIso) ? '' : cText) : []), [cOpen, cIso, cText]);
-  const pList = useMemo(() => (pOpen ? filter(pQ) : []), [pOpen, pQ]);
+  const cList = useMemo(() => (cOpen ? filter(cIso && cText === name(cIso) ? '' : cText) : []), [cOpen, cIso, cText, filter, name]);
+  const pList = useMemo(() => (pOpen ? filter(pQ) : []), [pOpen, pQ, filter]);
   const set = <K extends keyof F>(k: K, v: F[K]) => { setF((s) => ({ ...s, [k]: v })); setErrs((e) => ({ ...e, [k]: '' })); };
   const pickCountry = (iso: string) => { const changed = iso !== cIso; setCIso(iso); setCText(name(iso)); setCOpen(false); setCTouched(true); setErrs((e) => ({ ...e, country: '' })); if (changed) { const n = cChanges + 1; setCChanges(n); if (n === 1 && !pManual) setPIso(iso); } };
   const pickDial = (iso: string) => { setPIso(iso); setPManual(true); setPOpen(false); setPQ(''); document.getElementById('ct-phone')?.focus(); };
-  const comboKey = (e: KeyboardEvent, list: typeof C, sel: number, setSel: (n: number) => void, pick: (iso: string) => void, close: () => void) => {
+  const comboKey = (e: KeyboardEvent, list: Country[], sel: number, setSel: (n: number) => void, pick: (iso: string) => void, close: () => void) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setSel(Math.min(list.length - 1, sel + 1)); } else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(Math.max(0, sel - 1)); }
     else if (e.key === 'Enter') { if (list[sel]) { e.preventDefault(); pick(list[sel]![0]); } } else if (e.key === 'Escape') { e.preventDefault(); close(); }
   };
@@ -101,7 +105,7 @@ export function ContactForm({ lang }: { lang: string }) {
               </div>
             </div>{errMsg('phone')}</div>
           <div className="ct-f full"><label className="ct-l" htmlFor="ct-reason">{T.fReason} <em aria-hidden="true">*</em></label>
-            <select id="ct-reason" className={`ct-i ${err('reason')}`} value={f.reason} onChange={(e) => set('reason', e.target.value)}><option value="">{T.fReasonPh}</option>{(reasons as string[]).map((r) => <option key={r} value={r}>{r}</option>)}</select>{errMsg('reason')}</div>
+            <select id="ct-reason" className={`ct-i ${err('reason')}`} value={f.reason} onChange={(e) => set('reason', e.target.value)}><option value="">{T.fReasonPh}</option>{reasons.map((r) => <option key={r} value={r}>{r}</option>)}</select>{errMsg('reason')}</div>
           <div className="ct-f full"><label className="ct-l" htmlFor="ct-msg">{T.fMsg}</label><textarea id="ct-msg" className="ct-i" placeholder={T.fMsgPh} value={f.msg} onChange={(e) => set('msg', e.target.value)} /></div>
           <div className="ct-f full">
             <label className="ct-chk"><input id="ct-priv" type="checkbox" checked={f.priv} onChange={(e) => set('priv', e.target.checked)} /><Tick /><span>Acepto la <Link href={`/${lang}/legales#lg-priv`} target="_blank">Política de privacidad</Link>. <em aria-hidden="true">*</em></span></label>{errMsg('priv')}

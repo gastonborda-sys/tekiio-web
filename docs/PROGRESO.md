@@ -15,3 +15,9 @@
 - [x] D-3: casilla de privacidad obligatoria + marketing destildada (copy derivado: «Acepto la Política de privacidad», error «Aceptá la Política de privacidad para continuar.»)
 - [ ] Pendiente Fase 1: a11y (axe), reduced-motion, revisión de textos EN/PT (caen a ES), hreflang/metadata (Fase 5)
 - Conocido: `<img>` en vez de next/image (el CSS del prototipo lo requiere) → optimizar en Fase 5; `react-hooks/set-state-in-effect` en warning (sincronización con APIs del navegador)
+
+## Fase 2 — Datos (en curso)
+- [x] Migración 002 + `supabase/seed.sql` (31 tablas, 115 assets, 20 soluciones, 7 casos, 242 países…) verificados en Postgres 16 local, idempotentes
+- [x] Capa `getSiteData()` (Supabase REST + ISR 60 s, fallback local) y refactor de TODAS las vistas para leer de ella; paridad seed↔semilla testeada; 83 tests visuales verdes
+- [ ] Gaston: correr 002 + seed.sql en ambos Supabase y cargar variables en Vercel (docs/SUPABASE.md)
+- [ ] Verificar en vivo (Testing) tras cargar variables · cron anti-pausa (GitHub Action) · leads (Fase 4) · panel CMS (Fase 3)

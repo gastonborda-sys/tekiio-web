@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { IconButton } from '@/components/ds/IconButton';
 import { img } from '@/lib/content';
-import type { SolItem } from '@/lib/solutions';
+import type { SolItem } from '@/lib/data/types';
 const Chev = ({ d }: { d: string }) => (<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
 export function RelatedCarousel({ lang, items }: { lang: string; items: SolItem[] }) {
   const scroll = (d: number) => { const el = document.getElementById('rel-vp'); el?.scrollBy({ left: d * 280, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };

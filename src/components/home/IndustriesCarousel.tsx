@@ -7,13 +7,11 @@ import { Button } from '@/components/ds/Button';
 import { IconButton } from '@/components/ds/IconButton';
 import { useBtnSize } from '@/lib/hooks';
 import { img } from '@/lib/content';
-import { INDUSTRY_SLUGS } from '@/lib/slugs';
-import ind8 from '@/data/ind8.json';
-import inds from '@/data/inds.json';
+import type { SiteData } from '@/lib/data/types';
 const GAP = 12, EVERY = 4000; // ref: L2167-L2168
 const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
 const Chev = ({ d }: { d: string }) => (<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
-export function IndustriesCarousel({ lang }: { lang: string }) {
+export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; industries: SiteData['industries'] }) {
   const router = useRouter(); const size = useBtnSize(); const secRef = useRef<HTMLElement>(null); const vpRef = useRef<HTMLDivElement>(null);
   const [vw, setVw] = useState(1440); const [W, setW] = useState(0); const [ix, setIx] = useState(0); const [hold, setHold] = useState(false);
   const [inView, setInView] = useState(false); const [seen, setSeen] = useState(false); const [rm, setRm] = useState(false);
@@ -53,13 +51,13 @@ export function IndustriesCarousel({ lang }: { lang: string }) {
           onMouseEnter={() => mm('(hover: hover)') && setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}>
           <ul className="ind-list" aria-live={!rm && !hold ? 'off' : 'polite'} style={{ transform: `translateX(${-tx}px)` }}>
             {ind8.map((p, k) => {
-              const o = inds[p.k]!; const left = k * step; const visible = left >= tx - 2 && left + cw <= tx + Wd + 2;
+              const left = k * step; const visible = left >= tx - 2 && left + cw <= tx + Wd + 2;
               return (
                 <li key={p.label} style={{ width: cw }}>
-                  <Link className={`ind-c ${pre ? 'pre' : ''}`} href={`/${lang}/industrias/${INDUSTRY_SLUGS[k]}`} tabIndex={visible ? 0 : -1} style={d(k * 60)}>
-                    <img className="ind-img" src={img(o.img)} alt="" aria-hidden="true" />
+                  <Link className={`ind-c ${pre ? 'pre' : ''}`} href={`/${lang}/industrias/${p.slug}`} tabIndex={visible ? 0 : -1} style={d(k * 60)}>
+                    <img className="ind-img" src={img(p.img)} alt="" aria-hidden="true" />
                     <span className="ind-veil" aria-hidden="true" />
-                    <span className="ind-body"><span className="ind-disc" aria-hidden="true"><img src={img(o.icon)} alt="" width={42} height={42} /></span><span className="ind-t">{p.label}</span><i className="ind-raya" aria-hidden="true" /></span>
+                    <span className="ind-body"><span className="ind-disc" aria-hidden="true"><img src={img(p.icon)} alt="" width={42} height={42} /></span><span className="ind-t">{p.label}</span><i className="ind-raya" aria-hidden="true" /></span>
                   </Link>
                 </li>
               );

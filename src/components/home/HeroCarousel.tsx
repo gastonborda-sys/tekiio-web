@@ -6,13 +6,11 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ds/Button';
 import { useBtnSize } from '@/lib/hooks';
 import { img } from '@/lib/content';
-import hero from '@/data/hero.json';
-import videos from '@/data/videos.json';
+import type { SiteData } from '@/lib/data/types';
 import graph from '@/data/hero_graph.json';
 const INTERVAL = 5000; // ref: L2171
 const ARIA = ['propuesta global y local', 'localizaciones fiscales', 'integraciones y evolución'];
-const TARGET = ['/quienes-somos', '/soluciones', '/soluciones?g=esp']; // docs/DECISIONES.md (D-7)
-export function HeroCarousel({ lang }: { lang: string }) {
+export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['hero'] }) {
   const [i, setI] = useState(0); const size = useBtnSize(); const router = useRouter();
   const vids = useRef<(HTMLVideoElement | null)[]>([]); const touch = useRef<{ x: number; y: number } | null>(null);
   const go = useCallback((n: number) => setI(((n % 3) + 3) % 3), []);
@@ -30,14 +28,14 @@ export function HeroCarousel({ lang }: { lang: string }) {
           <article key={s.n} className={`slide ${k === i ? 'on' : ''} ${k === 2 ? 's3' : ''}`} role="group" aria-roledescription="slide" aria-label={`${s.n} de 3`}>
             <div className="media" style={{ '--pos': s.pos } as CSSProperties}>
               <img src={img(s.image)} alt="" aria-hidden="true" width={1280} height={480} fetchPriority={k === 0 ? 'high' : undefined} />
-              <video ref={(el) => { vids.current[k] = el; }} data-s={k} src={img(videos[k])} poster={img(s.image)} muted loop playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
+              <video ref={(el) => { vids.current[k] = el; }} data-s={k} src={img(s.video)} poster={img(s.image)} muted loop playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
             </div>
             {k === 2 && <div className="graph" aria-hidden="false" dangerouslySetInnerHTML={{ __html: graph.svg.replace(/\/_blob\/([0-9a-f]{32})/g, (_, h) => img(h)) }} />}
             <div className="copy"><div className="copy-in">
               <p className="eyebrow"><span>{s.eyebrow}</span><i className="dash" aria-hidden="true" /></p>
               <h2 className="t"><span className="t1">{s.t1}</span><span className="t2">{s.t2}</span></h2>
               <p className="lead">{s.lead}</p>
-              <div className="btns ds-btn"><Button size={size} onClick={() => router.push(`/${lang}${TARGET[k]}`)}>{s.cta}</Button></div>
+              <div className="btns ds-btn"><Button size={size} onClick={() => router.push(`/${lang}${s.target}`)}>{s.cta}</Button></div>
             </div></div>
           </article>
         ))}

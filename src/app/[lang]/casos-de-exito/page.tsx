@@ -5,14 +5,16 @@ import { img } from '@/lib/content';
 import { PageHero } from '@/components/layout/PageHero';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { CaseCatalog } from '@/components/cases/CaseCatalog';
+import { getSiteData } from '@/lib/data';
 export const metadata: Metadata = { title: 'Casos de éxito' };
 // ref: Main.dc.html:L1510-L1546 (K1–K4) · captura *-casos
 export default async function Casos({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params; if (!isLang(lang)) notFound();
+  const d = await getSiteData();
   return (
     <section id="csw" className="csw pg" aria-labelledby="csw-t">
       <PageHero id="csw-t" eyebrow="Casos de éxito" a="Resultados" b="que transforman" sub="Empresas reales. Desafíos reales. Explorá cómo resolvimos cada operación." image={img('/_blob/d313408a8614f8942d5280f9328f5f75')} />
-      <CaseCatalog lang={lang} />
+      <CaseCatalog lang={lang} cases={d.cases} sizes={d.settings.sizes} />
       <CtaBand lang={lang} a="¿Tu empresa enfrenta" b="un desafío similar?" text="Contanos qué necesitás y armamos la solución para tu operación." />
     </section>
   );
