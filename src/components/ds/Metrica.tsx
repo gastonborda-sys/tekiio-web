@@ -4,7 +4,7 @@ export function Metrica({ value, sign = '', unit = '', label, context, size = 12
   const C = size;
   return (
     <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: align === 'center' ? 'center' : 'flex-start' }}>
-      <p aria-label={`${sign ? 'Más de ' : ''}${value}${unit ? ' por ciento' : ''}${label ? ', ' + label : ''}`}
+      <p role="img" aria-label={`${sign ? 'Más de ' : ''}${value}${unit ? ' por ciento' : ''}${label ? ', ' + label : ''}`}
         style={{ margin: 0, display: 'flex', alignItems: 'flex-start', fontFamily: 'var(--font-figure)', fontWeight: 700, color: 'var(--color-ink-figure)', lineHeight: 1, whiteSpace: 'nowrap' }}>
         {sign && <span aria-hidden="true" style={{ fontSize: 0.81 * C, lineHeight: 1, color: 'var(--color-cyan)', marginRight: 0.03 * C }}>{sign}</span>}
         <span aria-hidden="true" style={{ fontSize: C, lineHeight: 1 }}>{value}</span>

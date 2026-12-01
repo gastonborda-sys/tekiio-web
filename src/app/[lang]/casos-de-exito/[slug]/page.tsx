@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LANGS, isLang } from '@/lib/i18n';
+import { pageMeta, crumbLd, SITE_URL } from '@/lib/seo';
 import { img, iconUrl } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { caseBySlug, caseImage, caseSlug } from '@/lib/cases';
@@ -10,7 +11,7 @@ import { MoreCases } from '@/components/cases/MoreCases';
 import type { CSSProperties } from 'react';
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export async function generateStaticParams() { const { cases } = await getSiteData(); return LANGS.flatMap((l) => cases.map((c) => ({ lang: l.code, slug: caseSlug(c) }))); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const c = caseBySlug((await getSiteData()).cases, (await params).slug); return { title: c ? `${c.name} · Caso de éxito` : 'Caso de éxito' }; }
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> { const { lang, slug } = await params; const c = caseBySlug((await getSiteData()).cases, slug); return pageMeta(lang, `/casos-de-exito/${slug}`, c ? `${c.name} · Caso de éxito` : 'Caso de éxito', c?.sol); }
 // ref: Main.dc.html:L1623-L1660 (K5–K11) · captura *-caso-ficha (Flybondi)
 export default async function Caso({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params; const data = await getSiteData(); const c = caseBySlug(data.cases, slug); if (!isLang(lang) || !c) notFound();
@@ -36,6 +37,7 @@ export default async function Caso({ params }: { params: Promise<{ lang: string;
         ))}
         {det?.res && <div className="cx-res"><small>Resultado</small><p>{det.res}</p></div>}
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([crumbLd([['Casos de éxito', `/${lang}/casos-de-exito`], [c.name, `/${lang}/casos-de-exito/${slug}`]]), { '@context': 'https://schema.org', '@type': 'Article', headline: `${c.name}: ${c.sol}`, description: det?.intro ?? c.sol, inLanguage: 'es', url: `${SITE_URL}/${lang}/casos-de-exito/${slug}`, publisher: { '@type': 'Organization', name: 'Tekiio' } }]) }} />
       <MoreCases lang={lang} items={data.cases.filter((x) => x.id !== c.id)} />
       <CtaBand lang={lang} b={det?.cta ?? '¿Tu empresa enfrenta un desafío similar?'} text="Contanos tu necesidad y armamos la solución para tu operación." />
     </section>

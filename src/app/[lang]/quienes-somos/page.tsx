@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { isLang } from '@/lib/i18n';
@@ -9,7 +10,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { Metrica } from '@/components/ds/Metrica';
 import flags from '@/data/flags_svg.json';
-export const metadata: Metadata = { title: 'Quiénes somos' };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { return pageMeta((await params).lang, '/quienes-somos', 'Quiénes somos', 'Hacemos que la tecnología empresarial compleja funcione de manera precisa, ágil y adaptada a cada organización.'); }
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 const FL = flags as Record<string, string>;
 const chips: [string, string][] = [['exp', 'Consultoría'], ['desarrollo', 'Implementación'], ['oper', 'Evolución']];

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { LANGS, isLang } from '@/lib/i18n';
+import { pageMeta, crumbLd } from '@/lib/seo';
 import { img } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { iconUrl } from '@/lib/content';
@@ -11,8 +12,8 @@ import { ContactButton } from '@/components/layout/ContactButton';
 import { RelatedCarousel } from '@/components/industries/RelatedCarousel';
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export async function generateStaticParams() { const { industries } = await getSiteData(); return LANGS.flatMap((l) => industries.map((x) => ({ lang: l.code, slug: x.slug }))); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params; const x = (await getSiteData()).industries.find((i) => i.slug === slug); return { title: x ? x.label : 'Industrias' };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+  const { lang, slug } = await params; const x = (await getSiteData()).industries.find((i) => i.slug === slug); return pageMeta(lang, `/industrias/${slug}`, x ? x.label : 'Industrias', x?.need);
 }
 // ref: Main.dc.html:L1458-L1508 (I3–I8) · captura *-industria-ficha (Logística)
 export default async function Industria({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -41,6 +42,7 @@ export default async function Industria({ params }: { params: Promise<{ lang: st
         </div>
         <RelatedCarousel lang={lang} items={rel} />
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd([['Industrias', `/${lang}/industrias`], [x.label, `/${lang}/industrias/${x.slug}`]])) }} />
       <CtaBand lang={lang} reverse b="Experiencia en distintas industrias." a="Conocimiento aplicado a tu operación." text="Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector." />
     </section>
   );

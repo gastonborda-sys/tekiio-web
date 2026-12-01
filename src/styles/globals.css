@@ -18,3 +18,8 @@ button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color
 .fl.big{background-size:cover;background-position:center}
 /* Enlace dentro de la casilla de privacidad (D-3): derivado de `.lg-art a` (Main.dc.html:L488) */
 .ct-chk a{color:var(--color-accent-strong);text-decoration:underline;text-underline-offset:3px}
+/* Contraste AA (decisión de Gaston, 1-dic: ajuste mínimo). Valores medidos con axe; ver docs/ds-gaps.md §6 */
+:root{--color-accent-text:#157683}
+.sl-pv .g,.g,.ct-info h3,.ct-globe h3,.ct-h3b,.lg-upd,.lg-link,.lg-art a,.sd-col h3,.sl-fic-c h3,.pnp-in h3,.ct-chk a{color:var(--color-accent-text)}
+.ftr-claim,.ftr-bot,.ftr-bot span,.ftr-off .city{color:#e4f6f8}
+.idt-c .n,.stp .n,.ab-dc .n{color:#7c8887}

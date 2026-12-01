@@ -21,3 +21,10 @@
 - [x] Capa `getSiteData()` (Supabase REST + ISR 60 s, fallback local) y refactor de TODAS las vistas para leer de ella; paridad seed↔semilla testeada; 83 tests visuales verdes
 - [ ] Gaston: correr 002 + seed.sql en ambos Supabase y cargar variables en Vercel (docs/SUPABASE.md)
 - [ ] Verificar en vivo (Testing) tras cargar variables · cron anti-pausa (GitHub Action) · leads (Fase 4) · panel CMS (Fase 3)
+
+## Cierre del front (1-dic)
+- [x] SEO: metadata + canonical + hreflang (solo ES) + OG, JSON-LD (Organization, WebSite, BreadcrumbList, Article en casos), sitemap, robots (noindex hasta `NEXT_PUBLIC_ALLOW_INDEXING=true`), `/llms.txt`, favicon, 404, headers de seguridad
+- [x] GA4/GTM con Consent Mode v2 (se activa con `NEXT_PUBLIC_GA_ID` o `NEXT_PUBLIC_GTM_ID`); eventos `generate_lead`, `cookie_consent`
+- [x] Accesibilidad: axe WCAG 2.2 AA sin violaciones serias/críticas en 10 rutas × 1440/375 (ajuste mínimo de contraste aprobado)
+- [x] 94 tests verdes (visual, layout, títulos, a11y)
+- Para el go-live (config, no código): Resend, Turnstile, GA4/GTM, dominio + `NEXT_PUBLIC_SITE_URL` + `NEXT_PUBLIC_ALLOW_INDEXING=true`, 301 del sitio anterior, textos EN/PT, validar cifras, BDR por país

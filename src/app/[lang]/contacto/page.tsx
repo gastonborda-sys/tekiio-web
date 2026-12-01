@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { isLang } from '@/lib/i18n';
@@ -9,7 +10,7 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { PresenceGlobe } from '@/components/contact/PresenceGlobe';
 import { SocialIcon } from '@/components/icons/Social';
 import contact from '@/data/contact_t.json';
-export const metadata: Metadata = { title: 'Contacto' };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { return pageMeta((await params).lang, '/contacto', 'Contacto', 'Conocé cómo podemos acompañar a tu organización en cada etapa de su evolución.'); }
 const T = contact.es; const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 // ref: Main.dc.html:L1278-L1356 (C1–C4) · captura *-contacto
 export default async function Contacto({ params }: { params: Promise<{ lang: string }> }) {

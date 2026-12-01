@@ -504,3 +504,6 @@ Indicios de funciones que existieron o se retiraron del prototipo. Los marcados 
 
 ## 5. Componentes React a crear en Fase 0 (base del DS)
 `Button`, `IconButton`, `Metrica` (reimplementados desde `reference/ds/bundle.js` + `design-system/components/*.jsx`), más `useReveal` (IntersectionObserver + `prefers-reduced-motion`), `Flag` (SVG), `Icon` (clave → SVG, fallback `apps`) y `Section`/`Container` (ancho completo, `max-width:1440px`). El resto de familias se construye en Fase 1 citando `// ref: Main.dc.html:L####` + captura.
+
+## 6. Ajustes de contraste AA (decisión de Gaston, 1-dic-2026)
+El diseño aprobado no cumple AA en textos chicos: se aplicó un ajuste mínimo en `src/styles/globals.css`: turquesa de texto `#1b98a6` → `#157683` (etiquetas h3, `.g`, `.lg-upd`, enlaces legales/privacidad), textos del pie → `#e4f6f8` (4,6:1 sobre `#627170`), números decorativos 01/02 → `#7c8887`. `Metrica`: `role="img"` en la cifra (aria-label no válido en `<p>`).

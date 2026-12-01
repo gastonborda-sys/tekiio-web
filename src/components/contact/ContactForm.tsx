@@ -64,7 +64,7 @@ export function ContactForm({ lang, countries: C, reasons }: { lang: string; cou
     if (TURNSTILE_SITE_KEY && !token) { setSendErr('Estamos verificando que no seas un robot. Probá de nuevo en unos segundos.'); return; } // copy derivado
     setSending(true); setSendErr('');
     fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(async (r) => { if (r.ok) { setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } else setSendErr(r.status === 429 ? 'Recibimos varias consultas desde tu conexión. Probá de nuevo en un rato.' : 'No pudimos enviar tu consulta. Probá de nuevo.'); })
+      .then(async (r) => { if (r.ok) { window.dispatchEvent(new Event('tk-lead')); setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } else setSendErr(r.status === 429 ? 'Recibimos varias consultas desde tu conexión. Probá de nuevo en un rato.' : 'No pudimos enviar tu consulta. Probá de nuevo.'); })
       .catch(() => setSendErr('No pudimos enviar tu consulta. Probá de nuevo.')).finally(() => { setSending(false); setToken(''); setTsReset((n) => n + 1); }); // copy de error derivado
     return;
   };

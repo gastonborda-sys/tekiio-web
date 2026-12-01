@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { isLang } from '@/lib/i18n';
 import { img } from '@/lib/content';
@@ -6,7 +7,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { CaseCatalog } from '@/components/cases/CaseCatalog';
 import { getSiteData } from '@/lib/data';
-export const metadata: Metadata = { title: 'Casos de éxito' };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { return pageMeta((await params).lang, '/casos-de-exito', 'Casos de éxito', 'Empresas reales. Desafíos reales. Explorá cómo resolvimos cada operación.'); }
 // ref: Main.dc.html:L1510-L1546 (K1–K4) · captura *-casos
 export default async function Casos({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params; if (!isLang(lang)) notFound();

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
@@ -7,7 +8,7 @@ import { img } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { PageHero } from '@/components/layout/PageHero';
 import { CtaBand } from '@/components/layout/CtaBand';
-export const metadata: Metadata = { title: 'Industrias' };
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { return pageMeta((await params).lang, '/industrias', 'Industrias', 'Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector.'); }
 // ref: Main.dc.html:L1448-L1509 (I1, I2, I8 lista) · captura *-industrias
 export default async function Industrias({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params; if (!isLang(lang)) notFound();
