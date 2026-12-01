@@ -20,3 +20,7 @@ INVENTARIO (qué construir) `docs/INVENTARIO.md` · esquema `docs/supabase-schem
 
 ## Copy derivado (no figura en el front aprobado; a validar con Gaston)
 - Formulario (D-3): «Acepto la Política de privacidad.» (obligatoria) · error «Aceptá la Política de privacidad para continuar.»
+
+## Flujo de ramas (1-dic-2026)
+Se trabaja SOLO sobre `main` (Producción, Supabase `tekiio.web`). Cuando Gaston esté conforme se crea Testing: rama `testing` desde `main`, Supabase `tekiio.web-testing` con schema + 002 + seed, y variables de Preview en Vercel. Hasta entonces la rama `testing` y el proyecto Supabase de Testing quedan sin uso.
+El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
