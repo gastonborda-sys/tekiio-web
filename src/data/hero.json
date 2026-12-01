@@ -1,0 +1,32 @@
+[
+ {
+  "n": 1,
+  "pos": "62% 50%",
+  "image": "fdbc858f74fed03dde1263d7f19c0036",
+  "eyebrow": "Go global. Act local.",
+  "t1": "Tecnología global.",
+  "t2": "Conocimiento de tu realidad.",
+  "lead": "Entendemos tu negocio, implementamos soluciones y conectamos tu operación. Un equipo con capacidad técnica y conocimiento técnico, multilingüe y global.",
+  "cta": "Conocé Tekiio"
+ },
+ {
+  "n": 2,
+  "pos": "78% 50%",
+  "image": "5a1ff77e64af1508959781986bbd33df",
+  "eyebrow": "Act local.",
+  "t1": "Operar globalmente",
+  "t2": "exige conocer cada país.",
+  "lead": "Impuestos, facturación electrónica y reportes locales: adaptamos NetSuite a los requerimientos fiscales de los mercados donde opera tu empresa.",
+  "cta": "Explorá las localizaciones"
+ },
+ {
+  "n": 3,
+  "pos": "60% 50%",
+  "image": "c4f4a45f5a634695aa4653bf36b91fa6",
+  "eyebrow": "Todo conectado.",
+  "t1": "Tu operación va",
+  "t2": "más allá del ERP.",
+  "lead": "Conectamos banca, e-commerce, logística y aplicaciones empresariales. Extendemos tu solución con integraciones, automatizaciones y desarrollos específicos.",
+  "cta": "Explorá nuestras soluciones"
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "eyebrow": "Soluciones Tekiio",
+ "eyebrowShort": "Soluciones",
+ "home": "Inicio",
+ "h1a": "Una base para gestionar.",
+ "h1b": "Soluciones para tu operación.",
+ "sub": "Combinamos Oracle NetSuite, localizaciones fiscales y soluciones especializadas para conectar los procesos de tu empresa y adaptarlos a los mercados donde trabajás.",
+ "cta": "Encontrá tu solución",
+ "talk": "Hablar con un experto",
+ "demo": "Solicitar una demo",
+ "see": "Ver ficha",
+ "tabsLabel": "Grupos de soluciones",
+ "soon": "Próximamente",
+ "soonLong": "Ficha en preparación",
+ "svcTitle": "La solución también necesita un equipo que la haga funcionar.",
+ "svcText": "Tekiio acompaña el diagnóstico, la implementación, la integración y la adopción. Después, sigue trabajando sobre las necesidades de tu operación.",
+ "svcCta": "Conocé nuestros servicios",
+ "finA": "Contanos",
+ "finB": "qué necesitás resolver.",
+ "relSvc": "Servicios asociados",
+ "others": "Otras soluciones del grupo",
+ "svcList": [
+  "Consultoría y diagnóstico",
+  "Licenciamiento e implementación",
+  "Desarrollo e integraciones",
+  "Soporte y evolución",
+  "Capacitación y gestión del cambio"
+ ],
+ "pending": "Contenido de trabajo: alcance, requisitos y capacidades por validar con Tekiio antes de publicar."
+}

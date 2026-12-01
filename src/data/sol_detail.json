@@ -1,0 +1,875 @@
+{
+ "fiscal-ar": {
+  "kicker": "Localizaciones fiscales · Argentina",
+  "title": "Localización fiscal de Argentina para Oracle NetSuite",
+  "desc": "Facturación electrónica ante ARCA, retenciones, percepciones y Libro IVA Digital desde NetSuite.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Argentina",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Facturación electrónica",
+    "d": "Certificá comprobantes locales y de exportación, con procesamiento masivo, y verificá comprobantes de compras.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Retenciones y percepciones",
+    "d": "Automatizá retenciones en compras y percepciones de IVA e Ingresos Brutos en ventas, con consulta de padrones de IIBB.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Reportes y operación local",
+    "d": "Generá el Libro IVA Digital y reportes nacionales, provinciales y municipales. Integrá la Guía de Transporte de ARBA y el tipo de cambio del Banco Nación.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Argentina?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-cl": {
+  "kicker": "Localizaciones fiscales · Chile",
+  "title": "Localización fiscal de Chile para Oracle NetSuite",
+  "desc": "Facturación electrónica, retenciones en compras y actualización automática del tipo de cambio.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Chile",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Comprobantes electrónicos",
+    "d": "Certificá boletas, facturas, notas de crédito y débito, comprobantes de exportación y guías mediante Facele.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Retenciones y reportes",
+    "d": "Automatizá retenciones en compras y generá el Balance de 8 Columnas, los libros de IVA y el detalle de retenciones.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Tipo de cambio",
+    "d": "Actualizá la cotización del dólar con datos del Banco Central de Chile.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Chile?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-ec": {
+  "kicker": "Localizaciones fiscales · Ecuador",
+  "title": "Localización fiscal de Ecuador para Oracle NetSuite",
+  "desc": "Comprobantes electrónicos, retenciones en compras y Anexo Transaccional Simplificado desde NetSuite.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Ecuador",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Facturación electrónica",
+    "d": "Certificá comprobantes locales y de exportación, facturas de reembolso y guías de remisión mediante Ecuanexus.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Retenciones en compras",
+    "d": "Automatizá el cálculo y consultá el detalle de las retenciones.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Reportes fiscales",
+    "d": "Generá el Anexo Transaccional Simplificado (ATS), los libros de IVA de compras y ventas, el Diario y el Mayor.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Ecuador?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-gt": {
+  "kicker": "Localizaciones fiscales · Guatemala",
+  "title": "Localización fiscal de Guatemala para Oracle NetSuite",
+  "desc": "Facturación electrónica, gestión del IVA y libros fiscales desde NetSuite.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Guatemala",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Impuestos en compras y ventas",
+    "d": "Aplicá la configuración local de IVA en las transacciones de compras y ventas.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Facturación electrónica y registro fiscal",
+    "d": "Gestioná la facturación electrónica y registrá y contabilizá comprobantes de compras y ventas con formularios locales. Centralizá los datos fiscales de clientes y proveedores.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Libros y reportes",
+    "d": "Generá los libros de IVA, el Diario, el Mayor, el Balance General y reportes de retenciones.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Guatemala?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-pa": {
+  "kicker": "Localizaciones fiscales · Panamá",
+  "title": "Localización fiscal de Panamá para Oracle NetSuite",
+  "desc": "Facturación electrónica, retenciones de ITBMS y anexos fiscales desde NetSuite.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Panamá",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Facturación electrónica",
+    "d": "Certificá facturas y notas de crédito o débito de ventas locales, además de comprobantes de exportación, mediante Hypernova.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "ITBMS",
+    "d": "Automatizá las retenciones en compras y generá el informe de presentación del impuesto.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Anexos fiscales",
+    "d": "Prepará los reportes de costos y gastos (72), ventas (90), ingresos exentos (93) y otros gastos (94).",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Panamá?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-py": {
+  "kicker": "Localizaciones fiscales · Paraguay",
+  "title": "Localización fiscal de Paraguay para Oracle NetSuite",
+  "desc": "Registro de comprobantes certificados, retenciones de IVA e INR y reportes fiscales locales.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Paraguay",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Comprobantes de venta",
+    "d": "Registrá y contabilizá facturas, notas de crédito y débito, y comprobantes de exportación. La solución admite formatos preimpresos locales.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Retenciones en compras",
+    "d": "Automatizá las retenciones de IVA y del Impuesto a la Renta de No Residentes (INR).",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Libros y reportes",
+    "d": "Generá libros de compras y ventas, el Balance General y el reporte de retenciones emitidas.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Paraguay?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "fiscal-uy": {
+  "kicker": "Localizaciones fiscales · Uruguay",
+  "title": "Localización fiscal de Uruguay para Oracle NetSuite",
+  "desc": "Facturación electrónica, e-Remitos, e-Cobranzas y e-Resguardos desde NetSuite.",
+  "demo": true,
+  "valueTitle": "Adaptá NetSuite a la normativa de cada país",
+  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "blocks": [
+   {
+    "title": "Qué cubre toda localización",
+    "items": [
+     "Gestión de impuestos: aplicá las reglas locales a compras y ventas, incluidas retenciones y percepciones según el país.",
+     "Comprobantes fiscales: emití, validá o registrá comprobantes según el circuito de cada mercado.",
+     "Libros y reportes: generá información contable e impositiva en los formatos previstos para cada localización."
+    ]
+   }
+  ],
+  "cardsTitle": "Qué incluye en Uruguay",
+  "cards": [
+   {
+    "ic": "fiscal",
+    "t": "Comprobantes electrónicos",
+    "d": "Certificá e-Tickets, e-Facturas, comprobantes de exportación, e-Remitos, e-Cobranzas y e-Resguardos mediante proveedores habilitados.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Retenciones y reportes",
+    "d": "Automatizá retenciones de IVA, IRAE, IRPF e IRNR en compras y generá el archivo TXT 2181 y el Balance de 4 Columnas.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Tipo de cambio",
+    "d": "Actualizá la cotización con datos del Banco Central del Uruguay.",
+    "chips": []
+   }
+  ],
+  "finA": "¿Operás",
+  "finB": "en Uruguay?",
+  "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
+ },
+ "ns-erp": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "ERP con Oracle NetSuite",
+  "desc": "Integrá finanzas, compras, inventarios y pedidos para gestionar la operación con información compartida.",
+  "demo": false,
+  "valueTitle": "Finanzas y operación sobre la misma información",
+  "valueText": "Integrá los procesos financieros y operativos en una sola plataforma. Los módulos incluidos se precisan en cada implementación.",
+  "cards": [
+   {
+    "ic": "banca",
+    "t": "Finanzas",
+    "d": "Información financiera integrada con la operación.",
+    "chips": []
+   },
+   {
+    "ic": "logi",
+    "t": "Compras",
+    "d": "Procesos de compra dentro de la misma plataforma.",
+    "chips": []
+   },
+   {
+    "ic": "wms",
+    "t": "Inventarios",
+    "d": "Existencias y movimientos disponibles para toda la operación.",
+    "chips": []
+   },
+   {
+    "ic": "oper",
+    "t": "Pedidos",
+    "d": "Pedidos conectados con inventario y gestión financiera.",
+    "chips": []
+   }
+  ],
+  "flow": {
+   "title": "Cómo circula la información",
+   "nodes": [
+    "Compras",
+    "Inventario",
+    "Pedidos",
+    "Facturación",
+    "Cobranzas",
+    "Contabilidad"
+   ],
+   "note": "Esquema ilustrativo: los módulos y el alcance se definen en cada implementación."
+  },
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-conta": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Software de contabilidad con Oracle NetSuite",
+  "desc": "Organizá registros contables, cuentas por cobrar y pagar, tesorería y cierre financiero.",
+  "demo": false,
+  "valueTitle": "Del registro al cierre, en un mismo lugar",
+  "valueText": "Capacidades de plataforma que se describen según el alcance de cada implementación.",
+  "cards": [
+   {
+    "ic": "banca",
+    "t": "Libro mayor",
+    "d": "Base de los registros contables de la empresa.",
+    "chips": []
+   },
+   {
+    "ic": "fiscal",
+    "t": "Cuentas por cobrar y pagar",
+    "d": "Seguimiento de lo que cobrás y de lo que pagás.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Tesorería y conciliaciones",
+    "d": "Control de la posición financiera y conciliación de movimientos.",
+    "chips": []
+   },
+   {
+    "ic": "oper",
+    "t": "Cierre y activos",
+    "d": "Cierre financiero y gestión de activos.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-global": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Gestión global del negocio con Oracle NetSuite",
+  "desc": "Coordiná subsidiarias, monedas y consolidación financiera con una visión de conjunto.",
+  "demo": false,
+  "valueTitle": "Varias entidades, una visión de conjunto",
+  "valueText": "Operá con múltiples entidades y monedas y consolidá la información en un solo lugar.",
+  "cards": [
+   {
+    "ic": "logi",
+    "t": "Múltiples entidades",
+    "d": "Subsidiarias dentro de una misma plataforma.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Múltiples monedas",
+    "d": "Operaciones en distintas monedas.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Consolidación",
+    "d": "Información consolidada para una visión global.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [
+   {
+    "title": "Importante",
+    "items": [
+     "La gestión global no reemplaza las adaptaciones fiscales locales: se complementa con las localizaciones fiscales de Tekiio."
+    ]
+   }
+  ],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-crm": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "CRM con Oracle NetSuite",
+  "desc": "Conectá la información comercial y de clientes a lo largo de su relación con la empresa.",
+  "demo": false,
+  "valueTitle": "Clientes y ventas con la misma información",
+  "valueText": "Seguimiento de clientes, oportunidades, ventas y atención, conectado con el resto de la operación.",
+  "cards": [
+   {
+    "ic": "clientes",
+    "t": "Clientes",
+    "d": "Información de cada cliente en un solo lugar.",
+    "chips": []
+   },
+   {
+    "ic": "crm",
+    "t": "Oportunidades",
+    "d": "Seguimiento del proceso comercial.",
+    "chips": []
+   },
+   {
+    "ic": "ecom",
+    "t": "Ventas",
+    "d": "Ventas relacionadas con pedidos y finanzas.",
+    "chips": []
+   },
+   {
+    "ic": "sop",
+    "t": "Atención",
+    "d": "Seguimiento de la relación con el cliente.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [
+   {
+    "title": "CRM nativo o externo",
+    "items": [
+     "Podés usar el CRM de NetSuite o integrarlo con un CRM externo, como Salesforce o HubSpot."
+    ]
+   }
+  ],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-rrhh": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Recursos Humanos con Oracle NetSuite",
+  "desc": "Vinculá la gestión de personas con la operación empresarial según los módulos y el alcance disponibles.",
+  "demo": false,
+  "valueTitle": "Personas y operación, conectadas",
+  "valueText": "La cobertura se define según los módulos y el alcance disponibles para cada caso.",
+  "cards": [
+   {
+    "ic": "clientes",
+    "t": "Gestión de personas",
+    "d": "Información de capital humano vinculada a la operación.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Alcance a medida",
+    "d": "Módulos y cobertura a validar según tu caso.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [
+   {
+    "title": "A tener en cuenta",
+    "items": [
+     "La cobertura de nómina local se evalúa en cada país: no se asume automática."
+    ]
+   }
+  ],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-psa": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Automatización de servicios profesionales",
+  "desc": "Coordiná proyectos, recursos, tiempos, gastos y facturación.",
+  "demo": false,
+  "valueTitle": "Del proyecto a la factura",
+  "valueText": "Una capacidad de plataforma para empresas que venden su tiempo y su conocimiento.",
+  "cards": [
+   {
+    "ic": "oper",
+    "t": "Proyectos",
+    "d": "Seguimiento de cada proyecto.",
+    "chips": []
+   },
+   {
+    "ic": "clientes",
+    "t": "Recursos",
+    "d": "Asignación de personas a proyectos.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Tiempos y gastos",
+    "d": "Registro de horas y gastos.",
+    "chips": []
+   },
+   {
+    "ic": "fiscal",
+    "t": "Facturación",
+    "d": "Facturación a partir de lo registrado.",
+    "chips": []
+   }
+  ],
+  "flow": {
+   "title": "Flujo de un proyecto",
+   "nodes": [
+    "Proyecto",
+    "Recursos",
+    "Tiempos y gastos",
+    "Facturación"
+   ],
+   "note": ""
+  },
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-conect": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Conectores para Oracle NetSuite",
+  "desc": "Sincronizá información entre NetSuite y aplicaciones externas mediante conectores adecuados al proceso.",
+  "demo": false,
+  "valueTitle": "NetSuite conectado con tu ecosistema",
+  "valueText": "Intercambiamos información entre NetSuite y sistemas externos con conectores del fabricante, propios o desarrollos a medida, según el proceso.",
+  "cards": [
+   {
+    "ic": "banca",
+    "t": "Banca y pagos",
+    "d": "",
+    "chips": [
+     "Mercado Pago",
+     "Santander",
+     "Itaú",
+     "Citibank"
+    ]
+   },
+   {
+    "ic": "crm",
+    "t": "CRM",
+    "d": "",
+    "chips": [
+     "Salesforce",
+     "HubSpot"
+    ]
+   },
+   {
+    "ic": "apps",
+    "t": "Aplicaciones empresariales",
+    "d": "",
+    "chips": [
+     "Opera",
+     "Simphony"
+    ]
+   },
+   {
+    "ic": "wms",
+    "t": "WMS",
+    "d": "",
+    "chips": [
+     "Mecalux",
+     "Infor"
+    ]
+   },
+   {
+    "ic": "ecom",
+    "t": "E-commerce y marketplaces",
+    "d": "",
+    "chips": [
+     "Shopify",
+     "VTEX",
+     "Mercado Libre"
+    ]
+   },
+   {
+    "ic": "fiscal",
+    "t": "Fiscal",
+    "d": "",
+    "chips": [
+     "AFIP",
+     "SII",
+     "DIAN"
+    ]
+   },
+   {
+    "ic": "logi",
+    "t": "Logística",
+    "d": "",
+    "chips": [
+     "Andreani",
+     "Envíopack",
+     "Moova"
+    ]
+   }
+  ],
+  "flow": null,
+  "blocks": [
+   {
+    "title": "Tipos de conector",
+    "items": [
+     "Conectores del fabricante.",
+     "Conectores propios de Tekiio.",
+     "Desarrollos a medida."
+    ]
+   }
+  ],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-comercio": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Comercio con Oracle NetSuite",
+  "desc": "Relacioná ventas, pedidos, inventario y gestión financiera en los canales contemplados por la solución.",
+  "demo": false,
+  "valueTitle": "Canales de venta con la operación detrás",
+  "valueText": "Conectá lo que se vende con lo que se tiene y con lo que se factura.",
+  "cards": [
+   {
+    "ic": "ecom",
+    "t": "Canales comerciales",
+    "d": "Ventas desde los canales contemplados.",
+    "chips": []
+   },
+   {
+    "ic": "oper",
+    "t": "Pedidos",
+    "d": "Pedidos integrados con la operación.",
+    "chips": []
+   },
+   {
+    "ic": "clientes",
+    "t": "Clientes",
+    "d": "Información de clientes compartida.",
+    "chips": []
+   },
+   {
+    "ic": "wms",
+    "t": "Inventario",
+    "d": "Existencias consistentes en todos los canales.",
+    "chips": []
+   }
+  ],
+  "flow": {
+   "title": "Del canal a las finanzas",
+   "nodes": [
+    "Canal de venta",
+    "Pedido",
+    "Inventario",
+    "Facturación",
+    "Finanzas"
+   ],
+   "note": "Esquema ilustrativo."
+  },
+  "blocks": [
+   {
+    "title": "Integraciones documentadas",
+    "items": [
+     "Shopify, VTEX y Mercado Libre."
+    ]
+   }
+  ],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-analitica": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Analítica e informes con Oracle NetSuite",
+  "desc": "Accedé a indicadores, reportes y análisis sobre información operativa y financiera.",
+  "demo": false,
+  "valueTitle": "Información para decidir",
+  "valueText": "Informes, paneles y búsquedas sobre los datos operativos y financieros de la plataforma.",
+  "cards": [
+   {
+    "ic": "calidad",
+    "t": "Informes",
+    "d": "Reportes sobre información operativa y financiera.",
+    "chips": []
+   },
+   {
+    "ic": "apps",
+    "t": "Paneles",
+    "d": "Vistas con la información clave.",
+    "chips": []
+   },
+   {
+    "ic": "crm",
+    "t": "Indicadores (KPI)",
+    "d": "Seguimiento de los números del negocio.",
+    "chips": []
+   },
+   {
+    "ic": "desarrollo",
+    "t": "Búsquedas y análisis",
+    "d": "Consultas sobre los datos de la plataforma.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-infra": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Infraestructura de Oracle NetSuite",
+  "desc": "Conocé la base tecnológica y las condiciones de operación de la plataforma.",
+  "demo": false,
+  "valueTitle": "La base sobre la que opera NetSuite",
+  "valueText": "Contexto de la plataforma: las condiciones de infraestructura son las del fabricante.",
+  "cards": [
+   {
+    "ic": "wms",
+    "t": "Cloud",
+    "d": "Plataforma que opera en la nube.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Seguridad",
+    "d": "Condiciones de seguridad del fabricante.",
+    "chips": []
+   },
+   {
+    "ic": "apps",
+    "t": "Disponibilidad",
+    "d": "Condiciones de operación de la plataforma.",
+    "chips": []
+   },
+   {
+    "ic": "banca",
+    "t": "Datos",
+    "d": "Información de la empresa en la plataforma.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-plataforma": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Plataforma NetSuite",
+  "desc": "Extendé y adaptá NetSuite con configuraciones, automatizaciones e integraciones.",
+  "demo": false,
+  "valueTitle": "SuiteCloud: la base para adaptar NetSuite",
+  "valueText": "Personalizamos, extendemos e integramos NetSuite según los procesos de cada empresa.",
+  "cards": [
+   {
+    "ic": "desarrollo",
+    "t": "Personalizar",
+    "d": "Configuraciones adaptadas a tu operación.",
+    "chips": []
+   },
+   {
+    "ic": "apps",
+    "t": "Extender",
+    "d": "Automatizaciones y capacidades adicionales.",
+    "chips": []
+   },
+   {
+    "ic": "logi",
+    "t": "Integrar",
+    "d": "Conexión con otros sistemas.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "ns-ia": {
+  "kicker": "Soluciones especializadas · Oracle NetSuite",
+  "title": "Inteligencia artificial en Oracle NetSuite",
+  "desc": "Explorá capacidades de IA pertinentes para tareas y procesos ya contemplados en NetSuite.",
+  "demo": false,
+  "valueTitle": "IA aplicada a procesos que ya tenés",
+  "valueText": "Capacidades de inteligencia artificial del fabricante. Evaluamos con vos cuáles aplican a tus procesos.",
+  "cards": [
+   {
+    "ic": "exp",
+    "t": "Capacidades del fabricante",
+    "d": "Funciones de IA de Oracle NetSuite.",
+    "chips": []
+   },
+   {
+    "ic": "calidad",
+    "t": "Evaluación de alcance",
+    "d": "Analizamos qué aplica a tu operación.",
+    "chips": []
+   }
+  ],
+  "flow": null,
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ },
+ "esp-sh": {
+  "kicker": "Soluciones especializadas · Producto Tekiio",
+  "title": "Suite Hospitality",
+  "desc": "Conectá Oracle NetSuite con los sistemas de Oracle Hospitality y Restaurant Suite para integrar información operativa y financiera de hoteles y restaurantes.",
+  "demo": true,
+  "valueTitle": "Operación hotelera y gastronómica dentro de NetSuite",
+  "valueText": "Una integración de Tekiio que consolida información administrativa y operativa. No es un POS propio ni reemplaza las funciones de los sistemas conectados.",
+  "cards": [
+   {
+    "ic": "apps",
+    "t": "Oracle Opera",
+    "d": "",
+    "chips": [
+     "Clientes",
+     "Reconocimiento de ingresos",
+     "Facturación y notas de crédito",
+     "Cuentas por cobrar (City Ledger)",
+     "Comisiones de agencias"
+    ]
+   },
+   {
+    "ic": "wms",
+    "t": "Micros / Simphony",
+    "d": "",
+    "chips": [
+     "Facturación y notas de crédito",
+     "Cobranzas",
+     "Múltiples medios de pago",
+     "Ventas por centro de ingresos",
+     "Descuentos y recargos"
+    ]
+   },
+   {
+    "ic": "logi",
+    "t": "Micros Inventory",
+    "d": "",
+    "chips": [
+     "Datos maestros",
+     "Artículos y proveedores",
+     "Compras",
+     "Transferencias y ajustes"
+    ]
+   }
+  ],
+  "blocks": [],
+  "finA": "Contanos",
+  "finB": "qué necesitás resolver."
+ }
+}

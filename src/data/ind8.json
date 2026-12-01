@@ -1,0 +1,176 @@
+[
+ {
+  "label": "Logística y distribución",
+  "k": 1,
+  "sub": "Visibilidad y coordinación de punta a punta en la distribución.",
+  "need": "Visibilidad de inventario y operación, pedidos, compras, clientes, finanzas y coordinación de distribución.",
+  "des": [
+   "Inventario y operación sin una vista única",
+   "Pedidos, compras y clientes en sistemas separados",
+   "Finanzas desconectadas de la distribución"
+  ],
+  "prop": [
+   "ERP para pedidos, compras, inventario y finanzas",
+   "Integraciones con los sistemas de la operación",
+   "Implementación y soporte continuo"
+  ],
+  "rel": [
+   "ns-erp",
+   "ns-conect",
+   "ns-crm",
+   "ns-analitica"
+  ]
+ },
+ {
+  "label": "Manufactura",
+  "k": 7,
+  "sub": "Planificación, abastecimiento y costos bajo control.",
+  "need": "Datos de producto, pedidos, planificación, abastecimiento, materiales, control de costos y órdenes de producción.",
+  "des": [
+   "Datos de producto y pedidos dispersos",
+   "Planificación y abastecimiento de materiales sin control",
+   "Costos y órdenes de producción difíciles de seguir"
+  ],
+  "prop": [
+   "Configuración de procesos de producción en el ERP",
+   "Control de costos y abastecimiento",
+   "Desarrollo e integración a medida"
+  ],
+  "rel": [
+   "ns-erp",
+   "ns-plataforma",
+   "ns-conect",
+   "ns-analitica"
+  ]
+ },
+ {
+  "label": "Retail y comercio",
+  "k": 8,
+  "sub": "Una operación multicanal con inventario y finanzas conectados.",
+  "need": "Operación multicanal, POS, ecommerce, pedidos, finanzas, clientes e inventario.",
+  "des": [
+   "Canales de venta desconectados",
+   "Inventario y pedidos sin información compartida",
+   "Clientes y finanzas en sistemas distintos"
+  ],
+  "prop": [
+   "Plataforma comercial integrada a la gestión financiera",
+   "Integración de POS y ecommerce",
+   "Acompañamiento operativo"
+  ],
+  "rel": [
+   "ns-comercio",
+   "ns-erp",
+   "ns-conect",
+   "ns-crm"
+  ]
+ },
+ {
+  "label": "Alimentos y bebidas",
+  "k": 4,
+  "sub": "Trazabilidad, abastecimiento y producción en una misma vista.",
+  "need": "Productos y recetas, demanda y abastecimiento, inventario, trazabilidad de lotes, retiradas y producción.",
+  "des": [
+   "Productos y recetas gestionados por separado",
+   "Trazabilidad de lotes y retiradas complejas",
+   "Demanda y abastecimiento difíciles de coordinar"
+  ],
+  "prop": [
+   "Capacidades de ERP pertinentes al sector",
+   "Adaptación de procesos de producción e inventario",
+   "Informes para seguir la operación"
+  ],
+  "rel": [
+   "ns-erp",
+   "ns-analitica",
+   "ns-conect"
+  ]
+ },
+ {
+  "label": "Servicios financieros y fintech",
+  "k": 0,
+  "sub": "Visibilidad financiera y operación global sobre una sola plataforma.",
+  "need": "Contabilidad, visibilidad financiera, presupuestos y previsión, ingresos, compras, informes y operación global.",
+  "des": [
+   "Visibilidad financiera fragmentada",
+   "Presupuestos y previsión poco ágiles",
+   "Operación en varios países y monedas"
+  ],
+  "prop": [
+   "ERP financiero y analítica",
+   "Localizaciones fiscales e integraciones",
+   "Soporte y evolución continua"
+  ],
+  "rel": [
+   "ns-conta",
+   "ns-global",
+   "ns-analitica",
+   "ns-erp"
+  ]
+ },
+ {
+  "label": "Tecnología, software y startups",
+  "k": 5,
+  "sub": "Una operación preparada para crecer y rendir cuentas.",
+  "need": "Crecimiento, visibilidad para inversores, información integrada y operación escalable.",
+  "des": [
+   "Crecimiento más rápido que los sistemas",
+   "Información dispersa para decidir y reportar",
+   "Operación difícil de escalar a nuevos mercados"
+  ],
+  "prop": [
+   "Implementación sobre plataforma cloud",
+   "Adaptación a tu modelo de negocio",
+   "Acompañamiento en la expansión"
+  ],
+  "rel": [
+   "ns-erp",
+   "ns-global",
+   "ns-plataforma",
+   "ns-analitica"
+  ]
+ },
+ {
+  "label": "Restaurantes y hospitalidad",
+  "k": 9,
+  "sub": "Múltiples ubicaciones y franquicias con información integrada.",
+  "need": "Múltiples ubicaciones, finanzas, compras, recetas e inventario, clientes, activos y franquicias.",
+  "des": [
+   "Varias ubicaciones con información separada",
+   "Compras, recetas e inventario sin consolidar",
+   "Finanzas y franquicias difíciles de seguir"
+  ],
+  "prop": [
+   "ERP e integración Hospitality en los flujos confirmados",
+   "Gestión de compras, recetas e inventario",
+   "Acompañamiento operativo"
+  ],
+  "rel": [
+   "esp-sh",
+   "ns-erp",
+   "ns-conect",
+   "ns-analitica"
+  ]
+ },
+ {
+  "label": "Salud",
+  "k": 3,
+  "sub": "Información por rol, finanzas y trazabilidad para tu organización.",
+  "need": "Información por rol, finanzas, presupuestos, entidades y ubicaciones, trazabilidad e inventario según organización.",
+  "des": [
+   "Información que no llega a cada rol",
+   "Finanzas y presupuestos por entidad y ubicación",
+   "Inventario y trazabilidad sin consolidar"
+  ],
+  "prop": [
+   "ERP y adaptación de procesos administrativos",
+   "Informes por entidad y ubicación",
+   "Soporte y evolución"
+  ],
+  "rel": [
+   "ns-erp",
+   "ns-conta",
+   "ns-analitica"
+  ]
+ }
+]

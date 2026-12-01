@@ -1,0 +1,58 @@
+'use client';
+// NOTA: el wrapper display:contents replica el host de x-import del prototipo (anula el selector `.mx>div>p:nth-of-type(2)` del CSS, como en las capturas).
+// ref: Main.dc.html:L1167-L1192 (métricas) · lógica startCount L2527, syncM L2502, mSize L2557 · captura *-home · DS: Metrica (+ efecto Paneles, Regla 13)
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Metrica } from '@/components/ds/Metrica';
+import { img } from '@/lib/content';
+import metrics from '@/data/metrics.json';
+const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
+export function MetricsPanels() {
+  const [sel, setSel] = useState(0); const [counts, setCounts] = useState(metrics.map(() => 0)); const [shown, setShown] = useState(metrics.map(() => false));
+  const [vw, setVw] = useState(1440); const [rm, setRm] = useState(false); const [hold, setHold] = useState(false); const [inView, setInView] = useState(false);
+  const started = useRef(metrics.map(() => false)); const barRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const f = () => setVw(window.innerWidth); f(); window.addEventListener('resize', f); const r = mm('(prefers-reduced-motion: reduce)'); setRm(r); if (r) setCounts(metrics.map((m) => m.v)); return () => window.removeEventListener('resize', f); }, []);
+  useEffect(() => {
+    const start = (k: number) => {
+      if (started.current[k]) return; started.current[k] = true; setShown((a) => a.map((x, j) => (j === k ? true : x)));
+      const target = metrics[k]!.v; if (mm('(prefers-reduced-motion: reduce)')) { setCounts((c) => c.map((x, j) => (j === k ? target : x))); return; }
+      const t0 = performance.now() + k * 120;
+      const step = (now: number) => { const t = Math.min(1, Math.max(0, (now - t0) / 1600)); const e = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); setCounts((c) => c.map((x, j) => (j === k ? (t >= 1 ? target : Math.round(target * e)) : x))); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { metrics.forEach((_, k) => start(k)); setInView(true); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { start(Number(e.target.id.replace('m-', ''))); io.unobserve(e.target); } }), { threshold: 0.6, rootMargin: '0px 0px -18% 0px' });
+    metrics.forEach((_, k) => { const el = document.getElementById('m-' + k); if (el) io.observe(el); });
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => setInView(e.isIntersecting)), { threshold: 0.2 }); if (barRef.current) io2.observe(barRef.current);
+    return () => { io.disconnect(); io2.disconnect(); };
+  }, []);
+  useEffect(() => { // el panel activo avanza solo cada 4 s; se frena con hover/foco y fuera de pantalla
+    if (rm || !shown.some(Boolean) || !inView || hold) return; const t = setTimeout(() => setSel((s) => (s + 1) % metrics.length), 4000); return () => clearTimeout(t);
+  }, [sel, rm, shown, inView, hold]);
+  const mSize = vw >= 1280 ? Math.round(Math.min(76, vw * 0.0528)) : 84;
+  const canHover = () => mm('(hover: hover)');
+  return (
+    <section className="metrics home-only" aria-labelledby="mt">
+      <div className="bar-in">
+        <h2 id="mt" className="sr-only">Tekiio en cifras</h2>
+        <div id="bar" className="bar" ref={barRef} onMouseEnter={() => canHover() && setHold(true)} onMouseLeave={() => setHold(false)}
+          onFocus={(e) => { try { if ((e.target as HTMLElement).matches(':focus-visible')) setHold(true); } catch {} }}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}>
+          {metrics.map((m, k) => (
+            <button key={k} id={`m-${k}`} className={`cell ${k === sel ? 'on' : ''}${!shown[k] && !rm ? ' pre' : ''}`} type="button" aria-pressed={k === sel}
+              style={{ '--c': `${mSize}px`, '--d': `${k * 90}ms` } as CSSProperties} onClick={() => setSel(k)} onMouseEnter={() => canHover() && setSel(k)} onFocus={() => setSel(k)}>
+              <img className="c-img" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} />
+              <span className="c-veil" aria-hidden="true" />
+              <span className="c-body">
+                <span className="sr-only">{m.sign}{m.v}{m.unit} {m.label}</span>
+                <span className="m-stack">
+                  <span className="m-sizer" aria-hidden="true"><span className="mx"><div style={{ display: 'contents' }}><Metrica sign={m.sign} value={String(m.v)} unit={m.unit} label={m.label} size={mSize} align="left" /></div></span></span>
+                  <span className="m-live" aria-hidden="true"><span className="mx"><div style={{ display: 'contents' }}><Metrica sign={m.sign} value={String(counts[k])} unit={m.unit} label={m.label} size={mSize} align="left" /></div></span></span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

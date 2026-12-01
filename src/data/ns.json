@@ -1,0 +1,75 @@
+[
+ [
+  "erp",
+  "ERP",
+  "oper",
+  "Integrá finanzas, compras, inventarios y pedidos para gestionar la operación con información compartida.",
+  true
+ ],
+ [
+  "conta",
+  "Software de contabilidad",
+  "banca",
+  "Organizá registros contables, cuentas por cobrar y pagar, tesorería y cierre financiero."
+ ],
+ [
+  "global",
+  "Gestión global del negocio",
+  "logi",
+  "Coordiná subsidiarias, monedas y consolidación financiera con una visión de conjunto."
+ ],
+ [
+  "crm",
+  "CRM",
+  "crm",
+  "Conectá la información comercial y de clientes a lo largo de su relación con la empresa."
+ ],
+ [
+  "rrhh",
+  "Recursos Humanos",
+  "clientes",
+  "Vinculá la gestión de personas con la operación empresarial según los módulos y el alcance disponibles."
+ ],
+ [
+  "psa",
+  "Automatización de servicios profesionales",
+  "fiscal",
+  "Coordiná proyectos, recursos, tiempos, gastos y facturación."
+ ],
+ [
+  "conect",
+  "Conectores",
+  "apps",
+  "Sincronizá información entre NetSuite y aplicaciones externas mediante conectores adecuados al proceso."
+ ],
+ [
+  "comercio",
+  "Comercio",
+  "ecom",
+  "Relacioná ventas, pedidos, inventario y gestión financiera en los canales contemplados por la solución."
+ ],
+ [
+  "analitica",
+  "Analítica e informes",
+  "calidad",
+  "Accedé a indicadores, reportes y análisis sobre información operativa y financiera."
+ ],
+ [
+  "infra",
+  "Infraestructura",
+  "wms",
+  "Conocé la base tecnológica y las condiciones de operación de la plataforma."
+ ],
+ [
+  "plataforma",
+  "Plataforma",
+  "desarrollo",
+  "Extendé y adaptá NetSuite con configuraciones, automatizaciones e integraciones."
+ ],
+ [
+  "ia",
+  "Inteligencia artificial",
+  "exp",
+  "Explorá capacidades de IA pertinentes para tareas y procesos ya contemplados en NetSuite."
+ ]
+]

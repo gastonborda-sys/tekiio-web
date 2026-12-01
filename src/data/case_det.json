@@ -1,0 +1,473 @@
+{
+ "telcomnfe": {
+  "intro": "Las telecomunicaciones en Brasil enfrentan un entorno tributario complejo, donde la factura electrónica NFCom (modelo 62) es obligatoria. Tekiio desarrolló la integración TelcomNFe para automatizar una facturación en cumplimiento.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "oper",
+      "Procesos manuales que consumen tiempo y recursos"
+     ],
+     [
+      "fiscal",
+      "Riesgo de errores e incumplimiento fiscal"
+     ],
+     [
+      "exp",
+      "Dificultad para escalar sin sobrecarga administrativa"
+     ]
+    ]
+   },
+   {
+    "h": "La solución",
+    "t": "Con la integración de TelcomNFe, las empresas emiten facturas fiscales específicas del sector directamente desde NetSuite.",
+    "items": [
+     [
+      "fiscal",
+      "Emisión automatizada de NFCom"
+     ],
+     [
+      "oper",
+      "Mayor eficiencia operativa"
+     ],
+     [
+      "calidad",
+      "Cumplimiento normativo"
+     ]
+    ]
+   },
+   {
+    "h": "¿A quién está dirigida?",
+    "items": [
+     [
+      "apps",
+      "Empresas de telecomunicaciones y proveedores de conectividad"
+     ],
+     [
+      "logi",
+      "Operadores regionales y empresas de servicios de datos"
+     ],
+     [
+      "clientes",
+      "Organizaciones que revenden o intermedian servicios de comunicación"
+     ]
+    ]
+   }
+  ],
+  "res": "Transformando desafíos fiscales en oportunidades: Tekiio identifica necesidades sectoriales, conecta soluciones especializadas dentro de NetSuite y entrega cumplimiento y eficiencia.",
+  "cta": "¿Tu empresa necesita optimizar la facturación fiscal en Brasil?"
+ },
+ "xtract": {
+  "intro": "Xtract es una solución de Tekiio, integrada con Oracle NetSuite, que automatiza la gestión de facturas de proveedores.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "oper",
+      "Carga manual de facturas en el ERP"
+     ],
+     [
+      "calidad",
+      "Demoras en las aprobaciones"
+     ],
+     [
+      "apps",
+      "Falta de visibilidad sobre el estado de cada factura"
+     ],
+     [
+      "logi",
+      "Dependencia de portales de proveedores, que generan fricción"
+     ],
+     [
+      "fiscal",
+      "Errores de tipeo y comprobantes duplicados"
+     ]
+    ]
+   },
+   {
+    "h": "Cómo funciona",
+    "t": "El equipo interviene solo cuando hay excepciones reales.",
+    "items": [
+     [
+      "apps",
+      "Recibe las facturas desde las casillas de correo que la empresa ya usa"
+     ],
+     [
+      "exp",
+      "Lee los comprobantes con inteligencia artificial"
+     ],
+     [
+      "calidad",
+      "Clasifica y valida los comprobantes"
+     ],
+     [
+      "fiscal",
+      "Aplica la parametrización contable según reglas de negocio"
+     ],
+     [
+      "oper",
+      "Registra las facturas automáticamente en NetSuite"
+     ]
+    ]
+   },
+   {
+    "h": "Resultados que declaran las empresas",
+    "items": [
+     [
+      "oper",
+      "Reducción de hasta un 80% del tiempo operativo en cuentas a pagar"
+     ],
+     [
+      "calidad",
+      "Menos errores humanos en la carga"
+     ],
+     [
+      "apps",
+      "Trazabilidad completa del proceso"
+     ],
+     [
+      "exp",
+      "Escalabilidad del volumen sin aumentar el equipo"
+     ],
+     [
+      "fiscal",
+      "Mejor orden en aprobaciones y criterios contables"
+     ]
+    ]
+   }
+  ],
+  "res": "Automatizá la lectura e ingreso de facturas de compra en NetSuite, sin cambiar la operatoria actual.",
+  "cta": "¿Querés automatizar tus cuentas a pagar? Solicitá una demo."
+ },
+ "tecnoaccion": {
+  "intro": "Tecno Acción S.A. brinda servicios integrales de IT y es socio tecnológico de sus clientes. Es una de las empresas del grupo DAGMA Argentina que implementó Xtract para automatizar el procesamiento de facturas de proveedores en NetSuite. El proyecto se realizó junto al equipo de Administración y Finanzas.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "oper",
+      "Alta carga operativa en la recepción y el registro de facturas de proveedores"
+     ],
+     [
+      "exp",
+      "Reducir tareas repetitivas para liberar tiempo de análisis, control y decisión"
+     ],
+     [
+      "calidad",
+      "Mantener cumplimiento, trazabilidad y procesos estructurados dentro del ERP"
+     ]
+    ]
+   },
+   {
+    "h": "La solución con Xtract",
+    "t": "Xtract actúa como centro de control de cuentas a pagar.",
+    "items": [
+     [
+      "apps",
+      "Centraliza la recepción de facturas en PDF y XML"
+     ],
+     [
+      "exp",
+      "Extrae automáticamente la información clave"
+     ],
+     [
+      "calidad",
+      "Valida los datos contra reglas de negocio"
+     ],
+     [
+      "oper",
+      "Publica la información en un endpoint para que NetSuite genere las facturas"
+     ],
+     [
+      "fiscal",
+      "Asegura trazabilidad entre el documento original y el registro contable, con control, seguimiento y aprobación"
+     ]
+    ]
+   }
+  ],
+  "res": "Una automatización de cuentas a pagar pensada para reducir la carga operativa y habilitar tareas de mayor valor.",
+  "cta": "¿Querés automatizar tus cuentas a pagar?"
+ },
+ "betwarrior": {
+  "intro": "Tekiio y Xtract apoyaron a BetWarrior, empresa líder en iGaming y casino, con soluciones Oracle NetSuite para impulsar su crecimiento, su innovación y su expansión regional.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "oper",
+      "Acompañar el crecimiento de una operación de iGaming y casino en Argentina"
+     ],
+     [
+      "fiscal",
+      "Operar dentro de un marco regulatorio estricto"
+     ],
+     [
+      "exp",
+      "Perspectivas de expansión regional"
+     ]
+    ]
+   },
+   {
+    "h": "Cómo funciona",
+    "t": "La localización para Argentina adapta el ERP a los requisitos fiscales y contables del país.",
+    "items": [
+     [
+      "apps",
+      "Implementación de Oracle NetSuite"
+     ],
+     [
+      "fiscal",
+      "Localización para Argentina"
+     ],
+     [
+      "sop",
+      "Soporte posterior a la puesta en marcha"
+     ]
+    ]
+   },
+   {
+    "h": "Qué hace destacar este proyecto",
+    "items": [
+     [
+      "logi",
+      "Cobertura nacional"
+     ],
+     [
+      "exp",
+      "Alta sofisticación tecnológica"
+     ],
+     [
+      "clientes",
+      "Fuerte impacto de marca"
+     ],
+     [
+      "fiscal",
+      "Marco regulatorio estricto"
+     ],
+     [
+      "oper",
+      "Agilidad y escalabilidad"
+     ],
+     [
+      "calidad",
+      "Soporte posterior al lanzamiento (post go-live)"
+     ]
+    ]
+   }
+  ],
+  "res": "La solución destaca por su agilidad y escalabilidad para acompañar el crecimiento y la expansión regional.",
+  "cta": "¿Listo para crecer?"
+ },
+ "flybondi": {
+  "intro": "En 2018, Flybondi migró con Tekiio y Xtract a NetSuite Financials Mid-Market, incluyendo módulos avanzados y OneWorld.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "banca",
+      "Contar con una plataforma de gestión financiera para una operación aérea de alcance nacional"
+     ],
+     [
+      "fiscal",
+      "Operar en un sector regulado"
+     ]
+    ]
+   },
+   {
+    "h": "Cómo funciona",
+    "items": [
+     [
+      "banca",
+      "Migración a Oracle NetSuite Financials Mid-Market (2018)"
+     ],
+     [
+      "apps",
+      "Módulos avanzados"
+     ],
+     [
+      "logi",
+      "NetSuite OneWorld"
+     ]
+    ]
+   }
+  ],
+  "res": "Migración confirmada, con escalabilidad y soporte posterior a la puesta en marcha.",
+  "cta": "¿Listo para crecer?"
+ },
+ "fch": {
+  "intro": "Tekiio implementó Oracle NetSuite Social Impact con Gestión Avanzada de Proyectos y Compras, junto con la localización para Chile, como una solución a medida.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "oper",
+      "Centralizar una operación organizada por proyectos"
+     ],
+     [
+      "calidad",
+      "Adaptar los circuitos de aprobación"
+     ],
+     [
+      "apps",
+      "Integrar las herramientas que utilizaba la organización"
+     ]
+    ]
+   },
+   {
+    "h": "Cómo funciona",
+    "items": [
+     [
+      "fiscal",
+      "Oracle NetSuite con la localización para Chile"
+     ],
+     [
+      "exp",
+      "Automatización de aprobaciones"
+     ],
+     [
+      "calidad",
+      "Adaptación de procesos críticos"
+     ],
+     [
+      "logi",
+      "Integración con Power BI, Facele y SMS"
+     ]
+    ]
+   },
+   {
+    "h": "Qué hace destacar este proyecto",
+    "items": [
+     [
+      "apps",
+      "Transición a la nube sin inconvenientes"
+     ],
+     [
+      "oper",
+      "Operaciones centradas en proyectos"
+     ],
+     [
+      "exp",
+      "Automatización inteligente, con aprobaciones automatizadas"
+     ],
+     [
+      "logi",
+      "Ecosistema integrado con Power BI, Facele y SMS"
+     ],
+     [
+      "calidad",
+      "Procesos a medida, con validaciones inteligentes"
+     ],
+     [
+      "clientes",
+      "Impacto sostenible"
+     ]
+    ]
+   }
+  ],
+  "res": "Fundación Chile centralizó la operación, mejoró la trazabilidad de los procesos críticos y redujo los errores manuales.",
+  "cta": "¿Listo para crecer?"
+ },
+ "payjoy": {
+  "intro": "En colaboración con Tekiio, PayJoy aceleró su expansión por seis países de LATAM, implementando Oracle NetSuite junto a soluciones de cumplimiento y localización para operar con eficiencia en mercados complejos.",
+  "blocks": [
+   {
+    "h": "El desafío",
+    "items": [
+     [
+      "exp",
+      "Acompañar la expansión de sus servicios financieros en Latinoamérica"
+     ],
+     [
+      "fiscal",
+      "Cumplir con los requisitos fiscales de cada mercado"
+     ]
+    ]
+   },
+   {
+    "h": "Cómo funciona",
+    "items": [
+     [
+      "apps",
+      "Migración a Oracle NetSuite"
+     ],
+     [
+      "fiscal",
+      "Cobertura fiscal local incorporada a la plataforma de gestión"
+     ],
+     [
+      "logi",
+      "Crecimiento regional gestionado con un mismo ERP"
+     ]
+    ]
+   },
+   {
+    "h": "¿Qué logramos juntos?",
+    "items": [
+     [
+      "logi",
+      "Escalar operaciones en múltiples países con control local"
+     ],
+     [
+      "apps",
+      "Integrar tecnología, cumplimiento y procesos globales"
+     ],
+     [
+      "crecimiento",
+      "Preparar una plataforma lista para el crecimiento exponencial"
+     ]
+    ]
+   },
+   {
+    "h": "Qué hace destacar este proyecto",
+    "t": "Soluciones de negocio utilizadas: Localizaciones y CRM.",
+    "items": [
+     [
+      "apps",
+      "Migración sin fricciones"
+     ],
+     [
+      "exp",
+      "Crecimiento estructurado"
+     ],
+     [
+      "fiscal",
+      "Cobertura fiscal y tributaria"
+     ],
+     [
+      "sop",
+      "Habilitación continua"
+     ],
+     [
+      "logi",
+      "Escalabilidad preparada para el futuro"
+     ],
+     [
+      "clientes",
+      "Enfoque en el éxito del cliente"
+     ]
+    ]
+   },
+   {
+    "h": "¿A quién está dirigida?",
+    "items": [
+     [
+      "banca",
+      "Empresas de finanzas y tecnología"
+     ],
+     [
+      "fiscal",
+      "Organizaciones en mercados regulados que buscan expandirse sin perder el control"
+     ]
+    ]
+   }
+  ],
+  "res": "Según Tekiio, el proyecto hizo posible la expansión de PayJoy en seis países de Latinoamérica.",
+  "cta": "¿Estás en finanzas, tecnología o mercados regulados y buscás expandirte sin perder el control?"
+ }
+}
