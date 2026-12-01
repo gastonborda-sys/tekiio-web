@@ -17,6 +17,6 @@ Después: Redeploy. Sin las variables el sitio sigue funcionando con la semilla 
 ## Leads (Fase 4) — variables de entorno del servidor (Vercel, solo Production)
 - `SUPABASE_SERVICE_ROLE_KEY` — clave **secret** de `tekiio.web` (NUNCA con prefijo NEXT_PUBLIC). Sin ella `/api/leads` responde 503.
 - `RESEND_API_KEY` + `LEADS_FROM` (remitente de un dominio verificado) — email a BDR/marketing/Magdalena. Sin ellas el lead se guarda y la entrega queda `pending` en `lead_deliveries`.
-- `TURNSTILE_SECRET_KEY` (+ `NEXT_PUBLIC_TURNSTILE_SITE_KEY`) — captcha, opcional hasta decidir proveedor.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile (decidido); sin las dos, el formulario funciona solo con honeypot + límite por IP.
 - `IP_HASH_SALT` — texto aleatorio largo para hashear IPs.
 Flujo: valida → honeypot → captcha → rate limit (5/hora/IP) → guarda lead + consent_log → rutea (BDR del país o marketing + Magdalena) → email → registra entrega.
