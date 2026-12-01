@@ -11,5 +11,6 @@
 ## Fase 1 (CSS del prototipo portado por `scripts/css.mjs` → `src/styles/prototype.css`, mismas clases)
 - [x] G1 Header · G3 Footer · G4 Banner de cookies · G5 PageHero · G6 CtaBand · Reveal · SiteShell
 - [x] L1–L5 Legales (`/[lang]/legales`) — visual 375/768/1440 verde (diff ≈0,1 %)
-- [ ] Home H1–H7 · Soluciones S1–S8 · Industrias I1–I8 · Casos K1–K11 · Quiénes somos A1–A7 · Contacto C1–C4 · Buscador G2 · PointerNet G7
+- [x] Home H1–H7 — visual 375/768/1440 verde
+- [ ] Soluciones S1–S8 · Industrias I1–I8 · Casos K1–K11 · Quiénes somos A1–A7 · Contacto C1–C4 · Buscador G2 · PointerNet G7
 - Pendiente D-4: banderas SVG (el sprite PNG sigue en el CSS hasta construir Contacto)

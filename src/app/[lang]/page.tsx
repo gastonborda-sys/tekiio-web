@@ -1,8 +1,14 @@
 import { notFound } from 'next/navigation';
-import { LANGS, isLang } from '@/lib/i18n';
-export function generateStaticParams() { return LANGS.map((l) => ({ lang: l.code })); }
+import { isLang } from '@/lib/i18n';
+import { HeroCarousel } from '@/components/home/HeroCarousel';
+import { MetricsPanels } from '@/components/home/MetricsPanels';
+import { TrustMarquee } from '@/components/home/TrustMarquee';
+import { IndustriesCarousel } from '@/components/home/IndustriesCarousel';
+import { FeaturedCases } from '@/components/home/FeaturedCases';
+import { ClosingCta } from '@/components/home/ClosingCta';
+// ref: Main.dc.html:L1110-L1276 (H1–H7) · captura *-home
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  return <main><h1 className="sr-only">Tekiio</h1><p style={{ padding: 24 }}>Home ({lang}) — Fase 1 en construcción</p></main>;
+  return (<><h1 className="sr-only home-only">Tekiio</h1><HeroCarousel lang={lang} /><MetricsPanels /><TrustMarquee /><IndustriesCarousel lang={lang} /><FeaturedCases lang={lang} /><ClosingCta lang={lang} /></>);
 }

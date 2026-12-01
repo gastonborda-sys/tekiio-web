@@ -23,3 +23,7 @@ const hero = [...lines.matchAll(/<article class="slide[^"]*"[^>]*aria-label="(\d
   .map((m) => ({ n: +m[1], pos: m[2], image: m[3], eyebrow: m[4], t1: m[5], t2: m[6], lead: m[7], cta: m[8] }));
 out('hero', hero);
 console.log(Object.fromEntries(Object.entries({ ...map, legal, hero }).map(([k, v]) => [k, Array.isArray(v) ? v.length : Object.keys(v).length])));
+// Grafo de integraciones del hero (L1146): SVG estático; /_blob se resuelve en render con assets.json
+const g = lines.match(/<div class="graph"[^>]*>(<svg viewBox="0 0 1000 640".*?<\/svg>)<\/div>/s);
+out('hero_graph', { svg: g[1] });
+console.log('hero-graph.svg', g[1].length);
