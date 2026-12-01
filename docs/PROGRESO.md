@@ -9,9 +9,9 @@
 - [ ] 0.2/0.3 CI + Vercel + Supabase (requieren cuentas de Gaston)
 
 ## Fase 1 (CSS del prototipo portado por `scripts/css.mjs` → `src/styles/prototype.css`, mismas clases)
-- [x] G1 Header · G3 Footer · G4 Banner de cookies · G5 PageHero · G6 CtaBand · Reveal · SiteShell
-- [x] L1–L5 Legales (`/[lang]/legales`) — visual 375/768/1440 verde (diff ≈0,1 %)
-- [x] Home H1–H7 — visual 375/768/1440 verde
-- [x] Industrias I1–I8 · Casos K1–K11 · Quiénes somos A1–A7 — visual 375/768/1440 verde
-- [ ] Soluciones S1–S8 · Contacto C1–C4 · Buscador G2 · PointerNet G7
-- Pendiente D-4: banderas SVG (el sprite PNG sigue en el CSS hasta construir Contacto)
+- [x] Todas las vistas construidas: Home, Soluciones (20 fichas), Industrias (8), Casos (7), Quiénes somos, Contacto, Legales + Header, Footer, Banner de cookies, Buscador, PointerNet
+- [x] Tests: 30 visuales (10 vistas × 375/768/1440) + 3 banner + 40 «sin scroll horizontal» (10 rutas × 375/768/1280/1440) — verdes
+- [x] D-4 banderas: 242 SVG (flag-icons, MIT) en `public/flags`; sprite PNG descartado
+- [x] D-3: casilla de privacidad obligatoria + marketing destildada (copy derivado: «Acepto la Política de privacidad», error «Aceptá la Política de privacidad para continuar.»)
+- [ ] Pendiente Fase 1: a11y (axe), reduced-motion, revisión de textos EN/PT (caen a ES), hreflang/metadata (Fase 5)
+- Conocido: `<img>` en vez de next/image (el CSS del prototipo lo requiere) → optimizar en Fase 5; `react-hooks/set-state-in-effect` en warning (sincronización con APIs del navegador)

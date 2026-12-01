@@ -17,3 +17,6 @@ Carrusel industrias = 8 · mp4 locales en el hero · sin dirección/horarios/map
 
 ## Dónde está cada cosa
 INVENTARIO (qué construir) `docs/INVENTARIO.md` · esquema `docs/supabase-schema.sql` · clases/DS `docs/ds-gaps.md` · conflictos `docs/contradicciones.md` · plan `docs/plan-fase0-1.md` · progreso `docs/PROGRESO.md`.
+
+## Copy derivado (no figura en el front aprobado; a validar con Gaston)
+- Formulario (D-3): «Acepto la Política de privacidad.» (obligatoria) · error «Aceptá la Política de privacidad para continuar.»

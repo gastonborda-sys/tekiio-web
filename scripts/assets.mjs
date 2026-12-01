@@ -23,6 +23,7 @@ const out = {}; const rep = [];
 fs.mkdirSync('public/img', { recursive: true }); fs.mkdirSync('public/video', { recursive: true });
 for (const f of fs.readdirSync('reference/assets')) {
   const [h, ext] = [f.split('.')[0], path.extname(f).slice(1)]; const name = N[h] || `asset-${h.slice(0, 8)}`;
+  if (name === 'flags-sprite') continue; // descartado (banderas SVG, D-4)
   const inp = `reference/assets/${f}`; let dest;
   if (ext === 'mp4') { dest = `/video/${name}.mp4`; fs.copyFileSync(inp, 'public' + dest); }
   else if (ext === 'svg') { dest = `/img/${name}.svg`; fs.writeFileSync('public' + dest, optimize(fs.readFileSync(inp, 'utf8'), { multipass: true }).data); }

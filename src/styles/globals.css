@@ -13,3 +13,8 @@ button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 @keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+/* Banderas SVG (D-4): reemplaza el sprite del prototipo. ref: Main.dc.html:L805, L947 */
+.fl{background-color:#eee;background-repeat:no-repeat;background-size:cover;background-position:center}
+.fl.big{background-size:cover;background-position:center}
+/* Enlace dentro de la casilla de privacidad (D-3): derivado de `.lg-art a` (Main.dc.html:L488) */
+.ct-chk a{color:var(--color-accent-strong);text-decoration:underline;text-underline-offset:3px}

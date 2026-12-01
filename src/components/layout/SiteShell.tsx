@@ -5,9 +5,11 @@ import { CookieProvider } from '@/components/cookies/CookieProvider';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Reveal } from './Reveal';
+import { PointerNet } from './PointerNet';
+import { SearchDialog } from '@/components/search/SearchDialog';
 import type { Lang } from '@/lib/i18n';
 export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const [, setSearch] = useState(false); // buscador: PR 1.10
+  const [search, setSearch] = useState(false);
   const path = usePathname();
   // El CSS del prototipo muestra cada vista según la clase de <main> (ref: Main.dc.html mainCls L2602)
   const seg = path.split('/')[2] ?? '';
@@ -18,8 +20,10 @@ export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode 
         <Header lang={lang} onSearch={() => setSearch(true)} />
         <main className={mainCls}>{children}</main>
         <Footer lang={lang} />
+        <SearchDialog lang={lang} open={search} onClose={() => setSearch(false)} />
       </div>
       <Reveal />
+      <PointerNet />
     </CookieProvider>
   );
 }
