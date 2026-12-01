@@ -4,23 +4,22 @@ import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { isLang } from '@/lib/i18n';
 import { img } from '@/lib/content';
-import { INDUSTRY_SLUGS } from '@/lib/slugs';
+import { getSiteData } from '@/lib/data';
 import { PageHero } from '@/components/layout/PageHero';
 import { CtaBand } from '@/components/layout/CtaBand';
-import ind8 from '@/data/ind8.json';
-import inds from '@/data/inds.json';
 export const metadata: Metadata = { title: 'Industrias' };
 // ref: Main.dc.html:L1448-L1509 (I1, I2, I8 lista) · captura *-industrias
 export default async function Industrias({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params; if (!isLang(lang)) notFound();
+  const { industries } = await getSiteData();
   return (
     <section id="ivw" className="ivw pg" aria-labelledby="ivw-t">
       <PageHero id="ivw-t" eyebrow="Industrias" a="Experiencia en distintas industrias." b="Conocimiento aplicado a tu operación." sub="Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector." image={img('/_blob/22296796299b3fd9c0bb9c939118c783')} />
       <div className="vx">
         <ul className="vg v4">
-          {ind8.map((c, i) => { const o = inds[c.k]!; return (
-            <li key={c.label} style={{ '--d': `${i * 70}ms` } as CSSProperties}><Link className="caso" href={`/${lang}/industrias/${INDUSTRY_SLUGS[i]}`}>
-              <span className="caso-ph"><img src={img(o.img)} alt="" aria-hidden="true" /><span className="vdisc" aria-hidden="true"><img src={img(o.icon)} alt="" /></span></span>
+          {industries.map((c, i) => { return (
+            <li key={c.label} style={{ '--d': `${i * 70}ms` } as CSSProperties}><Link className="caso" href={`/${lang}/industrias/${c.slug}`}>
+              <span className="caso-ph"><img src={img(c.img)} alt="" aria-hidden="true" /><span className="vdisc" aria-hidden="true"><img src={img(c.icon)} alt="" /></span></span>
               <span className="caso-b"><span className="caso-n">{c.label}</span><span className="caso-d">{c.sub}</span>
                 <span className="caso-l">Ver más <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
             </Link></li>); })}

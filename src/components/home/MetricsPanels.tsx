@@ -4,9 +4,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Metrica } from '@/components/ds/Metrica';
 import { img } from '@/lib/content';
-import metrics from '@/data/metrics.json';
+import type { SiteData } from '@/lib/data/types';
 const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
-export function MetricsPanels() {
+export function MetricsPanels({ metrics }: { metrics: SiteData['metrics'] }) {
   const [sel, setSel] = useState(0); const [counts, setCounts] = useState(metrics.map(() => 0)); const [shown, setShown] = useState(metrics.map(() => false));
   const [vw, setVw] = useState(1440); const [rm, setRm] = useState(false); const [hold, setHold] = useState(false); const [inView, setInView] = useState(false);
   const started = useRef(metrics.map(() => false)); const barRef = useRef<HTMLDivElement>(null);
@@ -24,7 +24,7 @@ export function MetricsPanels() {
     metrics.forEach((_, k) => { const el = document.getElementById('m-' + k); if (el) io.observe(el); });
     const io2 = new IntersectionObserver((es) => es.forEach((e) => setInView(e.isIntersecting)), { threshold: 0.2 }); if (barRef.current) io2.observe(barRef.current);
     return () => { io.disconnect(); io2.disconnect(); };
-  }, []);
+  }, [metrics]);
   useEffect(() => { // el panel activo avanza solo cada 4 s; se frena con hover/foco y fuera de pantalla
     if (rm || !shown.some(Boolean) || !inView || hold) return; const t = setTimeout(() => setSel((s) => (s + 1) % metrics.length), 4000); return () => clearTimeout(t);
   }, [sel, rm, shown, inView, hold]);

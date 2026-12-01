@@ -6,12 +6,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ds/Button';
 import { IconButton } from '@/components/ds/IconButton';
 import { LANGS, type Lang } from '@/lib/i18n';
-import { NAV, ROUTES, href } from '@/lib/routes';
+import { href, withLang } from '@/lib/routes';
+import type { NavItem } from '@/lib/data/types';
 import { useMediaQuery } from '@/lib/hooks';
 const Svg = ({ d, size = 20, vb = '0 0 20 20', sw = 1.8 }: { d: string; size?: number; vb?: string; sw?: number }) => (
   <svg width={size} height={size} viewBox={vb} aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-export function Header({ lang, onSearch }: { lang: Lang; onSearch: () => void }) {
+export function Header({ lang, nav, onSearch }: { lang: Lang; nav: NavItem[]; onSearch: () => void }) {
   const path = usePathname(); const router = useRouter();
   const [scrolled, setScrolled] = useState(false); const [menu, setMenu] = useState(false); const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null); const desktop = useMediaQuery('(min-width:1024px)');
@@ -19,7 +20,7 @@ export function Header({ lang, onSearch }: { lang: Lang; onSearch: () => void })
   useEffect(() => { setMenu(false); }, [path]);
   useEffect(() => { if (desktop) setMenu(false); }, [desktop]);
   useEffect(() => { const f = (e: MouseEvent) => { if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false); }; document.addEventListener('click', f); return () => document.removeEventListener('click', f); }, []);
-  const activeKey = NAV.find((n) => path.startsWith(`/${lang}${ROUTES[n.key]}`))?.key;
+  const items = nav.filter((n) => n.visible); const activeUrl = items.find((n) => path.startsWith(withLang(lang, n.url)))?.url;
   const contact = () => router.push(href(lang, 'contact'));
   const pick = (code: Lang) => { try { localStorage.setItem('tk-lang', code); } catch {} setLangOpen(false); router.push(path.replace(/^\/(es|en|pt)/, `/${code}`) || `/${code}`); };
   const cur = LANGS.find((l) => l.code === lang) ?? LANGS[0];
@@ -28,7 +29,7 @@ export function Header({ lang, onSearch }: { lang: Lang; onSearch: () => void })
       <div className="hdr-in">
         <Link className="logo" href={`/${lang}`} aria-label="Tekiio, inicio"><img src="/brand/logo-positive-full-color.svg" alt="Tekiio" width={112} height={32} /></Link>
         <nav className="nav" aria-label="Principal">
-          {NAV.map((n) => (<Link key={n.key} className={`n-link ${activeKey === n.key ? 'on' : ''}`} href={href(lang, n.key)} aria-current={activeKey === n.key ? 'page' : undefined}>{n.label}</Link>))}
+          {items.map((n) => (<Link key={n.url} className={`n-link ${activeUrl === n.url ? 'on' : ''}`} href={withLang(lang, n.url)} aria-current={activeUrl === n.url ? 'page' : undefined}>{n.label}</Link>))}
         </nav>
         <div id="srch-host" className="hdr-search">
           <IconButton label="Buscar en el sitio" onClick={onSearch} icon={<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>} />
@@ -50,7 +51,7 @@ export function Header({ lang, onSearch }: { lang: Lang; onSearch: () => void })
       <div className={`scrim ${menu ? 'open' : ''}`} onClick={() => setMenu(false)} />
       <div id="menu" className={`menu ${menu ? 'open' : ''}`}>
         <nav aria-label="Principal, móvil">
-          {NAV.map((n) => (<Link key={n.key} className={`m-link ${activeKey === n.key ? 'on' : ''}`} href={href(lang, n.key)}>{n.label}</Link>))}
+          {items.map((n) => (<Link key={n.url} className={`m-link ${activeUrl === n.url ? 'on' : ''}`} href={withLang(lang, n.url)}>{n.label}</Link>))}
         </nav>
         <div className="menu-cta ds-btn"><Button size="md" onClick={contact}>Hablar con un experto</Button></div>
       </div>

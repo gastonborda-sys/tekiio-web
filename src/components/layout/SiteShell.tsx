@@ -8,7 +8,10 @@ import { Reveal } from './Reveal';
 import { PointerNet } from './PointerNet';
 import { SearchDialog } from '@/components/search/SearchDialog';
 import type { Lang } from '@/lib/i18n';
-export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
+import type { SiteData } from '@/lib/data/types';
+import type { Entry } from '@/lib/search';
+export type ShellData = Pick<SiteData, 'nav' | 'social' | 'offices'> & { searchIndex: Entry[]; syn: Record<string, string> };
+export function SiteShell({ lang, shell, children }: { lang: Lang; shell: ShellData; children: ReactNode }) {
   const [search, setSearch] = useState(false);
   const path = usePathname();
   // El CSS del prototipo muestra cada vista según la clase de <main> (ref: Main.dc.html mainCls L2602)
@@ -17,10 +20,10 @@ export function SiteShell({ lang, children }: { lang: Lang; children: ReactNode 
   return (
     <CookieProvider lang={lang}>
       <div id="top">
-        <Header lang={lang} onSearch={() => setSearch(true)} />
+        <Header lang={lang} nav={shell.nav.header} onSearch={() => setSearch(true)} />
         <main className={mainCls}>{children}</main>
-        <Footer lang={lang} />
-        <SearchDialog lang={lang} open={search} onClose={() => setSearch(false)} />
+        <Footer lang={lang} nav={shell.nav} social={shell.social} offices={shell.offices} />
+        <SearchDialog lang={lang} index={shell.searchIndex} syn={shell.syn} open={search} onClose={() => setSearch(false)} />
       </div>
       <Reveal />
       <PointerNet />

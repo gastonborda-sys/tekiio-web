@@ -4,9 +4,9 @@ import type { CSSProperties } from 'react';
 import { img } from '@/lib/content';
 import { caseSlugByName } from '@/lib/slugs';
 import { ContactButtonSecondary } from './ContactButtonSecondary';
-import casos from '@/data/home_cases.json';
+import type { SiteData } from '@/lib/data/types';
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
-export function FeaturedCases({ lang }: { lang: string }) {
+export function FeaturedCases({ lang, casos }: { lang: string; casos: SiteData['homeCases'] }) {
   return (
     <section id="casos" className="casos home-only" aria-labelledby="casos-t">
       <div className="casos-in">

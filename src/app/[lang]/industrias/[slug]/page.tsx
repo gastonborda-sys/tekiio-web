@@ -4,32 +4,26 @@ import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { LANGS, isLang } from '@/lib/i18n';
 import { img } from '@/lib/content';
-import { INDUSTRY_SLUGS } from '@/lib/slugs';
-import { solById } from '@/lib/solutions';
+import { getSiteData } from '@/lib/data';
+import { iconUrl } from '@/lib/content';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { ContactButton } from '@/components/layout/ContactButton';
 import { RelatedCarousel } from '@/components/industries/RelatedCarousel';
-import ind8 from '@/data/ind8.json';
-import inds from '@/data/inds.json';
-import why from '@/data/why.json';
-import ic from '@/data/ic.json';
-const I = ic as Record<string, string>;
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
-const ICON = (arr: string[], k: number) => img(I[arr[k % arr.length]!]);
-export function generateStaticParams() { return LANGS.flatMap((l) => INDUSTRY_SLUGS.map((slug) => ({ lang: l.code, slug }))); }
+export async function generateStaticParams() { const { industries } = await getSiteData(); return LANGS.flatMap((l) => industries.map((x) => ({ lang: l.code, slug: x.slug }))); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params; const i = INDUSTRY_SLUGS.indexOf(slug as never); return { title: i >= 0 ? ind8[i]!.label : 'Industrias' };
+  const { slug } = await params; const x = (await getSiteData()).industries.find((i) => i.slug === slug); return { title: x ? x.label : 'Industrias' };
 }
 // ref: Main.dc.html:L1458-L1508 (I3–I8) · captura *-industria-ficha (Logística)
 export default async function Industria({ params }: { params: Promise<{ lang: string; slug: string }> }) {
-  const { lang, slug } = await params; const i = INDUSTRY_SLUGS.indexOf(slug as never);
-  if (!isLang(lang) || i < 0) notFound();
-  const x = ind8[i]!; const o = inds[x.k]!;
-  const rel = x.rel.map((id) => solById(id)).filter((s): s is NonNullable<typeof s> => !!s);
+  const { lang, slug } = await params; const data = await getSiteData(); const x = data.industries.find((i) => i.slug === slug);
+  if (!isLang(lang) || !x) notFound();
+  const { icons, why } = data; const ICON = (arr: string[], k: number) => iconUrl(icons, arr[k % arr.length]!);
+  const rel = x.rel.map((id) => data.solItems.find((s) => s.id === id)).filter((s): s is NonNullable<typeof s> => !!s);
   return (
     <section id="ivw" className="ivw pg" aria-labelledby="ivw-t">
       <div className="idt-hero">
-        <img className="bg" src={img(o.img)} alt="" aria-hidden="true" /><span className="veil" aria-hidden="true" />
+        <img className="bg" src={img(x.img)} alt="" aria-hidden="true" /><span className="veil" aria-hidden="true" />
         <div className="wrap"><div className="in"><span className="vtag">Industria</span><h1 id="ivw-t">{x.label}</h1><p>{x.need}</p><ContactButton lang={lang} /></div></div>
       </div>
       <div className="vx">

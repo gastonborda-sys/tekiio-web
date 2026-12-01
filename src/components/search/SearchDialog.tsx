@@ -2,15 +2,15 @@
 // ref: Main.dc.html:L1721-L1752 (diálogo) · searchView L2473, goResult L2488 · teclado ↑ ↓ Enter Esc
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SEARCH_INDEX, SEC_ORDER, hlParts, searchRun, type Entry } from '@/lib/search';
-export function SearchDialog({ lang, open, onClose }: { lang: string; open: boolean; onClose: () => void }) {
+import { SEC_ORDER, hlParts, searchRun, type Entry } from '@/lib/search';
+export function SearchDialog({ lang, index, syn, open, onClose }: { lang: string; index: Entry[]; syn: Record<string, string>; open: boolean; onClose: () => void }) {
   const router = useRouter(); const [q, setQ] = useState(''); const [sec, setSec] = useState('Todo'); const [sel, setSel] = useState(0); const input = useRef<HTMLInputElement>(null);
   useEffect(() => { if (open) { setQ(''); setSec('Todo'); setSel(0); setTimeout(() => input.current?.focus(), 60); } }, [open]);
   const view = useMemo(() => {
-    const qq = q.trim(); const base = qq ? searchRun(qq) : SEARCH_INDEX; const counts: Record<string, number> = {}; base.forEach((e) => { counts[e.sec] = (counts[e.sec] || 0) + 1; });
-    let list = base; if (!qq) list = ['Industrias', 'Soluciones', 'Casos de éxito', 'Tekiio', 'Oficinas'].map((s) => SEARCH_INDEX.find((e) => e.sec === s)).filter(Boolean) as Entry[];
+    const qq = q.trim(); const base = qq ? searchRun(index, syn, qq) : index; const counts: Record<string, number> = {}; base.forEach((e) => { counts[e.sec] = (counts[e.sec] || 0) + 1; });
+    let list = base; if (!qq) list = ['Industrias', 'Soluciones', 'Casos de éxito', 'Tekiio', 'Oficinas'].map((s) => index.find((e) => e.sec === s)).filter(Boolean) as Entry[];
     const shown = sec === 'Todo' ? list : base.filter((e) => e.sec === sec); return { qq, list: shown.slice(0, 40), counts, total: base.length };
-  }, [q, sec]);
+  }, [q, sec, index, syn]);
   const go = (e: Entry) => { onClose(); router.push(`/${lang}${e.path}`); if (e.anchor) setTimeout(() => document.getElementById(e.anchor!)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400); };
   const close = () => { onClose(); (document.querySelector('#srch-host button') as HTMLElement | null)?.focus(); };
   const key = (e: React.KeyboardEvent) => {

@@ -1,12 +1,11 @@
 'use client';
 // ref: Main.dc.html:L1338-L1349 (C4) · initGlobe L2292-L2345 · captura *-contacto · banderas circulares SVG (FV del prototipo)
 import { useEffect, useRef } from 'react';
-import globe from '@/data/globe.json';
 import land from '@/data/gland.json';
 import flags from '@/data/flags_svg.json';
 import contact from '@/data/contact_t.json';
-const FL = flags as Record<string, string>; const G = globe as [string, string, string, number, number][];
-export function PresenceGlobe() {
+const FL = flags as Record<string, string>;
+export function PresenceGlobe({ globe: G }: { globe: [string, string, string, number, number][] }) {
   const scene = useRef<HTMLDivElement>(null); const cvRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = cvRef.current, sc = scene.current; if (!cv || !sc) return;

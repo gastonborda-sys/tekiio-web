@@ -2,9 +2,9 @@
 // ref: Main.dc.html:L1609-L1621 (L1–L5 del INVENTARIO) · captura *-legal · contenido: src/data/legal.json (extraído de L1618-L1619)
 import type { CSSProperties } from 'react';
 import { useCookies } from '@/components/cookies/CookieProvider';
-import legal from '@/data/legal.json';
+import type { SiteData } from '@/lib/data/types';
 const TOC: Record<string, string> = { 'lg-priv': 'Política de privacidad', 'lg-cook': 'Política de cookies', 'lg-acc': 'Declaración de accesibilidad' };
-export function LegalDoc() {
+export function LegalDoc({ legal }: { legal: SiteData['legal'] }) {
   const { reopen } = useCookies();
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); const el = document.getElementById(id); el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', `#${id}`); };
   return (
