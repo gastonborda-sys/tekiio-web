@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { LANGS, isLang } from '@/lib/i18n';
 import { SOL_ITEMS } from '@/lib/solutions';
@@ -12,5 +11,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 export default async function Soluciones({ params }: { params: Promise<{ lang: string; slug?: string[] }> }) {
   const { lang, slug } = await params; const s = find(slug);
   if (!isLang(lang) || !s) notFound();
-  return <Suspense><SolutionsView lang={lang} initialId={s.id} /></Suspense>;
+  return <SolutionsView lang={lang} initialId={s.id} />;
 }

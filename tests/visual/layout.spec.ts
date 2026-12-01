@@ -11,3 +11,16 @@ for (const p of PATHS) for (const w of [375, 768, 1280, 1440]) {
     expect(sw, 'scrollWidth').toBeLessThanOrEqual(iw);
   });
 }
+
+// Los títulos con animación «sweep» deben terminar visibles (sin reduced-motion, como en un navegador real)
+for (const p of PATHS) {
+  test(`títulos visibles tras scroll ${p}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript(() => localStorage.setItem('tk-cookies', JSON.stringify({ an: false, mk: false, t: 1 })));
+    const page = await ctx.newPage(); await page.goto(BASE + p); await page.waitForTimeout(500);
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, document.body.scrollHeight); });
+    await page.waitForTimeout(1200);
+    const hidden = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('[data-rv]')).filter((e) => !e.classList.contains('rv-in')).map((e) => e.textContent?.slice(0, 30)));
+    expect(hidden, 'elementos aún ocultos').toEqual([]);
+  });
+}

@@ -1,7 +1,7 @@
 'use client';
 // ref: Main.dc.html:L1358-L1446 (S1–S8) · lógica solPick/solPickTab/solScroll L2929-L2950 · captura *-soluciones (= solucion-ficha, ficha inline de Argentina)
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ds/Button';
 import { useBtnSize } from '@/lib/hooks';
 import { img } from '@/lib/content';
@@ -18,10 +18,11 @@ const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 const iconSrc = (it: SolItem) => (it.iso && FL[it.iso] ? FL[it.iso]! : img(it.icon));
 const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 export function SolutionsView({ lang, initialId }: { lang: string; initialId: string }) {
-  const router = useRouter(); const size = useBtnSize(); const qs = useSearchParams();
+  const router = useRouter(); const size = useBtnSize();
   const first = SOL_ITEMS.find((s) => s.id === initialId) ?? SOL_ITEMS[0]!;
   const [tab, setTab] = useState(first.g); const [sel, setSel] = useState(first.id); const booted = useRef(false);
-  useEffect(() => { if (booted.current) return; booted.current = true; if (qs.get('g') === 'esp' && initialId === 'fiscal-ar') { setTab(1); setSel(SOL_ITEMS.find((s) => s.g === 1)!.id); } }, [qs, initialId]);
+  // `?g=esp` (CTA del hero) se lee en el cliente: useSearchParams obligaba a renderizar toda la vista solo en el navegador (sin HTML prerenderizado)
+  useEffect(() => { if (booted.current) return; booted.current = true; if (new URLSearchParams(location.search).get('g') === 'esp' && initialId === 'fiscal-ar') { setTab(1); setSel(SOL_ITEMS.find((s) => s.g === 1)!.id); } }, [initialId]);
   const items = SOL_ITEMS.filter((s) => s.g === tab); const it = SOL_ITEMS.find((s) => s.id === sel) ?? items[0]!; const det = DET[it.id]; const grp = groups[tab]!; const grpOf = groups[it.g]!;
   const contact = () => router.push(`/${lang}/contacto`);
   const scrollTo = (id: string, always = true) => setTimeout(() => { const el = document.getElementById(id); if (el && (always || window.innerWidth < 1024)) el.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' }); }, 80);
