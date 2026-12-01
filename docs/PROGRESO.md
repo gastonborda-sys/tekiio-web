@@ -6,7 +6,7 @@
 - [x] 0.6 `scripts/assets.mjs`: 116 assets → `public/img|video` con nombres semánticos + `src/data/assets.json` (4,4 MB → 3,5 MB)
 - [x] 0.7 `scripts/extract.mjs` → `src/data/*.json` (40 archivos; conteos coinciden con INVENTARIO)
 - [x] 0.8 Arnés `tests/visual` + `playwright.config.ts` (corre contra capturas)
-- [ ] 0.2/0.3 CI + Vercel + Supabase (requieren cuentas de Gaston)
+- [x] 0.2 CI (`.github/workflows/ci.yml`: lint, typecheck, unit, build, Playwright, Lighthouse) · 0.3 repo + Vercel (Testing/Producción) + Supabase con esquema aplicado en ambos
 
 ## Fase 1 (CSS del prototipo portado por `scripts/css.mjs` → `src/styles/prototype.css`, mismas clases)
 - [x] Todas las vistas construidas: Home, Soluciones (20 fichas), Industrias (8), Casos (7), Quiénes somos, Contacto, Legales + Header, Footer, Banner de cookies, Buscador, PointerNet
