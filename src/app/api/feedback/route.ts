@@ -1,0 +1,46 @@
+import { EMAIL_RE, FEEDBACK_ON, teamOf } from '@/lib/feedback';
+export const dynamic = 'force-dynamic';
+const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const sb = (path: string, init: RequestInit = {}) => fetch(`${URL_}/rest/v1/${path}`, { ...init, headers: { apikey: KEY!, ...(KEY!.startsWith('sb_') ? {} : { Authorization: `Bearer ${KEY}` }), 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init.headers ?? {}) }, cache: 'no-store' });
+const json = (b: unknown, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'no-store' } });
+const off = () => (!FEEDBACK_ON || !URL_ || !KEY ? json({ error: 'off' }, 404) : null);
+const clean = (s: unknown, n: number) => String(s ?? '').trim().slice(0, n);
+const num = (v: unknown) => (Number.isFinite(+v!) ? +v! : NaN);
+
+export async function GET() {
+  const o = off(); if (o) return o;
+  const r = await sb('feedback_threads?select=*,comments:feedback_comments(*)&order=num.asc&limit=1000'); if (!r.ok) return json({ error: 'db' }, 502);
+  const threads = ((await r.json()) as { comments: { created_at: string }[] }[]).map((t) => ({ ...t, comments: [...t.comments].sort((a, b) => a.created_at.localeCompare(b.created_at)) }));
+  return json({ threads });
+}
+
+export async function POST(req: Request) {
+  const o = off(); if (o) return o;
+  let b: Record<string, unknown>; try { b = await req.json(); } catch { return json({ error: 'json' }, 400); }
+  const email = clean(b.email, 254).toLowerCase(); if (!EMAIL_RE.test(email)) return json({ error: 'email' }, 400);
+  const team = teamOf(email);
+  const now = new Date().toISOString();
+  await sb('feedback_users?on_conflict=email', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ email, last_seen: now }) });
+  switch (b.op) {
+    case 'login': return json({ email, team });
+    case 'thread': {
+      const body = clean(b.body, 2000), path = clean(b.path, 300), lang = clean(b.lang, 5), bucket = clean(b.bucket, 1), kind = clean(b.kind, 3);
+      const x = num(b.x), y = num(b.y), w = b.w == null ? null : num(b.w), h = b.h == null ? null : num(b.h);
+      if (!body || !path.startsWith('/') || !['m', 't', 'd'].includes(bucket) || !['pin', 'box'].includes(kind) || [x, y].some(Number.isNaN) || x < 0 || x > 1 || y < 0 || y > 200000) return json({ error: 'datos' }, 400);
+      const t = await sb('feedback_threads', { method: 'POST', body: JSON.stringify({ path, lang, bucket, kind, x, y, w: kind === 'box' ? w : null, h: kind === 'box' ? h : null, created_by: email }) }); if (!t.ok) return json({ error: 'db' }, 502);
+      const [thread] = await t.json(); const c = await sb('feedback_comments', { method: 'POST', body: JSON.stringify({ thread_id: thread.id, author: email, body }) }); if (!c.ok) return json({ error: 'db' }, 502);
+      return json({ ok: true });
+    }
+    case 'comment': {
+      const body = clean(b.body, 2000), id = clean(b.thread_id, 40); if (!body || !/^[0-9a-f-]{36}$/.test(id)) return json({ error: 'datos' }, 400);
+      const c = await sb('feedback_comments', { method: 'POST', body: JSON.stringify({ thread_id: id, author: email, body }) }); return c.ok ? json({ ok: true }) : json({ error: 'db' }, 502);
+    }
+    case 'resolve': {
+      const id = clean(b.thread_id, 40), t = b.team; if (!/^[0-9a-f-]{36}$/.test(id) || (t !== 'tk' && t !== 'dd')) return json({ error: 'datos' }, 400);
+      if (team !== t) return json({ error: 'permiso' }, 403);
+      const on = !!b.value; const r = await sb(`feedback_threads?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ [`resolved_${t}_by`]: on ? email : null, [`resolved_${t}_at`]: on ? now : null }) });
+      return r.ok ? json({ ok: true }) : json({ error: 'db' }, 502);
+    }
+    default: return json({ error: 'op' }, 400);
+  }
+}

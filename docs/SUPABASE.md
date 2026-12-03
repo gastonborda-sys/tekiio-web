@@ -20,3 +20,10 @@ Después: Redeploy. Sin las variables el sitio sigue funcionando con la semilla 
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile (decidido); sin las dos, el formulario funciona solo con honeypot + límite por IP.
 - `IP_HASH_SALT` — texto aleatorio largo para hashear IPs.
 Flujo: valida → honeypot → captcha → rate limit (5/hora/IP) → guarda lead + consent_log → rutea (BDR del país o marketing + Magdalena) → email → registra entrega.
+
+## Herramienta de feedback (solo Testing)
+- Migración `supabase/migrations/004_feedback.sql` (tablas `feedback_*`, RLS sin políticas: solo vía API con service role).
+- Se activa con `NEXT_PUBLIC_FEEDBACK=true` (variable de build). **Ahora**: activarla en el proyecto actual. **Al crear Testing**: dejarla solo en Preview/rama `testing` y borrarla de Production.
+- Quién valida: por dominio del email. `FEEDBACK_TK_DOMAINS` (por defecto `tekiio.com`) y `FEEDBACK_DD_DOMAINS` (dominio de Deployday; sin valor = nadie valida DD). Varios separados por coma.
+- Logo Deployday 1 color: subir a `public/feedback/dd.svg` y poner `DD_LOGO='/feedback/dd.svg'` en `FeedbackWidget.tsx`.
+- Aviso: el ingreso es solo por email, sin verificación (decisión de Gaston); cualquiera puede escribir un email ajeno.
