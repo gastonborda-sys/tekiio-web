@@ -16,7 +16,7 @@ export function SiteShell({ lang, shell, children }: { lang: Lang; shell: ShellD
   const path = usePathname();
   // El CSS del prototipo muestra cada vista según la clase de <main> (ref: Main.dc.html mainCls L2602)
   const seg = path.split('/')[2] ?? '';
-  const mainCls = { contacto: 'is-contact', soluciones: 'is-sol', industrias: 'is-ind', 'casos-de-exito': path.split('/')[3] ? 'is-case' : 'is-cases', 'quienes-somos': 'is-about', legales: 'is-legal' }[seg] ?? '';
+  const mainCls = { contacto: 'is-contact', servicios: 'is-sol', industrias: 'is-ind', 'casos-de-exito': path.split('/')[3] ? 'is-case' : 'is-cases', 'quienes-somos': 'is-about', legales: 'is-legal' }[seg] ?? '';
   return (
     <CookieProvider lang={lang}>
       <div id="top">

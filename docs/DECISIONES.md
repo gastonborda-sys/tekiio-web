@@ -24,3 +24,11 @@ INVENTARIO (qué construir) `docs/INVENTARIO.md` · esquema `docs/supabase-schem
 ## Flujo de ramas (1-dic-2026)
 Se trabaja SOLO sobre `main` (Producción, Supabase `tekiio.web`). Cuando Gaston esté conforme se crea Testing: rama `testing` desde `main`, Supabase `tekiio.web-testing` con schema + 002 + seed, y variables de Preview en Vercel. Hasta entonces la rama `testing` y el proyecto Supabase de Testing quedan sin uso.
 El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
+
+## Cambios del Product Owner (2-dic-2026) — posteriores al front aprobado
+- Menú: Servicios (antes Soluciones, ruta `/servicios`, 301 desde `/soluciones`), Productos, Industrias, Casos de Éxito, Alianzas, Quiénes somos.
+- «Localizaciones fiscales» → «Localizaciones» en todo el contenido.
+- Quiénes somos: «Por qué Tekiio» arriba; diferenciales Plug and Play / Operación multipaís / Productos e integraciones reescritos con contenido validado.
+- Globo: tierra uniforme (Natural Earth, `scripts/land.mjs`), rotación rápida fuera de las zonas con presencia.
+- Productos: solo contenido validado (Xtract, Suite Hospitality, Conectores). Alianzas: contenido de muestra (`DEMO_ALIANZAS` en `alianzas/page.tsx`); ocultar al delegar DNS.
+- Tests visuales: `quienes-somos` se omite por píxeles (diverge a propósito). Pendientes por lotes: logos Oracle/POTY, indicadores, 20 años, banner IA, ABM por país/industria, globo en hero del Home.

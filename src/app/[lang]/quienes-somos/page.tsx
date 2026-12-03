@@ -27,7 +27,11 @@ export default async function QuienesSomos({ params }: { params: Promise<{ lang:
   return (
     <section id="abw" className="abw pg" aria-labelledby="abw-t">
       <PageHero id="abw-t" eyebrow="Quiénes somos" a="Tecnología global." b="Conocimiento regional." sub="Hacemos que la tecnología empresarial compleja funcione de manera precisa, ágil y adaptada a cada organización." image={img('/_blob/162be0c1108d10f1b92ad04b3b1e64a8')} />
-      <div className="ab-s"><div className="ab-in ab-intro">
+      <div className="ab-s"><div className="ab-in">
+        <h2 data-rv style={d(0)}>Por qué <span>Tekiio</span></h2>
+        <ul className="ab-dg">{abDif.map((x, i) => (<li key={x[0]} className="ab-dc" data-rv style={d(i * 70)}><span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="cx-ic big" aria-hidden="true"><img src={iconOf(DIF_ICONS[i]!)} alt="" /></span><b>{x[0]}</b><span className="t">{x[1]}</span></li>))}</ul>
+      </div></div>
+      <div className="ab-s alt"><div className="ab-in ab-intro">
         <div>
           <h2 data-rv style={d(0)}><span>Consultoría, implementación y evolución</span> de tu operación</h2>
           <p className="ab-lead" data-rv style={d(80)}>Combinamos consultoría, implementación, integración, localización fiscal, desarrollo, soporte y evolución de sistemas de gestión empresarial sobre Oracle NetSuite.</p>
@@ -35,14 +39,10 @@ export default async function QuienesSomos({ params }: { params: Promise<{ lang:
         </div>
         <div className="ab-ph" data-rv style={d(120)} aria-hidden="true"><img src={img(metrics[2]!.img)} alt="" /></div>
       </div></div>
-      <div className="ab-s alt"><div className="ab-in"><ul className="ab-gl2">
+      <div className="ab-s"><div className="ab-in"><ul className="ab-gl2">
         {GL(metrics).map((g, i) => (<li key={g.t} className="ab-gc" data-rv style={d(i * 120)}><img className="bg" src={img(g.img)} alt="" aria-hidden="true" /><span className="veil" aria-hidden="true" />
           <span className="body"><span className="cx-ic" aria-hidden="true"><img src={iconOf(g.icon)} alt="" /></span><h3>{g.t}</h3><p>{g.d}</p></span></li>))}
       </ul></div></div>
-      <div className="ab-s"><div className="ab-in">
-        <h2 data-rv style={d(0)}>Por qué <span>Tekiio</span></h2>
-        <ul className="ab-dg">{abDif.map((x, i) => (<li key={x[0]} className="ab-dc" data-rv style={d(i * 70)}><span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="cx-ic big" aria-hidden="true"><img src={iconOf(DIF_ICONS[i]!)} alt="" /></span><b>{x[0]}</b><span className="t">{x[1]}</span></li>))}</ul>
-      </div></div>
       <div className="ab-s alt"><div className="ab-in">
         <h2 data-rv style={d(0)}>Tekiio <span>en cifras</span></h2>
         <ul className="ab-mg">{metrics.map((m, i) => (<li key={m.label} className="ab-mc" data-rv style={d(i * 80)}><img className="bg" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} /><span className="veil" aria-hidden="true" />

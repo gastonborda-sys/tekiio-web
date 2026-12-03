@@ -9,7 +9,7 @@ import { img } from '@/lib/content';
 import type { SiteData } from '@/lib/data/types';
 import graph from '@/data/hero_graph.json';
 const INTERVAL = 5000; // ref: L2171
-const ARIA = ['propuesta global y local', 'localizaciones fiscales', 'integraciones y evolución'];
+const ARIA = ['propuesta global y local', 'localizaciones', 'integraciones y evolución'];
 export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['hero'] }) {
   const [i, setI] = useState(0); const size = useBtnSize(); const router = useRouter();
   const vids = useRef<(HTMLVideoElement | null)[]>([]); const touch = useRef<{ x: number; y: number } | null>(null);

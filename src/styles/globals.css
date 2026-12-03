@@ -23,3 +23,15 @@ button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color
 .sl-pv .g,.g,.ct-info h3,.ct-globe h3,.ct-h3b,.lg-upd,.lg-link,.lg-art a,.sd-col h3,.sl-fic-c h3,.pnp-in h3,.ct-chk a{color:var(--color-accent-text)}
 .ftr-claim,.ftr-bot,.ftr-bot span,.ftr-off .city{color:#e4f6f8}
 .idt-c .n,.stp .n,.ab-dc .n{color:#7c8887}
+/* Listados Productos / Alianzas (derivado de las tarjetas del catálogo de Soluciones; docs/ds-gaps.md §7) */
+.pgx{background:var(--color-white)}
+.pgx-wrap{max-width:1200px;margin:0 auto;padding:56px 24px 72px}
+.pgx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pgx-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);color:var(--color-ink);text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-shadow:0 14px 30px -18px rgba(12,17,35,.35)}
+.pgx-card h3{margin:0;font-size:22px;line-height:1.2}.pgx-card p{margin:0;color:var(--color-ink-muted)}
+.pgx-idx{font-size:13px;color:#7c8887;letter-spacing:.08em}
+.pgx-tag{align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--color-cyan-pale);color:var(--color-accent-text)}
+.pgx-go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--color-accent-text)}
+.pgx-note{margin:0 0 24px;padding:12px 16px;border-radius:12px;background:var(--color-cream-light);color:var(--color-ink-muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){.pgx-card{transition:none}}

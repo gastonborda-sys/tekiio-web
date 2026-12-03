@@ -5,7 +5,7 @@
   "name": "Argentina",
   "iso": "AR",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/argentina",
+  "path": "/servicios/localizaciones-fiscales/argentina",
   "brief": "Localización fiscal de Argentina para Oracle NetSuite."
  },
  {
@@ -14,7 +14,7 @@
   "name": "Chile",
   "iso": "CL",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/chile",
+  "path": "/servicios/localizaciones-fiscales/chile",
   "brief": "Localización fiscal de Chile para Oracle NetSuite."
  },
  {
@@ -23,7 +23,7 @@
   "name": "Ecuador",
   "iso": "EC",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/ecuador",
+  "path": "/servicios/localizaciones-fiscales/ecuador",
   "brief": "Localización fiscal de Ecuador para Oracle NetSuite."
  },
  {
@@ -32,7 +32,7 @@
   "name": "Guatemala",
   "iso": "GT",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/guatemala",
+  "path": "/servicios/localizaciones-fiscales/guatemala",
   "brief": "Localización fiscal de Guatemala para Oracle NetSuite."
  },
  {
@@ -41,7 +41,7 @@
   "name": "Panamá",
   "iso": "PA",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/panama",
+  "path": "/servicios/localizaciones-fiscales/panama",
   "brief": "Localización fiscal de Panamá para Oracle NetSuite."
  },
  {
@@ -50,7 +50,7 @@
   "name": "Paraguay",
   "iso": "PY",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/paraguay",
+  "path": "/servicios/localizaciones-fiscales/paraguay",
   "brief": "Localización fiscal de Paraguay para Oracle NetSuite."
  },
  {
@@ -59,7 +59,7 @@
   "name": "Uruguay",
   "iso": "UY",
   "ready": true,
-  "path": "/soluciones/localizaciones-fiscales/uruguay",
+  "path": "/servicios/localizaciones-fiscales/uruguay",
   "brief": "Localización fiscal de Uruguay para Oracle NetSuite."
  },
  {
@@ -69,7 +69,7 @@
   "icon": "/_blob/e279f828278524d2fd4014841cf805c1",
   "brief": "Integrá finanzas, compras, inventarios y pedidos para gestionar la operación con información compartida.",
   "ready": true,
-  "path": "/soluciones/erp"
+  "path": "/servicios/erp"
  },
  {
   "id": "ns-conta",
@@ -78,7 +78,7 @@
   "icon": "/_blob/b11ba4a07beece9d26d33f057560a588",
   "brief": "Organizá registros contables, cuentas por cobrar y pagar, tesorería y cierre financiero.",
   "ready": true,
-  "path": "/soluciones/conta"
+  "path": "/servicios/conta"
  },
  {
   "id": "ns-global",
@@ -87,7 +87,7 @@
   "icon": "/_blob/dbc181844790ab2d192f4532e20b7095",
   "brief": "Coordiná subsidiarias, monedas y consolidación financiera con una visión de conjunto.",
   "ready": true,
-  "path": "/soluciones/global"
+  "path": "/servicios/global"
  },
  {
   "id": "ns-crm",
@@ -96,7 +96,7 @@
   "icon": "/_blob/7f1c1411f300b68e73132c93bc626026",
   "brief": "Conectá la información comercial y de clientes a lo largo de su relación con la empresa.",
   "ready": true,
-  "path": "/soluciones/crm"
+  "path": "/servicios/crm"
  },
  {
   "id": "ns-rrhh",
@@ -105,7 +105,7 @@
   "icon": "/_blob/2463fe1358222cbc22a06b50efd8d30e",
   "brief": "Vinculá la gestión de personas con la operación empresarial según los módulos y el alcance disponibles.",
   "ready": true,
-  "path": "/soluciones/rrhh"
+  "path": "/servicios/rrhh"
  },
  {
   "id": "ns-psa",
@@ -114,7 +114,7 @@
   "icon": "/_blob/10c928a16ee5f13aef04cffd880a0f24",
   "brief": "Coordiná proyectos, recursos, tiempos, gastos y facturación.",
   "ready": true,
-  "path": "/soluciones/psa"
+  "path": "/servicios/psa"
  },
  {
   "id": "ns-conect",
@@ -123,7 +123,7 @@
   "icon": "/_blob/b13ac56fc404e4e0189104e94811ae52",
   "brief": "Sincronizá información entre NetSuite y aplicaciones externas mediante conectores adecuados al proceso.",
   "ready": true,
-  "path": "/soluciones/conect"
+  "path": "/servicios/conect"
  },
  {
   "id": "ns-comercio",
@@ -132,7 +132,7 @@
   "icon": "/_blob/18343ceaa1807c0a36eeaa16c586ed09",
   "brief": "Relacioná ventas, pedidos, inventario y gestión financiera en los canales contemplados por la solución.",
   "ready": true,
-  "path": "/soluciones/comercio"
+  "path": "/servicios/comercio"
  },
  {
   "id": "ns-analitica",
@@ -141,7 +141,7 @@
   "icon": "/_blob/67c229c2d9a9a4874b5cb204363b2925",
   "brief": "Accedé a indicadores, reportes y análisis sobre información operativa y financiera.",
   "ready": true,
-  "path": "/soluciones/analitica"
+  "path": "/servicios/analitica"
  },
  {
   "id": "ns-infra",
@@ -150,7 +150,7 @@
   "icon": "/_blob/0d67b3a010b88cfaa4309a1d054f0624",
   "brief": "Conocé la base tecnológica y las condiciones de operación de la plataforma.",
   "ready": true,
-  "path": "/soluciones/infra"
+  "path": "/servicios/infra"
  },
  {
   "id": "ns-plataforma",
@@ -159,7 +159,7 @@
   "icon": "/_blob/7b2192250ee3f8e733db5b9f4917869d",
   "brief": "Extendé y adaptá NetSuite con configuraciones, automatizaciones e integraciones.",
   "ready": true,
-  "path": "/soluciones/plataforma"
+  "path": "/servicios/plataforma"
  },
  {
   "id": "ns-ia",
@@ -168,7 +168,7 @@
   "icon": "/_blob/d05627ba5c3937dec0056c84fac83e5f",
   "brief": "Explorá capacidades de IA pertinentes para tareas y procesos ya contemplados en NetSuite.",
   "ready": true,
-  "path": "/soluciones/ia"
+  "path": "/servicios/ia"
  },
  {
   "id": "esp-sh",
@@ -177,6 +177,6 @@
   "icon": "/_blob/d05627ba5c3937dec0056c84fac83e5f",
   "brief": "Conectá Oracle NetSuite con los sistemas de Oracle Hospitality y Restaurant Suite para integrar información operativa y financiera de hoteles y restaurantes.",
   "ready": true,
-  "path": "/soluciones/suite-hospitality"
+  "path": "/servicios/suite-hospitality"
  }
 ]

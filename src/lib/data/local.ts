@@ -7,10 +7,10 @@ import solGroups from '@/data/sol_groups.json'; import solItems from '@/data/sol
 import integr from '@/data/integr.json'; import syn from '@/data/syn.json'; import legal from '@/data/legal.json'; import ic from '@/data/ic.json';
 import offices from '@/data/offices.json'; import globe from '@/data/globe.json'; import countries from '@/data/countries.json'; import reasons from '@/data/reasons.json'; import sizes from '@/data/sizes.json';
 import nav from '@/data/nav.json'; import foot from '@/data/foot.json';
-const TARGET = ['/quienes-somos', '/soluciones', '/soluciones?g=esp'];
+const TARGET = ['/quienes-somos', '/servicios', '/servicios?g=esp'];
 const IND_SLUGS = ['logistica', 'manufactura', 'retail', 'alimentos-y-bebidas', 'servicios-financieros', 'tecnologia', 'hospitalidad', 'salud'];
-const NAVU: Record<string, string> = { Soluciones: '/soluciones', Industrias: '/industrias', Casos: '/casos-de-exito', 'Quiénes somos': '/quienes-somos' };
-const FOOTU: Record<string, string> = { Nosotros: '/quienes-somos', Soluciones: '/soluciones', Industrias: '/industrias', Capacitaciones: '/capacitaciones', 'Casos de éxito': '/casos-de-exito', Blog: '/blog', Contacto: '/contacto' };
+const NAVU: Record<string, string> = { Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', 'Quiénes somos': '/quienes-somos' };
+const FOOTU: Record<string, string> = { Nosotros: '/quienes-somos', Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', Capacitaciones: '/capacitaciones', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', Blog: '/blog', Contacto: '/contacto' };
 const homeBy = Object.fromEntries((homeCases as { name: string; lh: number }[]).map((h) => [h.name, h]));
 export function localData(): SiteData {
   return {

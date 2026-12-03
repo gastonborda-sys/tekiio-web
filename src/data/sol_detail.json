@@ -1,11 +1,11 @@
 {
  "fiscal-ar": {
-  "kicker": "Localizaciones fiscales · Argentina",
+  "kicker": "Localizaciones · Argentina",
   "title": "Localización fiscal de Argentina para Oracle NetSuite",
   "desc": "Facturación electrónica ante ARCA, retenciones, percepciones y Libro IVA Digital desde NetSuite.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -42,12 +42,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-cl": {
-  "kicker": "Localizaciones fiscales · Chile",
+  "kicker": "Localizaciones · Chile",
   "title": "Localización fiscal de Chile para Oracle NetSuite",
   "desc": "Facturación electrónica, retenciones en compras y actualización automática del tipo de cambio.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -84,12 +84,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-ec": {
-  "kicker": "Localizaciones fiscales · Ecuador",
+  "kicker": "Localizaciones · Ecuador",
   "title": "Localización fiscal de Ecuador para Oracle NetSuite",
   "desc": "Comprobantes electrónicos, retenciones en compras y Anexo Transaccional Simplificado desde NetSuite.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -126,12 +126,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-gt": {
-  "kicker": "Localizaciones fiscales · Guatemala",
+  "kicker": "Localizaciones · Guatemala",
   "title": "Localización fiscal de Guatemala para Oracle NetSuite",
   "desc": "Facturación electrónica, gestión del IVA y libros fiscales desde NetSuite.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -168,12 +168,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-pa": {
-  "kicker": "Localizaciones fiscales · Panamá",
+  "kicker": "Localizaciones · Panamá",
   "title": "Localización fiscal de Panamá para Oracle NetSuite",
   "desc": "Facturación electrónica, retenciones de ITBMS y anexos fiscales desde NetSuite.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -210,12 +210,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-py": {
-  "kicker": "Localizaciones fiscales · Paraguay",
+  "kicker": "Localizaciones · Paraguay",
   "title": "Localización fiscal de Paraguay para Oracle NetSuite",
   "desc": "Registro de comprobantes certificados, retenciones de IVA e INR y reportes fiscales locales.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -252,12 +252,12 @@
   "finText": "Te mostramos cómo funciona la localización en tu cuenta de NetSuite."
  },
  "fiscal-uy": {
-  "kicker": "Localizaciones fiscales · Uruguay",
+  "kicker": "Localizaciones · Uruguay",
   "title": "Localización fiscal de Uruguay para Oracle NetSuite",
   "desc": "Facturación electrónica, e-Remitos, e-Cobranzas y e-Resguardos desde NetSuite.",
   "demo": true,
   "valueTitle": "Adaptá NetSuite a la normativa de cada país",
-  "valueText": "Las localizaciones fiscales de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
+  "valueText": "Las localizaciones de Tekiio incorporan los requisitos tributarios y contables de cada mercado a los procesos de Oracle NetSuite. Según el país, automatizan el cálculo de impuestos, gestionan comprobantes y generan libros y reportes fiscales desde el ERP.",
   "blocks": [
    {
     "title": "Qué cubre toda localización",
@@ -412,7 +412,7 @@
    {
     "title": "Importante",
     "items": [
-     "La gestión global no reemplaza las adaptaciones fiscales locales: se complementa con las localizaciones fiscales de Tekiio."
+     "La gestión global no reemplaza las adaptaciones fiscales locales: se complementa con las localizaciones de Tekiio."
     ]
    }
   ],

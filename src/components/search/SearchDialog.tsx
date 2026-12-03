@@ -8,7 +8,7 @@ export function SearchDialog({ lang, index, syn, open, onClose }: { lang: string
   useEffect(() => { if (open) { setQ(''); setSec('Todo'); setSel(0); setTimeout(() => input.current?.focus(), 60); } }, [open]);
   const view = useMemo(() => {
     const qq = q.trim(); const base = qq ? searchRun(index, syn, qq) : index; const counts: Record<string, number> = {}; base.forEach((e) => { counts[e.sec] = (counts[e.sec] || 0) + 1; });
-    let list = base; if (!qq) list = ['Industrias', 'Soluciones', 'Casos de éxito', 'Tekiio', 'Oficinas'].map((s) => index.find((e) => e.sec === s)).filter(Boolean) as Entry[];
+    let list = base; if (!qq) list = ['Industrias', 'Servicios', 'Casos de Éxito', 'Tekiio', 'Oficinas'].map((s) => index.find((e) => e.sec === s)).filter(Boolean) as Entry[];
     const shown = sec === 'Todo' ? list : base.filter((e) => e.sec === sec); return { qq, list: shown.slice(0, 40), counts, total: base.length };
   }, [q, sec, index, syn]);
   const go = (e: Entry) => { onClose(); router.push(`/${lang}${e.path}`); if (e.anchor) setTimeout(() => document.getElementById(e.anchor!)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400); };

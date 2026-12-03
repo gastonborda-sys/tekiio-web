@@ -31,9 +31,9 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
       <div className="ct-hero">
         <svg className="sl-deco" viewBox="0 0 640 400" aria-hidden="true" focusable="false"><g fill="none" stroke="#27b7c7" strokeWidth="1.4"><circle cx="420" cy="200" r="190" strokeOpacity=".35" /><circle cx="420" cy="200" r="140" strokeOpacity=".5" /><circle cx="420" cy="200" r="90" strokeOpacity=".7" /></g><g fill="#27b7c7"><circle cx="262" cy="118" r="7" /><circle cx="560" cy="130" r="6" /><circle cx="470" cy="328" r="8" /><circle cx="330" cy="268" r="5" /></g></svg>
         <div className="ct-in">
-          <p className="ct-eb" data-rv style={d(0)}><i aria-hidden="true" /><span>Soluciones Tekiio</span></p>
-          <h1 id="sol-t" data-rv="sweep" style={d(80)}><span>Una base para gestionar.</span><span className="c2">Soluciones para tu operación.</span></h1>
-          <p className="ct-sub" data-rv style={d(200)}>Combinamos Oracle NetSuite, localizaciones fiscales y soluciones especializadas para conectar los procesos de tu empresa y adaptarlos a los mercados donde trabajás.</p>
+          <p className="ct-eb" data-rv style={d(0)}><i aria-hidden="true" /><span>Servicios Tekiio</span></p>
+          <h1 id="sol-t" data-rv="sweep" style={d(80)}><span>Una base para gestionar.</span><span className="c2">Servicios para tu operación.</span></h1>
+          <p className="ct-sub" data-rv style={d(200)}>Combinamos Oracle NetSuite, localizaciones y soluciones especializadas para conectar los procesos de tu empresa y adaptarlos a los mercados donde trabajás.</p>
           <div className="sl-cta-row" data-rv style={d(280)}>
             <div className="ds-btn"><Button size={size} onClick={() => document.getElementById('sol-cat')?.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' })}>Encontrá tu solución</Button></div>
             <div className="ds-btn"><Button variant="secondary" size={size} onClick={contact}>Hablar con un experto</Button></div>
@@ -86,7 +86,7 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
         <div className="pnp-h">
           <h2 id="pnp-t" data-rv style={d(0)}>Plug and <span>Play</span></h2>
           <div className="pnp-tx"><p className="lead" data-rv style={d(80)}>Integrá aplicaciones externas, módulos y funcionalidades preconfiguradas a Oracle NetSuite sin necesidad de desarrollar código complejo desde cero.</p>
-            <p data-rv style={d(140)}>Los conectores preconstruidos vinculan el ERP con plataformas de comercio electrónico, sistemas de punto de venta y otras herramientas de negocio. Las SuiteApps amplían las capacidades de NetSuite con funcionalidades específicas, como las localizaciones fiscales de Tekiio. Ambas se configuran y validan según los procesos de tu empresa.</p></div>
+            <p data-rv style={d(140)}>Los conectores preconstruidos vinculan el ERP con plataformas de comercio electrónico, sistemas de punto de venta y otras herramientas de negocio. Las SuiteApps amplían las capacidades de NetSuite con funcionalidades específicas, como las localizaciones de Tekiio. Ambas se configuran y validan según los procesos de tu empresa.</p></div>
         </div>
         <h3 data-rv style={d(0)}>Beneficios</h3>
         <ul className="pnp-g">{pnp.map((b, k) => (<li key={b[1]} className="pnp-c" data-rv style={d(k * 80)}><span className="ic"><img src={iconOf(b[0])} alt="" aria-hidden="true" /></span><b>{b[1]}</b><span className="d">{b[2]}</span></li>))}</ul>

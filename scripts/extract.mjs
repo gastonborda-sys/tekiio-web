@@ -11,7 +11,7 @@ const ctx = vm.createContext({ console });
 const D = vm.runInContext(code, ctx);
 const out = (n, v) => fs.writeFileSync(`src/data/${n}.json`, JSON.stringify(v, null, 1));
 const lower = (s) => s.toLowerCase();
-const map = { metrics: D.METRICS, countries: D.COUNTRIES, tzc: D.TZC, langs: D.LANGS, contact_t: D.T, office: D.OFFICE, reasons: D.REASONS, ic: D.IC, flags_svg: D.FV, sx: D.SX, sol_groups: D.SOL_GROUPS, fiscal: D.FISCAL, ns: D.NS, sol_items: D.SOL_ITEMS, steps: D.STEPS, sol_detail: D.SOL_DETAIL, nav: D.NAV, foot: D.FOOT, offices: D.OFFICES, globe: D.GLOBE, gland: D.GLAND, inds: D.INDS, home_cases: D.CASOS, integr: D.INTEGR, ind_kw: D.IND_KW, sec_order: D.SEC_ORDER, syn: D.SYN, why: D.WHY, ind8: D.IND8, cases: D.CASES, case_det: D.CASE_DET, sizes: D.SIZES, pnp: D.PNP, ab_dif: D.AB_DIF, net: D.NET, trust: D.TRUST, videos: D.VIDEOS };
+const map = { metrics: D.METRICS, countries: D.COUNTRIES, tzc: D.TZC, langs: D.LANGS, contact_t: D.T, office: D.OFFICE, reasons: D.REASONS, ic: D.IC, flags_svg: D.FV, sx: D.SX, sol_groups: D.SOL_GROUPS, fiscal: D.FISCAL, ns: D.NS, sol_items: D.SOL_ITEMS, steps: D.STEPS, sol_detail: D.SOL_DETAIL, nav: D.NAV, foot: D.FOOT, offices: D.OFFICES, globe: D.GLOBE, inds: D.INDS, home_cases: D.CASOS, integr: D.INTEGR, ind_kw: D.IND_KW, sec_order: D.SEC_ORDER, syn: D.SYN, why: D.WHY, ind8: D.IND8, cases: D.CASES, case_det: D.CASE_DET, sizes: D.SIZES, pnp: D.PNP, ab_dif: D.AB_DIF, net: D.NET, trust: D.TRUST, videos: D.VIDEOS };
 for (const [k, v] of Object.entries(map)) out(k, v);
 // Legales: HTML de L1618-1619 → secciones/artículos
 const legalLines = src.slice(1617, 1619).join('\n');

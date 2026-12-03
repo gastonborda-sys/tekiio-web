@@ -7,14 +7,17 @@ import fs from 'fs';
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 // vista -> ruta real. caso-ficha = Flybondi, industria-ficha = Logística, solucion-ficha ≡ soluciones (capturas idénticas; docs/contradicciones.md C-28)
 const ROUTES: Record<string, string> = {
-  home: '/es', soluciones: '/es/soluciones', 'solucion-ficha': '/es/soluciones', industrias: '/es/industrias', 'industria-ficha': '/es/industrias/logistica',
+  home: '/es', soluciones: '/es/servicios', 'solucion-ficha': '/es/servicios', industrias: '/es/industrias', 'industria-ficha': '/es/industrias/logistica',
   casos: '/es/casos-de-exito', 'caso-ficha': '/es/casos-de-exito/flybondi', 'quienes-somos': '/es/quienes-somos', contacto: '/es/contacto', legal: '/es/legales',
 };
 const WIDTHS = [375, 768, 1440];
+// Vistas que cambiaron a pedido del Product Owner de Tekiio (posterior al front aprobado): se verifican por comportamiento, no por píxeles. Ver docs/DECISIONES.md.
+const DIVERGED: Record<string, string> = { 'quienes-somos': '2-dic-2026: «Por qué Tekiio» pasa arriba' };
 const MAX_DIFF_RATIO = 0.08; // 8% de píxeles; ajustar con Gaston
 
 for (const [name, path] of Object.entries(ROUTES)) for (const w of WIDTHS) {
   test(`${name} @${w}`, async ({ browser }) => {
+    test.skip(name in DIVERGED, DIVERGED[name]);
     const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 812 : w < 1000 ? 1024 : 900 }, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => localStorage.setItem('tk-cookies', JSON.stringify({ an: false, mk: false, t: 1 })));
     const page = await ctx.newPage(); await page.goto(BASE + path); await page.waitForTimeout(1200);

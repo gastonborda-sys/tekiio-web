@@ -25,8 +25,8 @@ const sizes = J('sizes');
 ins('site_settings', ['key', 'value'], [['contact_email', js('marketing@tekiio.com')], ['company_size_buckets', js(sizes)], ['show_services', js(false)], ['footer_claim', js('Go global. Act local.')], ['copyright', js('© 2026 Tekiio')]].map((r) => [q(r[0]), r[1]]), 'on conflict (key) do update set value = excluded.value');
 ins('social_links', ['id', 'network', 'url', 'orden'], [['instagram', 'https://www.instagram.com/tekiio.oficial/'], ['linkedin', 'https://www.linkedin.com/company/tekiio-netsuite-global/'], ['youtube', 'https://www.youtube.com/@netsuite-tekiio'], ['facebook', 'https://www.facebook.com/grupo.tekiio/']].map((r, k) => [q(uid('social:' + r[0])), q(r[0]), q(r[1]), k]));
 // ---- navegación (header 4, footer 7 con Capacitaciones/Blog ocultos, legales 4)
-const NAVU = { Soluciones: '/soluciones', Industrias: '/industrias', Casos: '/casos-de-exito', 'Quiénes somos': '/quienes-somos' };
-const FOOTU = { Nosotros: '/quienes-somos', Soluciones: '/soluciones', Industrias: '/industrias', Capacitaciones: '/capacitaciones', 'Casos de éxito': '/casos-de-exito', Blog: '/blog', Contacto: '/contacto' };
+const NAVU = { Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', 'Quiénes somos': '/quienes-somos' };
+const FOOTU = { Nosotros: '/quienes-somos', Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', Capacitaciones: '/capacitaciones', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', Blog: '/blog', Contacto: '/contacto' };
 const navRows = [...J('nav').map((l, k) => ['header', l, NAVU[l], k, true, null]), ...J('foot').map((l, k) => ['footer_menu', l, FOOTU[l], k, !['Capacitaciones', 'Blog'].includes(l), null]),
   ['footer_legal', 'Política de privacidad', '/legales#lg-priv', 0, true, null], ['footer_legal', 'Política de cookies', '/legales#lg-cook', 1, true, null], ['footer_legal', 'Configurar cookies', '/legales', 2, true, 'open_cookie_settings'], ['footer_legal', 'Declaración de accesibilidad', '/legales#lg-acc', 3, true, null]];
 ins('nav_items', ['id', 'area', 'label', 'url', 'orden', 'visible', 'action'], navRows.map((r) => [q(uid(`nav:${r[0]}:${r[1]}`)), q(r[0]), i(r[1]), q(r[2]), r[3], q(r[4]), q(r[5])]));
@@ -35,7 +35,7 @@ ins('integration_groups', ['id', 'name', 'partners', 'keywords', 'orden'], J('in
 ins('metrics', ['id', 'sign', 'value', 'unit', 'label', 'image_id', 'pos', 'orden'], J('metrics').map((m, k) => [q(uid('metric:' + m.label)), q(m.sign), m.v, q(m.unit), i(m.label), q(mid(m.img)), q(m.pos), k]));
 ins('trust_logos', ['id', 'name', 'media_id', 'dark_tone', 'orden'], J('trust').map((t, k) => [q(uid('trust:' + t[0])), q(t[0]), q(mid(t[1])), q(!!t[2]), k]));
 // ---- hero
-const hero = J('hero'), videos = J('videos'); const TARGET = ['/quienes-somos', '/soluciones', '/soluciones?g=esp'];
+const hero = J('hero'), videos = J('videos'); const TARGET = ['/quienes-somos', '/servicios', '/servicios?g=esp'];
 ins('hero_slides', ['id', 'eyebrow', 'title_1', 'title_2', 'lead', 'cta_label', 'cta_url', 'image_id', 'video_id', 'object_pos', 'with_graph', 'orden'], hero.map((s, k) => [q(uid('hero:' + s.n)), i(s.eyebrow), i(s.t1), i(s.t2), i(s.lead), i(s.cta), q(TARGET[k]), q(mid(s.image)), q(mid(videos[k])), q(s.pos), q(k === 2), k]));
 // ---- soluciones
 const groups = J('sol_groups'); ins('solution_groups', ['id', 'label', 'short', 'title', 'text', 'orden'], groups.map((g, k) => [q(g.id), i(g.label), i(g.short), i(g.title), i(g.text), k]));

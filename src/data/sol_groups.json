@@ -1,8 +1,8 @@
 [
  {
   "id": "fiscal",
-  "label": "Localizaciones fiscales LATAM",
-  "short": "Localizaciones fiscales",
+  "label": "Localizaciones LATAM",
+  "short": "Localizaciones",
   "title": "Cada país tiene sus requisitos. Tu sistema tiene que contemplarlos.",
   "text": "Adaptamos NetSuite a los procesos fiscales de cada mercado mediante localizaciones que incorporan configuraciones, automatizaciones y flujos específicos por país."
  },

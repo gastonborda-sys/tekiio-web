@@ -9,10 +9,11 @@ export function PresenceGlobe({ globe: G }: { globe: [string, string, string, nu
   const scene = useRef<HTMLDivElement>(null); const cvRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = cvRef.current, sc = scene.current; if (!cv || !sc) return;
-    const A = (land as { a: number[]; b: number[] }).a, B = (land as { a: number[]; b: number[] }).b, D = Math.PI / 180, F0 = 14 * D, cf = Math.cos(F0), sf = Math.sin(F0);
+    const A = (land as { a: number[] }).a, D = Math.PI / 180, F0 = 14 * D, cf = Math.cos(F0), sf = Math.sin(F0);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const g = { lon: -62, last: 0, hold: false, drag: false, rez: 0 }; let raf = 0; let px = 0;
-    const speed = (l: number) => { l = ((l + 540) % 360) - 180; if (l >= -100 && l < 45) return 8; if (l >= 45 && l < 180) return 20; return 60; };
+    // Lento donde hay banderas (América + España); rápido y suavizado en el resto, hasta volver al punto de partida.
+    const speed = (l: number) => { l = ((l + 540) % 360) - 180; const ramp = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a))); const fast = l >= 0 ? ramp(l, 12, 40) : 1 - ramp(l, -135, -100); return 8 + 112 * fast; };
     const down = (e: PointerEvent) => { g.drag = true; px = e.clientX; cv.classList.add('drag'); try { cv.setPointerCapture(e.pointerId); } catch {} };
     const move = (e: PointerEvent) => { if (!g.drag) return; const R = cv.clientWidth / 2; g.lon -= ((e.clientX - px) / R / D) * 0.9; px = e.clientX; };
     const up = () => { if (!g.drag) return; g.drag = false; cv.classList.remove('drag'); g.rez = performance.now() + 2500; };
@@ -35,10 +36,8 @@ export function PresenceGlobe({ globe: G }: { globe: [string, string, string, nu
       const line = (pts: [number, number, number][]) => { c.beginPath(); let st = false; for (const q of pts) { if (q[2] > 0) { const x = o + R * q[0], y = o - R * q[1]; st ? c.lineTo(x, y) : c.moveTo(x, y); st = true; } else st = false; } c.stroke(); };
       for (let lo = -180; lo < 180; lo += 30) { const a: [number, number, number][] = []; for (let la = -90; la <= 90; la += 5) a.push(pr(la, lo)); line(a); }
       for (let la = -60; la <= 60; la += 30) { const a: [number, number, number][] = []; for (let lo = -180; lo <= 180; lo += 5) a.push(pr(la, lo)); line(a); }
-      c.fillStyle = 'rgba(39,183,199,.42)';
-      for (let i = 0; i < A.length; i += 2) { const q = pr(A[i]! / 2, A[i + 1]! / 2); if (q[2] > 0.02) { c.globalAlpha = Math.min(1, q[2] * 2.2); c.beginPath(); c.arc(o + R * q[0], o - R * q[1], 1.15, 0, 7); c.fill(); } }
-      c.fillStyle = '#1b8e9c';
-      for (let i = 0; i < B.length; i += 2) { const q = pr(B[i]! / 2, B[i + 1]! / 2); if (q[2] > 0.02) { c.globalAlpha = Math.min(1, q[2] * 2.2); c.beginPath(); c.arc(o + R * q[0], o - R * q[1], 1.9, 0, 7); c.fill(); } }
+      c.fillStyle = 'rgba(39,183,199,.5)';
+      for (let i = 0; i < A.length; i += 2) { const q = pr(A[i]! / 10, A[i + 1]! / 10); if (q[2] > 0.02) { c.globalAlpha = Math.min(1, q[2] * 2.2); c.beginPath(); c.arc(o + R * q[0], o - R * q[1], 1.25, 0, 7); c.fill(); } }
       c.globalAlpha = 1;
       btns.forEach((b) => { const q = pr(+b.dataset.lat!, +b.dataset.lon!), vis = q[2] > 0.18; b.style.visibility = vis ? 'visible' : 'hidden'; b.style.opacity = String(vis ? Math.min(1, (q[2] - 0.18) * 4) : 0); b.style.transform = `translate(${(o + R * q[0]).toFixed(1)}px,${(o - R * q[1]).toFixed(1)}px)`; });
     };
