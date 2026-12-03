@@ -441,12 +441,12 @@ insert into integration_groups (id, name, partners, keywords, orden) values
 on conflict do nothing;
 
 insert into metrics (id, sign, value, unit, label, image_id, pos, orden, description, featured) values
-  ('b644a515-bb2e-5071-a156-0673e564584e', '+', 300, '', '{"es":"Casos de éxito"}'::jsonb, '96b27c00-6b88-5c32-a312-d85807e2f95d', '30% 50%', 0, null, false),
-  ('3c529417-fe5f-5bf3-aa22-5eecad01b1a9', '', 93, '%', '{"es":"Tasa de permanencia"}'::jsonb, 'be5f7767-2913-5bf3-a22d-75a7e232abf5', '40% 50%', 1, null, false),
-  ('82a01739-b71e-57c9-a8d4-14d951cd2d5c', '+', 82, '%', '{"es":"Cobertura en América Latina"}'::jsonb, '92dedbbc-6149-5e94-af2a-572d57aa6e33', '60% 50%', 2, null, false),
-  ('94548648-d6fe-5384-a813-a66d0ed0b457', '', 9, '', '{"es":"Países con presencia local"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 3, null, false),
-  ('4f0ec8f2-3c97-570e-a3fd-18099fec9ab7', '+', 150, '', '{"es":"Talento humano"}'::jsonb, 'ba3ee7ac-5fe4-5f56-ad91-8e2ab66fda8e', '30% 50%', 4, null, false),
-  ('5dc6b1d5-b98a-5932-a9aa-e6b309d8fcfb', '+', 20, '', '{"es":"Años de experiencia"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 5, null, true)
+  ('b644a515-bb2e-5071-a156-0673e564584e', '+', 300, '', '{"es":"Casos de éxito"}'::jsonb, '96b27c00-6b88-5c32-a312-d85807e2f95d', '30% 50%', 0, '{"es":"Proyectos de implementación y evolución sobre Oracle NetSuite en distintas industrias."}'::jsonb, false),
+  ('3c529417-fe5f-5bf3-aa22-5eecad01b1a9', '', 93, '%', '{"es":"Tasa de permanencia"}'::jsonb, 'be5f7767-2913-5bf3-a22d-75a7e232abf5', '40% 50%', 1, '{"es":"Porcentaje de clientes que continúa trabajando con Tekiio."}'::jsonb, false),
+  ('82a01739-b71e-57c9-a8d4-14d951cd2d5c', '+', 82, '%', '{"es":"Cobertura en América Latina"}'::jsonb, '92dedbbc-6149-5e94-af2a-572d57aa6e33', '60% 50%', 2, '{"es":"Alcance de Tekiio en la región, con conocimiento de cada mercado."}'::jsonb, false),
+  ('94548648-d6fe-5384-a813-a66d0ed0b457', '', 9, '', '{"es":"Países con presencia local"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 3, '{"es":"Países donde Tekiio cuenta con equipos que conocen la regulación y la operación local."}'::jsonb, false),
+  ('4f0ec8f2-3c97-570e-a3fd-18099fec9ab7', '+', 150, '', '{"es":"Talento humano"}'::jsonb, 'ba3ee7ac-5fe4-5f56-ad91-8e2ab66fda8e', '30% 50%', 4, '{"es":"Profesionales con conocimiento técnico y de negocio al servicio de tu operación."}'::jsonb, false),
+  ('5dc6b1d5-b98a-5932-a9aa-e6b309d8fcfb', '+', 20, '', '{"es":"Años de experiencia"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 5, '{"es":"Años de trayectoria de Tekiio dentro del ecosistema Oracle NetSuite."}'::jsonb, true)
 on conflict do nothing;
 
 insert into trust_logos (id, name, media_id, dark_tone, orden) values
@@ -496,10 +496,11 @@ insert into trust_logos (id, name, media_id, dark_tone, orden) values
   ('ca97635b-a10b-5e62-a56c-34d5e38df449', '2innovate', 'caf11b9c-decf-5484-a576-33e5629a6a60', false, 43)
 on conflict do nothing;
 
-insert into hero_slides (id, eyebrow, title_1, title_2, lead, cta_label, cta_url, image_id, video_id, object_pos, with_graph, orden) values
-  ('f469cf6a-a72a-5ae1-afa8-499e90502cca', '{"es":"Go global. Act local."}'::jsonb, '{"es":"Tecnología global."}'::jsonb, '{"es":"Conocimiento de tu realidad."}'::jsonb, '{"es":"Entendemos tu negocio, implementamos soluciones y conectamos tu operación. Un equipo con capacidad técnica y conocimiento técnico, multilingüe y global."}'::jsonb, '{"es":"Conocé Tekiio"}'::jsonb, '/quienes-somos', 'c6858010-0285-5efa-aba1-53fbcc8ec6be', '1302093b-c250-5400-a8ed-4ba377672737', '62% 50%', false, 0),
-  ('28d46bbd-48de-596e-ac5b-5c1a59db9253', '{"es":"Act local."}'::jsonb, '{"es":"Operar globalmente"}'::jsonb, '{"es":"exige conocer cada país."}'::jsonb, '{"es":"Impuestos, facturación electrónica y reportes locales: adaptamos NetSuite a los requerimientos fiscales de los mercados donde opera tu empresa."}'::jsonb, '{"es":"Explorá las localizaciones"}'::jsonb, '/servicios', 'dea4bfc1-74e2-5152-a6dd-8ffc5ddeabae', '070c0022-c61c-5053-ad78-246f003f2876', '78% 50%', false, 1),
-  ('75a912df-e08b-5dfb-a7bb-3917cb1780ea', '{"es":"Todo conectado."}'::jsonb, '{"es":"Tu operación va"}'::jsonb, '{"es":"más allá del ERP."}'::jsonb, '{"es":"Conectamos banca, e-commerce, logística y aplicaciones empresariales. Extendemos tu solución con integraciones, automatizaciones y desarrollos específicos."}'::jsonb, '{"es":"Explorá nuestras soluciones"}'::jsonb, '/servicios?g=esp', 'cfd326bc-8bd4-5274-afd0-37c8664f62c6', 'dcbddd7b-be35-5ca5-ad8a-61d45ad622a3', '60% 50%', true, 2)
+insert into hero_slides (id, eyebrow, title_1, title_2, lead, cta_label, cta_url, image_id, video_id, object_pos, with_graph, kind, orden) values
+  ('fc63aa85-2620-59ad-aecc-8bd2b7727ef4', '{"es":"Inteligencia artificial"}'::jsonb, '{"es":"IA aplicada"}'::jsonb, '{"es":"a tu operación."}'::jsonb, '{"es":"Explorá capacidades de IA de Oracle NetSuite y de nuestros productos para automatizar tareas y tener más visibilidad de tus procesos."}'::jsonb, '{"es":"Conocé nuestros productos"}'::jsonb, '/productos', null, null, '50% 50%', false, 'ai', 0),
+  ('f469cf6a-a72a-5ae1-afa8-499e90502cca', '{"es":"Go global. Act local."}'::jsonb, '{"es":"Tecnología global."}'::jsonb, '{"es":"Conocimiento de tu realidad."}'::jsonb, '{"es":"Entendemos tu negocio, implementamos soluciones y conectamos tu operación. Un equipo con capacidad técnica y conocimiento técnico, multilingüe y global."}'::jsonb, '{"es":"Conocé Tekiio"}'::jsonb, '/quienes-somos', 'c6858010-0285-5efa-aba1-53fbcc8ec6be', '1302093b-c250-5400-a8ed-4ba377672737', '62% 50%', false, 'map', 1),
+  ('28d46bbd-48de-596e-ac5b-5c1a59db9253', '{"es":"Act local."}'::jsonb, '{"es":"Operar globalmente"}'::jsonb, '{"es":"exige conocer cada país."}'::jsonb, '{"es":"Impuestos, facturación electrónica y reportes locales: adaptamos NetSuite a los requerimientos fiscales de los mercados donde opera tu empresa."}'::jsonb, '{"es":"Explorá las localizaciones"}'::jsonb, '/servicios', 'dea4bfc1-74e2-5152-a6dd-8ffc5ddeabae', '070c0022-c61c-5053-ad78-246f003f2876', '78% 50%', false, 'photo', 2),
+  ('75a912df-e08b-5dfb-a7bb-3917cb1780ea', '{"es":"Todo conectado."}'::jsonb, '{"es":"Tu operación va"}'::jsonb, '{"es":"más allá del ERP."}'::jsonb, '{"es":"Conectamos banca, e-commerce, logística y aplicaciones empresariales. Extendemos tu solución con integraciones, automatizaciones y desarrollos específicos."}'::jsonb, '{"es":"Explorá nuestras soluciones"}'::jsonb, '/servicios?g=esp', 'cfd326bc-8bd4-5274-afd0-37c8664f62c6', 'dcbddd7b-be35-5ca5-ad8a-61d45ad622a3', '60% 50%', true, 'graph', 3)
 on conflict do nothing;
 
 insert into solution_groups (id, label, short, title, text, orden) values

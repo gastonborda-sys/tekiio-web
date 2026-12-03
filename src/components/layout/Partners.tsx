@@ -7,7 +7,7 @@ export function OracleMark({ className = '' }: { className?: string }) {
 export function Partners() {
   return (
     <div className="ns-band" data-rv style={{ '--d': '240ms' } as React.CSSProperties}>
-      <img className="poty" src="/brand/poty-2025.svg" alt="Oracle NetSuite Partner of the Year 2025" width={150} height={49} />
+      <img className="poty" src="/brand/poty-2025.svg" alt="Oracle NetSuite Partner of the Year 2025" width={157} height={49} />
       <span className="ns-sep" aria-hidden="true" />
       <p className="ns-mark inv"><img src="/brand/netsuite-negative.svg" alt="Oracle NetSuite" width={92} height={33} /><span>Solution Provider Partner</span></p>
     </div>

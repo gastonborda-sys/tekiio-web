@@ -46,7 +46,7 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .ns-mark img{display:block;height:26px;width:auto}
 .ns-mark.inv{margin:0;color:#e4f6f8}
 .ns-band{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:40px;color:#e4f6f8}
-.ns-band .poty{height:49px;width:auto;opacity:.95}
+.ns-band .poty{height:56px;width:auto;opacity:.95}
 .ns-sep{width:1px;height:36px;background:rgba(228,246,248,.35)}
 @media(max-width:560px){.ns-sep{display:none}.ns-band{gap:16px;margin-top:28px}}
 .n-link{white-space:nowrap}
