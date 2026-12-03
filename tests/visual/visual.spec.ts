@@ -11,10 +11,14 @@ const ROUTES: Record<string, string> = {
   casos: '/es/casos-de-exito', 'caso-ficha': '/es/casos-de-exito/flybondi', 'quienes-somos': '/es/quienes-somos', contacto: '/es/contacto', legal: '/es/legales',
 };
 const WIDTHS = [375, 768, 1440];
+// Línea base vigente: tests/baselines/<ancho>-<vista>.webp (capturas del front ya con los cambios del PO, 3-dic-2026).
+// Si no existe, se usa la captura aprobada original de reference/screens. Regenerar: UPDATE_BASELINE=1 npx playwright test tests/visual/visual.spec.ts
+const refPath = (w: number, name: string) => { const b = `tests/baselines/${w}-${name}.webp`; return fs.existsSync(b) ? b : `reference/screens/${w}-${name}.webp`; };
+const saveBaseline = async (png: Buffer, w: number, name: string) => { fs.mkdirSync('tests/baselines', { recursive: true }); await sharp(png).webp({ quality: 88 }).toFile(`tests/baselines/${w}-${name}.webp`); };
 // Vistas que cambiaron a pedido del Product Owner de Tekiio (posterior al front aprobado): se verifican por comportamiento, no por píxeles. Ver docs/DECISIONES.md.
 // Tolerancia mayor (textos «Servicios»/«Localizaciones» y menú de 6 ítems cambiaron a pedido del PO).
-const TOL: Record<string, number> = { soluciones: 0.12, 'solucion-ficha': 0.12 };
-const DIVERGED: Record<string, string> = { 'quienes-somos': '2-dic-2026: «Por qué Tekiio» pasa arriba' };
+const TOL: Record<string, number> = {};
+const DIVERGED: Record<string, string> = {};
 const MAX_DIFF_RATIO = 0.08; // 8% de píxeles; ajustar con Gaston
 
 for (const [name, path] of Object.entries(ROUTES)) for (const w of WIDTHS) {
@@ -24,8 +28,9 @@ for (const [name, path] of Object.entries(ROUTES)) for (const w of WIDTHS) {
     await ctx.addInitScript(() => localStorage.setItem('tk-cookies', JSON.stringify({ an: false, mk: false, t: 1 })));
     const page = await ctx.newPage(); await page.goto(BASE + path); await page.waitForTimeout(1200);
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
-    const got = PNG.sync.read(await page.screenshot({ fullPage: true }));
-    const ref = await sharp(`reference/screens/${w}-${name}.webp`).png().toBuffer();
+    const shot = await page.screenshot({ fullPage: true }); if (process.env.UPDATE_BASELINE) await saveBaseline(shot, w, name);
+    const got = PNG.sync.read(shot);
+    const ref = await sharp(refPath(w, name)).png().toBuffer();
     const exp = PNG.sync.read(ref);
     const h = Math.min(got.height, exp.height), diff = new PNG({ width: w, height: h });
     const crop = (p: PNG) => { const o = new PNG({ width: w, height: h }); PNG.bitblt(p, o, 0, 0, w, h, 0, 0); return o; };
@@ -45,7 +50,8 @@ for (const w of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: hh }, reducedMotion: 'reduce' });
     const page = await ctx.newPage(); await page.goto(BASE + '/es'); await page.waitForTimeout(2200);
     await expect(page.getByRole('dialog', { name: /cookies/i })).toBeVisible();
-    const got = PNG.sync.read(await page.screenshot()); const exp = PNG.sync.read(await sharp(`reference/screens/${w}-banner-cookies.webp`).png().toBuffer());
+    const shot = await page.screenshot(); if (process.env.UPDATE_BASELINE) await saveBaseline(shot, w, 'banner-cookies');
+    const got = PNG.sync.read(shot); const exp = PNG.sync.read(await sharp(refPath(w, 'banner-cookies')).png().toBuffer());
     const h = Math.min(got.height, exp.height), diff = new PNG({ width: w, height: h });
     const crop = (p: PNG) => { const o = new PNG({ width: w, height: h }); PNG.bitblt(p, o, 0, 0, w, h, 0, 0); return o; };
     const n = pixelmatch(crop(got).data, crop(exp).data, diff.data, w, h, { threshold: 0.2 });

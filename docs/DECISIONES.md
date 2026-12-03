@@ -32,3 +32,5 @@ El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
 - Globo: tierra uniforme (Natural Earth, `scripts/land.mjs`), rotación rápida fuera de las zonas con presencia.
 - Productos: solo contenido validado (Xtract, Suite Hospitality, Conectores). Alianzas: contenido de muestra (`DEMO_ALIANZAS` en `alianzas/page.tsx`); ocultar al delegar DNS.
 - Tests visuales: `quienes-somos` se omite por píxeles (diverge a propósito). Pendientes por lotes: logos Oracle/POTY, indicadores, 20 años, banner IA, ABM por país/industria, globo en hero del Home.
+- Tests visuales (3-dic-2026): línea base vigente en `tests/baselines/` (front con cambios del PO). `reference/screens` queda como captura aprobada original. Regenerar con `UPDATE_BASELINE=1 npx playwright test tests/visual/visual.spec.ts`.
+- Lote 2 hecho: lockup Tekiio+NetSuite SP en header, NetSuite en pie/heros/bandas CTA, POTY 2025 (placeholder, falta archivo), +20 años (1.ª), indicadores con hover ampliado (texto descriptivo pendiente de Tekiio), slide de IA (borrador), globo en el hero con España y EE. UU. Migración `005_metrics_extra.sql`.
