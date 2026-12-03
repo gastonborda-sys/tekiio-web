@@ -12,6 +12,8 @@ const ROUTES: Record<string, string> = {
 };
 const WIDTHS = [375, 768, 1440];
 // Vistas que cambiaron a pedido del Product Owner de Tekiio (posterior al front aprobado): se verifican por comportamiento, no por píxeles. Ver docs/DECISIONES.md.
+// Tolerancia mayor (textos «Servicios»/«Localizaciones» y menú de 6 ítems cambiaron a pedido del PO).
+const TOL: Record<string, number> = { soluciones: 0.12, 'solucion-ficha': 0.12 };
 const DIVERGED: Record<string, string> = { 'quienes-somos': '2-dic-2026: «Por qué Tekiio» pasa arriba' };
 const MAX_DIFF_RATIO = 0.08; // 8% de píxeles; ajustar con Gaston
 
@@ -32,7 +34,7 @@ for (const [name, path] of Object.entries(ROUTES)) for (const w of WIDTHS) {
     fs.writeFileSync(`test-results/visual/${name}-${w}-diff.png`, PNG.sync.write(diff));
     expect(Math.abs(got.height - exp.height) / exp.height, 'alto de página').toBeLessThan(0.1);
     // La captura de referencia del banner @768 sale con la barra de métricas aún sin revelar (blanca): artefacto de captura, se tolera hasta 12 %
-    expect(n / (w * h), 'píxeles distintos').toBeLessThan(MAX_DIFF_RATIO);
+    expect(n / (w * h), 'píxeles distintos').toBeLessThan(TOL[name] ?? MAX_DIFF_RATIO);
   });
 }
 
