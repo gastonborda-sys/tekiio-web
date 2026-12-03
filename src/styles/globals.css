@@ -35,3 +35,19 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .pgx-go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--color-accent-text)}
 .pgx-note{margin:0 0 24px;padding:12px 16px;border-radius:12px;background:var(--color-cream-light);color:var(--color-ink-muted);font-size:14px}
 @media(prefers-reduced-motion:reduce){.pgx-card{transition:none}}
+/* Presencia Oracle NetSuite (PO, 2-dic-2026) */
+.logo img{height:23px}
+@media(max-width:1023px){.hdr-in{gap:10px}}
+@media(min-width:640px) and (max-width:1023px){.logo img{height:30px}}
+@media(min-width:1024px){.logo img{height:30px}}
+@media(min-width:1280px){.logo img{height:36px}}
+@media(min-width:1440px){.logo img{height:40px}}
+.ns-mark{display:flex;align-items:center;gap:10px;margin:22px 0 0;color:var(--color-ink-muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.ns-mark img{display:block;height:26px;width:auto}
+.ns-mark.inv{margin:0;color:#e4f6f8}
+.ns-band{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:40px;color:#e4f6f8}
+.ns-band .poty{height:49px;width:auto;opacity:.95}
+.ns-sep{width:1px;height:36px;background:rgba(228,246,248,.35)}
+@media(max-width:560px){.ns-sep{display:none}.ns-band{gap:16px;margin-top:28px}}
+.n-link{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1279px){.nav{gap:10px}.n-link{font-size:14px;padding:0 2px}.hdr-in{padding:0 20px;gap:12px}.hdr-cta .ds-btn,.hdr-cta button{font-size:13px}}

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { OracleMark } from './Partners';
 // ref: Main.dc.html:L1280-L1284 (ct-hero), L1451-L1457 / L1512-L1517 / L1549-L1553 / L1610-L1614 (.hx) · eyebrow con raya y punto, H1 en 2 tonos, sub
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export function PageHero({ eyebrow, a, b, sub, image, id, variant = 'hx', children }: { eyebrow: string; a: string; b?: string; sub?: string; image?: string; id: string; variant?: 'hx' | 'ct'; children?: ReactNode }) {
@@ -8,6 +9,7 @@ export function PageHero({ eyebrow, a, b, sub, image, id, variant = 'hx', childr
       <h1 id={id} data-rv="sweep" style={d(80)}><span>{a}</span>{b && <span className="c2">{b}</span>}</h1>
       {sub && <p className="ct-sub" data-rv style={d(200)}>{sub}</p>}
       {children}
+      <OracleMark />
     </div>
   );
   return variant === 'ct'

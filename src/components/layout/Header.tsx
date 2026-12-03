@@ -27,7 +27,7 @@ export function Header({ lang, nav, onSearch }: { lang: Lang; nav: NavItem[]; on
   return (
     <header className={`hdr ${scrolled ? 'scrolled' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape' && menu) setMenu(false); }}>
       <div className="hdr-in">
-        <Link className="logo" href={`/${lang}`} aria-label="Tekiio, inicio"><img src="/brand/logo-positive-full-color.svg" alt="Tekiio" width={112} height={32} /></Link>
+        <Link className="logo" href={`/${lang}`} aria-label="Tekiio, inicio"><img src="/brand/lockup-sp.svg" alt="Tekiio, Oracle NetSuite Solution Provider Partner" width={160} height={30} /></Link>
         <nav className="nav" aria-label="Principal">
           {items.map((n) => (<Link key={n.url} className={`n-link ${activeUrl === n.url ? 'on' : ''}`} href={withLang(lang, n.url)} aria-current={activeUrl === n.url ? 'page' : undefined}>{n.label}</Link>))}
         </nav>

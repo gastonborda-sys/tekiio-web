@@ -13,7 +13,7 @@ export function Footer({ lang, nav, social, offices }: { lang: string; nav: Site
       <div className="ftr-in">
         <div className="ftr-top">
           <div data-rv style={rv(0)}>
-            <Link className="ftr-logo" href={`/${lang}`} aria-label="Tekiio, inicio"><img src="/brand/logo-negative-full-color.svg" alt="Tekiio" width={126} height={36} /></Link>
+            <Link className="ftr-logo" href={`/${lang}`} aria-label="Tekiio, inicio"><img src="/brand/lockup-negative.svg" alt="Tekiio, Oracle NetSuite" width={226} height={36} /></Link>
             <p className="ftr-claim">Go global. Act local.</p>
             <ul className="ftr-soc" aria-label="Redes sociales">
               {social.map((s) => (<li key={s.key}><a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}><SocialIcon name={s.key} /></a></li>))}
