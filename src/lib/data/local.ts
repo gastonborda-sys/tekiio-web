@@ -1,13 +1,12 @@
 // Semilla local (src/data/*.json, extraída del prototipo): fallback de desarrollo y fuente del seed.sql.
 import type { SiteData } from './types';
-import metrics from '@/data/metrics.json'; import trust from '@/data/trust.json'; import hero from '@/data/hero.json'; import videos from '@/data/videos.json';
+import metrics from '@/data/metrics.json'; import trust from '@/data/trust.json'; import hero from '@/data/hero.json';
 import homeCases from '@/data/home_cases.json'; import ind8 from '@/data/ind8.json'; import inds from '@/data/inds.json'; import indKw from '@/data/ind_kw.json';
 import why from '@/data/why.json'; import abDif from '@/data/ab_dif.json'; import cases from '@/data/cases.json'; import caseDet from '@/data/case_det.json';
 import solGroups from '@/data/sol_groups.json'; import solItems from '@/data/sol_items.json'; import solDetail from '@/data/sol_detail.json'; import steps from '@/data/steps.json'; import pnp from '@/data/pnp.json';
 import integr from '@/data/integr.json'; import syn from '@/data/syn.json'; import legal from '@/data/legal.json'; import ic from '@/data/ic.json';
 import offices from '@/data/offices.json'; import globe from '@/data/globe.json'; import countries from '@/data/countries.json'; import reasons from '@/data/reasons.json'; import sizes from '@/data/sizes.json';
 import nav from '@/data/nav.json'; import foot from '@/data/foot.json';
-const TARGET = ['/quienes-somos', '/servicios', '/servicios?g=esp'];
 const IND_SLUGS = ['logistica', 'manufactura', 'retail', 'alimentos-y-bebidas', 'servicios-financieros', 'tecnologia', 'hospitalidad', 'salud'];
 const NAVU: Record<string, string> = { Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', 'Quiénes somos': '/quienes-somos' };
 const FOOTU: Record<string, string> = { Nosotros: '/quienes-somos', Servicios: '/servicios', Productos: '/productos', Industrias: '/industrias', Capacitaciones: '/capacitaciones', 'Casos de Éxito': '/casos-de-exito', Alianzas: '/alianzas', Blog: '/blog', Contacto: '/contacto' };
@@ -22,7 +21,7 @@ export function localData(): SiteData {
     },
     social: [{ key: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/tekiio.oficial/' }, { key: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/tekiio-netsuite-global/' }, { key: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@netsuite-tekiio' }, { key: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/grupo.tekiio/' }],
     offices: offices as [string, string][], globe: globe as SiteData['globe'], countries: countries as SiteData['countries'], reasons: reasons as string[],
-    hero: hero.map((s, k) => ({ n: s.n, pos: s.pos, image: s.image, eyebrow: s.eyebrow, t1: s.t1, t2: s.t2, lead: s.lead, cta: s.cta, target: TARGET[k]!, video: (videos as string[])[k]! })),
+    hero: (hero as SiteData['hero']).map((s) => ({ ...s })),
     metrics, trust: trust as SiteData['trust'], homeCases,
     industries: ind8.map((x, k) => { const o = inds[x.k]!; return { slug: IND_SLUGS[k]!, label: x.label, sub: x.sub, need: x.need, img: o.img, icon: o.icon, des: x.des, prop: x.prop, rel: x.rel, kw: (indKw as Record<string, string>)[o.label] ?? '' }; }),
     why, differentiators: abDif as [string, string][],

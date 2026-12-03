@@ -38,5 +38,15 @@
   "label": "Talento humano",
   "img": "/_blob/82684e293e01e713ef5809a94f583620",
   "pos": "30% 50%"
+ },
+ {
+  "sign": "+",
+  "v": 20,
+  "unit": "",
+  "label": "Años de experiencia",
+  "img": "/_blob/162be0c1108d10f1b92ad04b3b1e64a8",
+  "pos": "40% 50%",
+  "desc": "",
+  "first": true
  }
 ]

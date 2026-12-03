@@ -43,11 +43,12 @@ export function MetricsPanels({ metrics }: { metrics: SiteData['metrics'] }) {
               <img className="c-img" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} />
               <span className="c-veil" aria-hidden="true" />
               <span className="c-body">
-                <span className="sr-only">{m.sign}{m.v}{m.unit} {m.label}</span>
+                <span className="sr-only">{m.sign}{m.v}{m.unit} {m.label}. {m.desc}</span>
                 <span className="m-stack">
                   <span className="m-sizer" aria-hidden="true"><span className="mx"><div style={{ display: 'contents' }}><Metrica sign={m.sign} value={String(m.v)} unit={m.unit} label={m.label} size={mSize} align="left" /></div></span></span>
                   <span className="m-live" aria-hidden="true"><span className="mx"><div style={{ display: 'contents' }}><Metrica sign={m.sign} value={String(counts[k])} unit={m.unit} label={m.label} size={mSize} align="left" /></div></span></span>
                 </span>
+                {m.desc ? <span className="c-desc" aria-hidden="true">{m.desc}</span> : null}
               </span>
             </button>
           ))}

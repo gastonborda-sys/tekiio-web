@@ -12,8 +12,8 @@ export type SiteData = {
   social: { key: 'instagram' | 'linkedin' | 'youtube' | 'facebook'; label: string; url: string }[];
   offices: [country: string, city: string][]; globe: [iso: string, name: string, city: string, lat: number, lon: number][];
   countries: [iso: string, name: string, dial: number][]; reasons: string[];
-  hero: { n: number; pos: string; image: string; eyebrow: string; t1: string; t2: string; lead: string; cta: string; target: string; video: string }[];
-  metrics: { sign: string; v: number; unit: string; label: string; img: string; pos: string }[];
+  hero: { n: number; pos: string; image: string; eyebrow: string; t1: string; t2: string; lead: string; cta: string; target: string; video: string; kind: 'ai' | 'map' | 'photo' | 'graph' }[];
+  metrics: { sign: string; v: number; unit: string; label: string; img: string; pos: string; desc?: string; first?: boolean }[];
   trust: [name: string, logo: string, dark?: 1][];
   homeCases: { name: string; text: string; img: string; logo: string; lh: number }[];
   industries: Industry[]; why: { t: string; d: string }[]; differentiators: [string, string][];

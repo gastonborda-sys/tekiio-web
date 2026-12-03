@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { isLang } from '@/lib/i18n';
-import { img } from '@/lib/content';
+import { img, orderMetrics } from '@/lib/content';
 import { iconUrl } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { PageHero } from '@/components/layout/PageHero';
@@ -45,7 +45,7 @@ export default async function QuienesSomos({ params }: { params: Promise<{ lang:
       </ul></div></div>
       <div className="ab-s alt"><div className="ab-in">
         <h2 data-rv style={d(0)}>Tekiio <span>en cifras</span></h2>
-        <ul className="ab-mg">{metrics.map((m, i) => (<li key={m.label} className="ab-mc" data-rv style={d(i * 80)}><img className="bg" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} /><span className="veil" aria-hidden="true" />
+        <ul className="ab-mg">{orderMetrics(metrics).map((m, i) => (<li key={m.label} className="ab-mc" data-rv style={d(i * 80)}><img className="bg" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} /><span className="veil" aria-hidden="true" />
           <span className="body"><span className="mx"><div style={{ display: 'contents' }}><Metrica sign={m.sign} value={m.v} unit={m.unit} label={m.label} size={60} align="left" /></div></span></span></li>))}</ul>
       </div></div>
       <div className="ab-s"><div className="ab-in"><div className="ab-pn" data-rv>

@@ -51,3 +51,21 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 @media(max-width:560px){.ns-sep{display:none}.ns-band{gap:16px;margin-top:28px}}
 .n-link{white-space:nowrap}
 @media(min-width:1024px) and (max-width:1279px){.nav{gap:10px}.n-link{font-size:14px;padding:0 2px}.hdr-in{padding:0 20px;gap:12px}.hdr-cta .ds-btn,.hdr-cta button{font-size:13px}}
+/* Indicadores (PO, 2-dic-2026): reposo = formato actual. Activo/hover = cifra + etiqueta a la derecha, grandes, y texto descriptivo debajo. */
+.c-body{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.c-desc{display:block;max-width:34ch;font:400 15px/1.4 var(--font-body);color:var(--color-cream-light);opacity:0;transform:translateY(6px);transition:opacity var(--duration-med) var(--ease-standard),transform var(--duration-med) var(--ease-standard);max-height:0;overflow:hidden}
+.cell.on .c-desc{opacity:1;transform:none;max-height:120px}
+@media(min-width:1024px){
+  .cell.on .mx>div>div{flex-direction:row!important;align-items:center!important;gap:calc(var(--c)*.22)}
+  .cell.on .mx>div>div>p:nth-of-type(2){font-size:calc(var(--c)*.5)!important;line-height:1.05!important;margin:0!important;max-width:calc(var(--c)*3.2);white-space:normal}
+  .cell.on .mx>div>div>span[aria-hidden="true"]{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.c-desc{transition:none}}
+/* Hero: slide de IA y globo del mapa (PO, 2-dic-2026) */
+.k-map .media,.k-ai .media{background:linear-gradient(100deg,var(--color-cream-light) 0%,#fff 55%,var(--color-cyan-pale) 100%)}
+.hg{position:absolute;right:-6%;top:50%;height:min(118%,640px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.ai-bg{position:absolute;right:0;top:0;width:100%;height:100%;opacity:.9}
+@media(min-width:1024px){.hg{right:4%;height:min(104%,660px)}.ai-bg{left:auto;width:62%}}
+.ai-n{transform-box:fill-box;transform-origin:center;animation:aiPulse 3.2s ease-in-out infinite}
+@keyframes aiPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.ai-n{animation:none}}

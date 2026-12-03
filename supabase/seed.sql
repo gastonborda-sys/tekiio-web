@@ -440,12 +440,13 @@ insert into integration_groups (id, name, partners, keywords, orden) values
   ('94bee6fb-365e-5e65-a0b4-a707d36a5a16', '{"es":"CRM"}'::jsonb, array['Salesforce','HubSpot']::text[], 'clientes ventas contactos relacion', 6)
 on conflict do nothing;
 
-insert into metrics (id, sign, value, unit, label, image_id, pos, orden) values
-  ('b644a515-bb2e-5071-a156-0673e564584e', '+', 300, '', '{"es":"Casos de éxito"}'::jsonb, '96b27c00-6b88-5c32-a312-d85807e2f95d', '30% 50%', 0),
-  ('3c529417-fe5f-5bf3-aa22-5eecad01b1a9', '', 93, '%', '{"es":"Tasa de permanencia"}'::jsonb, 'be5f7767-2913-5bf3-a22d-75a7e232abf5', '40% 50%', 1),
-  ('82a01739-b71e-57c9-a8d4-14d951cd2d5c', '+', 82, '%', '{"es":"Cobertura en América Latina"}'::jsonb, '92dedbbc-6149-5e94-af2a-572d57aa6e33', '60% 50%', 2),
-  ('94548648-d6fe-5384-a813-a66d0ed0b457', '', 9, '', '{"es":"Países con presencia local"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 3),
-  ('4f0ec8f2-3c97-570e-a3fd-18099fec9ab7', '+', 150, '', '{"es":"Talento humano"}'::jsonb, 'ba3ee7ac-5fe4-5f56-ad91-8e2ab66fda8e', '30% 50%', 4)
+insert into metrics (id, sign, value, unit, label, image_id, pos, orden, description, featured) values
+  ('b644a515-bb2e-5071-a156-0673e564584e', '+', 300, '', '{"es":"Casos de éxito"}'::jsonb, '96b27c00-6b88-5c32-a312-d85807e2f95d', '30% 50%', 0, null, false),
+  ('3c529417-fe5f-5bf3-aa22-5eecad01b1a9', '', 93, '%', '{"es":"Tasa de permanencia"}'::jsonb, 'be5f7767-2913-5bf3-a22d-75a7e232abf5', '40% 50%', 1, null, false),
+  ('82a01739-b71e-57c9-a8d4-14d951cd2d5c', '+', 82, '%', '{"es":"Cobertura en América Latina"}'::jsonb, '92dedbbc-6149-5e94-af2a-572d57aa6e33', '60% 50%', 2, null, false),
+  ('94548648-d6fe-5384-a813-a66d0ed0b457', '', 9, '', '{"es":"Países con presencia local"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 3, null, false),
+  ('4f0ec8f2-3c97-570e-a3fd-18099fec9ab7', '+', 150, '', '{"es":"Talento humano"}'::jsonb, 'ba3ee7ac-5fe4-5f56-ad91-8e2ab66fda8e', '30% 50%', 4, null, false),
+  ('5dc6b1d5-b98a-5932-a9aa-e6b309d8fcfb', '+', 20, '', '{"es":"Años de experiencia"}'::jsonb, 'e316e5fd-d1bc-53e8-a54e-dabd4ef1ad91', '40% 50%', 5, null, true)
 on conflict do nothing;
 
 insert into trust_logos (id, name, media_id, dark_tone, orden) values

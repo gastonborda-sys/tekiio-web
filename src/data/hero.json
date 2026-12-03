@@ -1,5 +1,18 @@
 [
  {
+  "n": 0,
+  "pos": "50% 50%",
+  "image": "",
+  "eyebrow": "Inteligencia artificial",
+  "t1": "IA aplicada",
+  "t2": "a tu operación.",
+  "lead": "Explorá capacidades de IA de Oracle NetSuite y de nuestros productos para automatizar tareas y tener más visibilidad de tus procesos.",
+  "cta": "Conocé nuestros productos",
+  "target": "/productos",
+  "video": "",
+  "kind": "ai"
+ },
+ {
   "n": 1,
   "pos": "62% 50%",
   "image": "fdbc858f74fed03dde1263d7f19c0036",
@@ -7,7 +20,10 @@
   "t1": "Tecnología global.",
   "t2": "Conocimiento de tu realidad.",
   "lead": "Entendemos tu negocio, implementamos soluciones y conectamos tu operación. Un equipo con capacidad técnica y conocimiento técnico, multilingüe y global.",
-  "cta": "Conocé Tekiio"
+  "cta": "Conocé Tekiio",
+  "target": "/quienes-somos",
+  "video": "/_blob/9c3c27c645d486e502b250e0270ad0d2",
+  "kind": "map"
  },
  {
   "n": 2,
@@ -17,7 +33,10 @@
   "t1": "Operar globalmente",
   "t2": "exige conocer cada país.",
   "lead": "Impuestos, facturación electrónica y reportes locales: adaptamos NetSuite a los requerimientos fiscales de los mercados donde opera tu empresa.",
-  "cta": "Explorá las localizaciones"
+  "cta": "Explorá las localizaciones",
+  "target": "/servicios",
+  "video": "/_blob/1040c67b168758b2d18254eaf99d5932",
+  "kind": "photo"
  },
  {
   "n": 3,
@@ -27,6 +46,9 @@
   "t1": "Tu operación va",
   "t2": "más allá del ERP.",
   "lead": "Conectamos banca, e-commerce, logística y aplicaciones empresariales. Extendemos tu solución con integraciones, automatizaciones y desarrollos específicos.",
-  "cta": "Explorá nuestras soluciones"
+  "cta": "Explorá nuestras soluciones",
+  "target": "/servicios?g=esp",
+  "video": "/_blob/bd22cdffb250b9713a26426db86026b2",
+  "kind": "graph"
  }
 ]

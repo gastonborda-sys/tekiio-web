@@ -32,11 +32,11 @@ const navRows = [...J('nav').map((l, k) => ['header', l, NAVU[l], k, true, null]
 ins('nav_items', ['id', 'area', 'label', 'url', 'orden', 'visible', 'action'], navRows.map((r) => [q(uid(`nav:${r[0]}:${r[1]}`)), q(r[0]), i(r[1]), q(r[2]), r[3], q(r[4]), q(r[5])]));
 // ---- grupos de integración, métricas, logos
 ins('integration_groups', ['id', 'name', 'partners', 'keywords', 'orden'], J('integr').map((r, k) => [q(uid('integr:' + r[0])), i(r[0]), `array[${r[1].split(' · ').map(q).join(',')}]::text[]`, q(r[2]), k]));
-ins('metrics', ['id', 'sign', 'value', 'unit', 'label', 'image_id', 'pos', 'orden'], J('metrics').map((m, k) => [q(uid('metric:' + m.label)), q(m.sign), m.v, q(m.unit), i(m.label), q(mid(m.img)), q(m.pos), k]));
+ins('metrics', ['id', 'sign', 'value', 'unit', 'label', 'image_id', 'pos', 'orden', 'description', 'featured'], J('metrics').map((m, k) => [q(uid('metric:' + m.label)), q(m.sign), m.v, q(m.unit), i(m.label), q(mid(m.img)), q(m.pos), k, m.desc ? i(m.desc) : 'null', m.first ? 'true' : 'false']));
 ins('trust_logos', ['id', 'name', 'media_id', 'dark_tone', 'orden'], J('trust').map((t, k) => [q(uid('trust:' + t[0])), q(t[0]), q(mid(t[1])), q(!!t[2]), k]));
 // ---- hero
-const hero = J('hero'), videos = J('videos'); const TARGET = ['/quienes-somos', '/servicios', '/servicios?g=esp'];
-ins('hero_slides', ['id', 'eyebrow', 'title_1', 'title_2', 'lead', 'cta_label', 'cta_url', 'image_id', 'video_id', 'object_pos', 'with_graph', 'orden'], hero.map((s, k) => [q(uid('hero:' + s.n)), i(s.eyebrow), i(s.t1), i(s.t2), i(s.lead), i(s.cta), q(TARGET[k]), q(mid(s.image)), q(mid(videos[k])), q(s.pos), q(k === 2), k]));
+const hero = J('hero');
+ins('hero_slides', ['id', 'eyebrow', 'title_1', 'title_2', 'lead', 'cta_label', 'cta_url', 'image_id', 'video_id', 'object_pos', 'with_graph', 'kind', 'orden'], hero.map((s, k) => [q(uid('hero:' + s.n)), i(s.eyebrow), i(s.t1), i(s.t2), i(s.lead), i(s.cta), q(s.target), s.image ? q(mid(s.image)) : 'null', s.video ? q(mid(s.video)) : 'null', q(s.pos), q(s.kind === 'graph'), q(s.kind), k]));
 // ---- soluciones
 const groups = J('sol_groups'); ins('solution_groups', ['id', 'label', 'short', 'title', 'text', 'orden'], groups.map((g, k) => [q(g.id), i(g.label), i(g.short), i(g.title), i(g.text), k]));
 const sol = J('sol_items'), det = J('sol_detail'); const gid = (g) => groups[g].id;
