@@ -6,14 +6,14 @@ import type { FbThread, Team } from '@/lib/feedback';
 const LS = 'tk-fb-email', LS_OPEN = 'tk-fb-open', LS_VIS = 'tk-fb-vis';
 const bucketOf = () => (innerWidth < 640 ? 'm' : innerWidth < 1024 ? 't' : 'd') as 'm' | 't' | 'd';
 const BN = { m: 'móvil', t: 'tablet', d: 'escritorio' };
-const DD_LOGO: string | null = null; // SVG 1 color de Deployday: poner /feedback/dd.svg cuando se entregue
+const DD_LOGO: string | null = '/feedback/dd.svg'; // «d.» de Deployday (1 color)
 const lsGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const lsSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin storage */ } };
 type Draft = { kind: 'pin' | 'box'; x: number; y: number; w?: number; h?: number };
 
 function Mini({ team }: { team: 'tk' | 'dd' }) {
   const src = team === 'tk' ? '/feedback/tk.svg' : DD_LOGO;
-  return src ? <span className="fbk-mini" style={{ WebkitMaskImage: `url(${src})`, maskImage: `url(${src})` }} aria-hidden="true" /> : <b className="fbk-mini-t" aria-hidden="true">{team.toUpperCase()}</b>;
+  return src ? <span className={`fbk-mini ${team}`} style={{ WebkitMaskImage: `url(${src})`, maskImage: `url(${src})` }} aria-hidden="true" /> : <b className="fbk-mini-t" aria-hidden="true">{team.toUpperCase()}</b>;
 }
 const open = (t: FbThread) => !(t.resolved_tk_at && t.resolved_dd_at);
 

@@ -46,3 +46,4 @@
 .fbk-mini-t{font-size:10px;letter-spacing:.05em}
 .fbk-pop{position:absolute;z-index:2147483002;width:288px;max-width:calc(100% - 16px);display:grid;gap:8px;background:#fff;border:1px solid #dfe4dc;border-radius:12px;padding:10px;box-shadow:0 12px 36px rgba(12,17,35,.22)}
 .fbk-row{display:flex;gap:6px}
+.fbk-mini.dd{width:12px;height:11px}

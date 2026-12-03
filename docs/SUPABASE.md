@@ -25,5 +25,5 @@ Flujo: valida → honeypot → captcha → rate limit (5/hora/IP) → guarda lea
 - Migración `supabase/migrations/004_feedback.sql` (tablas `feedback_*`, RLS sin políticas: solo vía API con service role).
 - Se activa con `NEXT_PUBLIC_FEEDBACK=true` (variable de build). **Ahora**: activarla en el proyecto actual. **Al crear Testing**: dejarla solo en Preview/rama `testing` y borrarla de Production.
 - Quién valida: por dominio del email. `FEEDBACK_TK_DOMAINS` (por defecto `tekiio.com`) y `FEEDBACK_DD_DOMAINS` (dominio de Deployday; sin valor = nadie valida DD). Varios separados por coma.
-- Logo Deployday 1 color: subir a `public/feedback/dd.svg` y poner `DD_LOGO='/feedback/dd.svg'` en `FeedbackWidget.tsx`.
+- Logo Deployday: `public/feedback/dd.svg` (solo la «d» y el punto, 1 color).
 - Aviso: el ingreso es solo por email, sin verificación (decisión de Gaston); cualquiera puede escribir un email ajeno.
