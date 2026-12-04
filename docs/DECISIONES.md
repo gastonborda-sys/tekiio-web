@@ -34,3 +34,8 @@ El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
 - Tests visuales: `quienes-somos` se omite por píxeles (diverge a propósito). Pendientes por lotes: logos Oracle/POTY, indicadores, 20 años, banner IA, ABM por país/industria, globo en hero del Home.
 - Tests visuales (3-dic-2026): línea base vigente en `tests/baselines/` (front con cambios del PO). `reference/screens` queda como captura aprobada original. Regenerar con `UPDATE_BASELINE=1 npx playwright test tests/visual/visual.spec.ts`.
 - Lote 2 hecho: lockup Tekiio+NetSuite SP en header, NetSuite en pie/heros/bandas CTA, POTY 2025 (placeholder, falta archivo), +20 años (1.ª), indicadores con hover ampliado (texto descriptivo pendiente de Tekiio), slide de IA (borrador), globo en el hero con España y EE. UU. Migración `005_metrics_extra.sql`.
+
+## Pendiente anotado (4-dic-2026) — NO implementado, a la espera de más devoluciones del PO
+- **Industrias con buscador y filtros** (como Casos de Éxito; referencia: netsuite.com/portal/customer-testimonials.shtml): listado de industrias; dentro de cada una, las empresas de esa industria (según el ABM de logos por industria); filtros por industria, cantidad de empleados, servicios, productos, etc., para elegir la solución adecuada. De cada logo se desprenden casos de éxito.
+- Depende del ABM (país / industria / tamaño) que pasará Gaston (`docs/ABM-clientes.csv`).
+- Otros pendientes: logos por IP (ABM país), logos por industria, documento de datos estructurados para IA, metadata solo para motores de IA, textos definitivos de indicadores.
