@@ -39,3 +39,9 @@ El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
 - **Industrias con buscador y filtros** (como Casos de Éxito; referencia: netsuite.com/portal/customer-testimonials.shtml): listado de industrias; dentro de cada una, las empresas de esa industria (según el ABM de logos por industria); filtros por industria, cantidad de empleados, servicios, productos, etc., para elegir la solución adecuada. De cada logo se desprenden casos de éxito.
 - Depende del ABM (país / industria / tamaño) que pasará Gaston (`docs/ABM-clientes.csv`).
 - Otros pendientes: logos por IP (ABM país), logos por industria, documento de datos estructurados para IA, metadata solo para motores de IA, textos definitivos de indicadores.
+
+## ABM de clientes (2026-12-09)
+- 120 fichas: C01–C45 activas (C03 Arcor con bloqueo contractual → fuera de toda vista pública; C45 Tecno Acción solo en su caso). C46–C120 en **borrador** (48 con logo, 27 sin archivo). Nada nuevo se publica hasta activarlo en el CMS.
+- Filtro por país implementado en `src/lib/clients.ts` (global + países confirmados; «pendiente» no cuenta). **No se activó geolocalización**: el README del ABM pide esperar al selector real de mercados; la portada sigue general (43 logos). Contradice el pedido original «logos por IP» → a confirmar con Gaston.
+- Industria y tamaño cargados del CSV; las 20+ fichas «Por confirmar con Tekiio» quedan sin rango (no filtrable). Pendiente de Tekiio: dotación, derechos de uso de logos, 7 logos en versión blanca (revisar contraste).
+- Pendiente: Industrias con buscador/filtros (industria, empleados, servicios, productos). Falta el vínculo cliente↔servicio/producto.

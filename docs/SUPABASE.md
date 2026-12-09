@@ -27,3 +27,10 @@ Flujo: valida → honeypot → captcha → rate limit (5/hora/IP) → guarda lea
 - Quién valida: por dominio del email. `FEEDBACK_TK_DOMAINS` (por defecto `tekiio.com`) y `FEEDBACK_DD_DOMAINS` (dominio de Deployday; sin valor = nadie valida DD). Varios separados por coma.
 - Logo Deployday: `public/feedback/dd.svg` (solo la «d» y el punto, 1 color).
 - Aviso: el ingreso es solo por email, sin verificación (decisión de Gaston); cualquiera puede escribir un email ajeno.
+
+## ABM de clientes (logos) — migración 006
+Orden en Supabase: `docs/supabase-schema.sql` → `migrations/002…006` → `seed.sql` (regenerado con `node scripts/seed.mjs`).
+- Tablas `clients` (120 fichas C01–C120, ID estable) y `client_evidence` (fuentes/notas internas, sin lectura pública). El público solo lee `status='activo' and not blocked`.
+- Fuente: `docs/abm/` (README, CSV de industria/tamaño, manifiesto). Regenerar JSON local: `node scripts/clients.mjs` → `src/data/clients.json`. Logos nuevos en `public/img/clients/` (48).
+- Panel: `/admin/clientes` (buscar, filtrar país/alcance/estado, vista previa por mercado, editar, activar/archivar). Activar exige industria + tamaño + logo + países confirmados.
+- Si la tabla no existe todavía, el sitio usa el carrusel legado (`trust_logos`).

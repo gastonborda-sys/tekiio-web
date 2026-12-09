@@ -1,0 +1,76 @@
+﻿id,empresa,paises_iso2_o_alcance,estado,ruta_en_zip,fuente,nota,sha256
+C46,Deventas,AR,con_archivo,logos/C46_deventas.svg,https://deventas.com/wp-content/uploads/2024/07/Logo-Deventas.svg,,9f64f2c690923b2e5c7c0ae5d9e2c948db095731333f0c6bf5fc0274b7897c17
+C47,Disbyte,"AR, CN, CO, MX",con_archivo,logos/C47_disbyte.png,https://www.disbyte.com/home/img/grupo-disbyte.png,,a1e20ca16d1528640cb48c790a6094318c13b42666b3e6a0c75698130bf64c45
+C48,Gire,AR,con_enlace_pendiente,,https://www.gire.com/assets/logo_gire-D3ZIaijF.svg,"El servidor argentino respondió con una página de rechazo, no con el SVG.",
+C49,Princess Perfumes,Sin verificar,sin_archivo_identificado,,,,
+C50,Ecosistemas (EC Sistemas),AR,con_archivo,logos/C50_ecosistemas.svg,https://ecosistemasglobal.com/wp-content/uploads/2025/05/LogoEcosistemas.svg,,43c9c5497562036d1e1ab43d5293d9207487055db6e4f0efbf540f7500662a3d
+C51,Parallel,AR (dato por validar),sin_archivo_identificado,,,,
+C52,SP Seguridad Privada,AR,con_archivo,logos/C52_sp-seguridad-privada.svg,https://spseguridad.com.ar/wp-content/uploads/2025/06/logo-SP-1.svg,,84b396362f380acad777de9ba663af6ba1f95ce2fc91e607a19eb2d289f47ca4
+C53,Nowports,"CL, MX",con_archivo,logos/C53_nowports.png,https://www.nowports.com/assets/logo-nowports.png,,5439673f8ecfe9998d74250a2f0ab80a11ef5982b108277343a780d1c928366d
+C54,Cordeiro y Cía.,AR,con_archivo,logos/C54_cordeiro-y-cia.png,https://grupocordeiro.com.ar/wp-content/uploads/2025/09/logo-cordeiro-blanco.png,Versión blanca del encabezado.,3684a4de8842bf33558720741026b024a77f5d7627d1ef7322b221ccc985a673
+C55,Authenware Uruguay,UY (dato por validar),sin_archivo_identificado,,,,
+C56,Inconcert (Tecnolink),"CO, ES, MX, PE, US, UY",con_archivo,logos/C56_inconcert.svg,https://www.inconcertcx.com/es/oficinas,,959aea007dbfd7d510452b65cffe1a1c078e8a91541cd022d0488ef898a13ce8
+C57,Geopagos,"AR, CL, PY, UY",con_archivo,logos/C57_geopagos.svg,https://geopagos.com/en,"Versión blanca del encabezado, tomada del SVG incrustado.",5ff01d50d1c6f4d5456c44e3d0492e89fa069369ae3b005fb53098aa1b27b6ac
+C58,Club de Beneficios,AR,con_archivo,logos/C58_club-de-beneficios.png,https://clubdebeneficios.com/media/logo/stores/1/logo_CDB_SITIO.png,,1575efd1d5b23f22563610ddcb776354fdaf73523e84b3a2fc3782202eceda09
+C59,tapi,"AR, MX",con_archivo,logos/C59_tapi.svg,https://tapi.la/wp-content/uploads/2024/07/Logo-nuevo.svg,Logotipo con texto blanco del encabezado.,143f66490b2651592dd50afdfb2a0b645e47ca7c7b6b50a81521fbce52bd1052
+C60,InvGate,Sin verificar,con_archivo,logos/C60_invgate.svg,https://invgate.com/logo.svg,,bc31f8abc47df884a87bd203f62c5967c6186b2bd3dbaf5408432e7892ba9077
+C61,Winclap,AR,con_enlace_pendiente,,https://cdn.prod.website-files.com/6926f634e2aef95eb2156acb/6939c8408f925524ac1299c2_Winclap%20Logo.svg,Logo localizado en el header; descarga no habilitada en este entorno.,
+C62,Ortiz Fischer y Cía.,AR,con_archivo,logos/C62_ortiz-fischer-y-cia.svg,https://ortizfischer.com.ar/,Trazos del SVG de encabezado con el color blanco que aplica el CSS del sitio incorporado al archivo.,6974c9beb2f12f0d1a18fa18637ada566708a0151282e60efeaa4d566e84547a
+C63,TECHO,"AR, BO, BR, CL, CO, CR, DO, EC, GT, HN, HT, MX, PA, PE, PY, SV, US, UY, VE",con_archivo,logos/C63_techo.svg,https://techo.org/wp-content/uploads/2024/03/Capa_1-1.svg,,01bbef21b8add7a0fa2b8ecfb6d29743434661407486e2b3f3d43501046fcbf8
+C64,Tigabytes / Somos Nuvem (validar variante),BR (dato por validar),con_archivo,logos/C64_tigabytes.svg,https://www.tigabytes.com/wp-content/uploads/2023/03/logo_hor.svg,Marca Tigabytes; confirmar variante de la cuenta brasileña antes de publicar.,a1372ea1311af5afd1f24600189da86e9ba3a7af86797ffffc70146138a6c096
+C65,Intraway,"AR, BR, CL, CO, CR, GB, GT, MX, PA, PE, PR, SV, US, UY",con_archivo,logos/C65_intraway.webp,https://www.intraway.com/wp-content/uploads/2026/01/logo-intraway-2026-orange-gray.webp,,9bb205bb2fad30b8aebf78a29f0c63cac79288b5ea748fdaa1a6fafcafd03f19
+C66,Argentik (marca por confirmar),"AR, US (dato por validar)",sin_archivo_identificado,,,,
+C67,Track Gaming Buenos Aires (grupo DAGMA),AR,con_enlace_pendiente,,https://www.dagma.com.ar/im/header-dagma.svg,Logo del grupo DAGMA. No usar por defecto en la cuenta Track Gaming; validar la marca y el archivo antes de incorporarlo.,
+C68,Castle S.A. (marca por confirmar),AR (dato por validar),sin_archivo_identificado,,,,
+C69,Medlaser / Fotona Brasil,BR,con_archivo,logos/C69_medlaser-fotona-brasil.svg,https://www.fotona.com.br/wp-content/uploads/2023/07/fotona-logo-white.svg,Logo de Fotona Brasil; confirmar si corresponde la versión de Medlaser.,57ef20f02a4853a2ab69b9a5c9e4df190f5dd435687823f3e46d5d635e50f8d2
+C70,Estawol,UY,con_archivo,logos/C70_estawol.svg,https://f.fcdn.app/assets/commerce/www.estawol.com.uy/9f92_82cf/public/web/img/logo.svg,,f41f9b85c9ae797ee6af0f38bc8bee9a18843d7b551a670d5d639055f7d919a6
+C71,Lockton,GLOBAL,con_archivo,logos/C71_lockton.png,https://lockbox.lockton.com/m/2baa91f425c6ec45/original/Lockton_Logo_white_new.png,Versión blanca del encabezado.,464d74bc6dd796b83c524155030419ed8ce74e2fca7ec967fb94218f434190a5
+C72,Prometeo,UY,con_archivo,logos/C72_prometeo.svg,https://archivos.prometeoapi.com/archivos/uso-de-marca.zip,,7da4a8eb8bd4ff8c4cc53b2f67df3895cdd00c63653902d0a926d51f9684d508
+C73,CHT Auditores / Baker Tilly Uruguay,UY,con_archivo,logos/C73_cht-auditores-baker-tilly-uruguay.png,https://bakertilly.uy/wp-content/uploads/2023/03/bakertilly-logo-b.png,"Marca actual de Baker Tilly Uruguay, no el logo histórico de CHT.",c1e2289e8eb77a37db20e10a46d0eeb479402cf7abc67239960d63c4ad74de98
+C74,Scholas Occurrentes,GLOBAL,con_archivo,logos/C74_scholas-occurrentes.webp,https://scholasoccurrentes.org/wp-content/uploads/2023/11/cropped-Scholas-Verde.png.png,,0915173c936ab53319fe9a0547d75fd26030a99b7a368c9700effb3ff9736728
+C75,Transportes Juango,AR (dato por validar),sin_archivo_identificado,,,,
+C76,nocnoc,"BR, CL, CO, CN, US, UY",con_enlace_pendiente,,https://cdn.prod.website-files.com/69947ff904e3a4448cb83ab7/69c18f0fcafcdc99ca7fb703_nocnoc-logo.svg,Logo localizado en el header; descarga no habilitada en este entorno.,
+C77,Strike,US,con_enlace_pendiente,,https://cdn.prod.website-files.com/68a77090b95f85ab69076143/690e50e643d7ed5779d87b6c_Strike%20Logo.svg,Logo localizado en el header; descarga no habilitada en este entorno.,
+C78,Verum Partners,BR,sin_archivo_identificado,,https://verumpartners.com.br/,,
+C79,Go Servicios Digitales,AR (dato por validar),sin_archivo_identificado,,,,
+C80,Manos del Uruguay,UY,con_archivo,logos/C80_manos-del-uruguay.png,https://manos.uy/media/logo/stores/2/logoapaisado.png,,3a1a32a0a0398c87971ed085d902463c459e7df779c4542e9ba0d52e06c9c064
+C81,Cooperativa Highland Park,AR (dato por validar),sin_archivo_identificado,,,,
+C82,Fundación Manos Abiertas,AR,con_archivo,logos/C82_fundacion-manos-abiertas.png,https://manosabiertas.org.ar/wp-content/uploads/2020/07/logo-21.png,,529b462dba4c88926c5f242eb3159dd08a0eb14b891cb2016cbf679c38c58549
+C83,FUSA Asociación Civil,AR,con_archivo,logos/C83_fusa-asociacion-civil.svg,https://grupofusa.org/wp-content/uploads/2022/01/identidad-fusa-color-header.svg,,1c0286678fc26d621e42ebd7b76e77318cd97eef044c421e6143578ed25ccee9
+C84,Fundación Vida Silvestre Argentina,AR,con_archivo,logos/C84_fundacion-vida-silvestre-argentina.svg,https://alimentacionsustentable.vidasilvestre.org.ar/wp-content/uploads/2024/07/logo-vida-silvestre-1.svg,,9cddeb8a1d9b02416aca8a66c43fa099f07fb1b27de294091be59d5673160aef
+C85,Cáritas Argentina,AR,con_archivo,logos/C85_caritas-argentina.png,https://caritas.org.ar/wp-content/uploads/2021/05/70anos-1024x587.png,Versión oficial del encabezado con sello aniversario; confirmar si se debe usar sin sello.,173d2bd0b7603896b7bcf972d4474c479c7bc9ff840b508d6bc510ce186a41db
+C86,Fundación Pleroma,AR (dato por validar),sin_archivo_identificado,,,,
+C87,Fundación ACNUR Comité Argentino,AR,con_archivo,logos/C87_fundacion-acnur-comite-argentino.png,https://fundacionacnur.org/wp-content/uploads/2024/07/ACNUR_ARGENTINA_LOGO_Horizontal-Azul.png,,1d75ad83ab492b9220a99846adc91f342ea306c11884c42089de1d28c94da513
+C88,Proseind,AR,con_archivo,logos/C88_proseind.png,https://proseind.com.ar/wp-content/uploads/2023/03/brand_light.png,Versión con texto blanco del encabezado.,5dbd4acafe5598502b2187e857cea1b6b6f0ce1120ed2cec6f8d70fd8eb23a79
+C89,BNP Paribas Cardif,GLOBAL,con_archivo,logos/C89_bnp-paribas-cardif.png,https://bnpparibascardif.cl/wp-content/uploads/sites/15/2026/07/BNPP_CARDIF_BL_H_DIGI_RVBF.png,,f9e8421435dd54eb141c95a60f58f6dff6bd9a2b425f567f60afd9109b6523f7
+C90,Inversiones Triple i,Sin verificar,sin_archivo_identificado,,,,
+C91,Latam Trade Capital,"CL, CO, PE",con_archivo,logos/C91_latam-trade-capital.svg,https://www.latamtradecapital.com/static/chile/images/Logo%20vector.svg,,b8bbf1fe8f7a2104ca6d3648e889f0a57aaf8b2cf85865b277fc0f1de379d7d4
+C92,Lemontech,Sin verificar,con_enlace_pendiente,,https://cdn.prod.website-files.com/684839795a6e14e881dc954d/6aa8c6f2638fd8aed799609d_logo_lemontech.webp,Logo localizado en el header; descarga no habilitada en este entorno.,
+C93,Talbot Hotels,Sin verificar,con_archivo,logos/C93_talbot-hotels.jpg,https://talbothotels.com/wp-content/themes/talbot/img/logo.jpg,,fe980e0de5084562de1402afdec2ab63b41b2bff27d18b057acef57df342af66
+C94,ALTO (marca por confirmar),Sin verificar,con_enlace_pendiente,,https://www.alto.cl/wp-content/uploads/2025/12/logo-hor.webp,Candidato del sitio ALTO Chile. No asignar hasta aclarar la razón social que figura en el Excel.,
+C95,Aqseptence Group,GLOBAL,con_archivo,logos/C95_aqseptence-group.svg,https://www.aqseptence.com/fileadmin/Resources/sampe_images/logos/logo-aqseptence-group.svg,,7e89c86441a3e6958813ff2bc2b1b61de2ec72a4b9c7e18ff1463597e9857ee0
+C96,Hagen Chile,CL,sin_archivo_identificado,,,,
+C97,Bravo Energy,"AR, CL, MX",con_archivo,logos/C97_bravo-energy.png,https://bravoenergy.com/contact-es,,d1128c53f294a19a7eb3f8a08031f9a614f6b705ebbdc2808d743525d3b519e4
+C98,Polimin,CL,con_archivo,logos/C98_polimin.svg,https://www.polimin.com/cdn/shop/files/polimin-logo-final_mesa-de-trabajo.svg?height=36&v=1782934767,,66aa3f77c1a60d6d3db69391047dd94ccc2e881fe2b0eeb934fb803c6d7ba40c
+C99,Disantel,CL (dato por validar),sin_archivo_identificado,,,,
+C100,Sociedad Comercial e Inversiones Los Alerces,CL,sin_archivo_identificado,,,,
+C101,FG High End,CL,con_archivo,logos/C101_fg-high-end.webp,https://fghighend.cl/wp-content/uploads/2023/07/logo.jpeg.webp,,25c2a9d94921b370e6a1ce75830209592715fde4b41af2464c95f98ddd4d97a5
+C102,PayScan,CL,con_archivo,logos/C102_payscan.png,https://payscan.cl/wp-content/uploads/2023/09/Logo-menu-footer.png,,d3f5fb9c11be99e7c4eb7b92266dc599ed1af2283d5ca662228fc9d6590f7c26
+C103,Streat Burger,CL,con_archivo,logos/C103_streat-burger.svg,https://streat.cl/wp-content/uploads/2026/08/logo.svg,,6ecff892686871fe254ddc00dabaa0cc69a03b14860b57ef5052af2868ea76cf
+C104,Cabify,"AR, CL, CO, ES, PE, UY",con_archivo,logos/C104_cabify.svg,https://drive.google.com/file/d/18JDV9BbJjyzVHpTgrG9qvdlSkq3fWBzq/view?usp=drivesdk,,4ea904257bd3253a1c88dd08aeada9ed42ded56b99e6b22994127dd1839e374d
+C105,Footballco,GLOBAL,con_archivo,logos/C105_footballco.webp,https://images.squarespace-cdn.com/content/v1/62a70d4f1186226a99caebf5/91f72913-e9cc-4c93-b31c-d335372a1da8/FOOTBALLCO_LOGO_CMYK_WHITE.png?format=1500w,"Versión blanca, servida en WebP por el CDN de la marca.",9243c280e27240556d33f66cbbb3cbb06d6c7950fce82c630ac7b88d94d8089f
+C106,Clip,MX,con_enlace_pendiente,,https://cdn.prod.website-files.com/640a110ff475260ce6551685/6aa2b27e168ba62b7f2cc759_g18.svg,Logo localizado en el header; descarga no habilitada en este entorno.,
+C107,Jampp,AR,con_enlace_pendiente,,https://cdn.prod.website-files.com/60ccf8130541d43f4836b8ef/66a143e08c558d7ff5455b6e_Jampp%20logo.svg,Logo localizado en el header; descarga no habilitada en este entorno.,
+C108,CIMA Industries,Sin verificar,con_archivo,logos/C108_cima-industries.png,https://cimaindustries.com/wp-content/uploads/2019/02/CIMA_INDUSTRIES_LOGOTYPE_2019.png,,4f0b01d5aa0ccdbffb432a70d9a35bab86c45fda44ac0f83d546ee9f1d8b093c
+C109,Nayax Chile,GLOBAL,con_archivo,logos/C109_nayax-chile.svg,https://www.nayax.com/wp-content/uploads/2021/04/Nayax-company-logo.svg,,73f70a992c9564579517f8c59d8f90bb30667be4b88f6532e48cc3c86d026900
+C110,Admetricks (Similarweb),CL,sin_archivo_identificado,,,,
+C111,Healthatom (Engenis SpA),"CL, ES",con_archivo,logos/C111_healthatom.svg,https://www.healthatom.com/_next/static/immutable/media/healthatom-logo.3h30rll5uj_pw.svg,,6f149fa6982753da5a822ba9332d3eee4e29b5039ff7c3d35e37b7cbc5f6ee83
+C112,Dipisa,CL,con_archivo,logos/C112_dipisa.png,https://dipisa.cl/wp-content/uploads/2024/04/logo_header.png,,fd24be7b322723562061c57a6c78a532ad759de4fc5d0fb7deb1e07c45018a36
+C113,Memory (Siigo),UY,con_archivo,logos/C113_memory.webp,https://memory.com.uy/_assets_/uy/wordpress/2025/12/siigo-memory-1-1.webp,,8765102addae9ca732a1f0efb17103f3f6c4fe52b15e5f053c7d20008f766531
+C114,Interag (Agrihold),Sin verificar,con_archivo,logos/C114_interag.png,https://agrihold.com/wp-content/uploads/2026/06/logo-interag.png,"Marca Interag, tomada de la página de Agrihold.",5fd054950400a1b172ff08f95aa1c7fb0a777ceb8d7c8617a9d47dc6c43d8a2d
+C115,Bitso,"AR, BR, CO, MX",sin_archivo_identificado,,https://bitso.com/,,
+C116,SecureAuth,Sin verificar,sin_archivo_identificado,,https://www.secureauth.com/,,
+C117,Movile / Cyclelogic (marca por confirmar),"BR, EC (dato por validar)",sin_archivo_identificado,,,,
+C118,Encompass Digital Media,"GB, SG, US",con_archivo,logos/C118_encompass-digital-media.svg,https://encompass.tv/wp-content/themes/encompassmarketing/library/images/logo.svg,,d71daf2b91831049cc3cd706d7f45046f19685d71c5a2bf1033eaca48ba25a38
+C119,The Marketing Store / tms,AR (dato por validar),con_archivo,logos/C119_tms-marca-vigente.png,https://www.tmsw.com/wp-content/uploads/tms-white-background-logo.png,Variante corporativa vigente tms. Confirmar si Tekiio debe usar la marca histórica de su cuenta argentina.,3990c7ab263fbe99fbf6f47b4771f97b6fca980686c24132e7630d2e4b3c57f9
+C120,Clipex Uruguay (Mestrene),UY,con_archivo,logos/C120_clipex-uruguay.png,https://storage.googleapis.com/cms-clipex-bucket/logo_clipex_header_0644ac23f8_56226f8ad7/logo_clipex_header_0644ac23f8_56226f8ad7.png,,8376f0c8ee52afa4ff537d595daa3c6e76b758290a3beb611bb1d0e7e81dbf55

@@ -3,7 +3,7 @@ import { signOut } from '../actions';
 import { Nav } from './Nav';
 export default async function Panel({ children }: { children: React.ReactNode }) {
   const s = await requireSession();
-  const items = [{ href: '/admin', label: 'Inicio' }, ...(s.can('leads') ? [{ href: '/admin/leads', label: 'Leads' }] : []), ...(s.can('contenidos') ? [{ href: '/admin/contenidos', label: 'Contenidos' }] : [])];
+  const items = [{ href: '/admin', label: 'Inicio' }, ...(s.can('leads') ? [{ href: '/admin/leads', label: 'Leads' }] : []), ...(s.can('contenidos') ? [{ href: '/admin/contenidos', label: 'Contenidos' }, { href: '/admin/clientes', label: 'Clientes' }] : [])];
   return (
     <div className="adm-shell">
       <aside className="adm-side"><div className="brand">Tekiio CMS</div><nav aria-label="Principal" style={{ display: 'contents' }}><Nav items={items} /></nav>

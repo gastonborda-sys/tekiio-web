@@ -1,0 +1,3473 @@
+[
+ {
+  "id": "C01",
+  "name": "Rappi",
+  "logo": "/img/logo-rappi.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CL",
+   "CO",
+   "CR",
+   "EC",
+   "MX",
+   "PE",
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 0,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Nueve mercados del portal oficial de desarrolladores.",
+   "sources": [
+    "https://dev-portal.rappi.com/es/api-reference/content/",
+    "https://merchants.rappi.com/es-co/en-que-lugares-del-mundo-funciona-rappi-"
+   ],
+   "sizeSource": "https://www.reveliolabs.com/companies/rappi/employees"
+  },
+  "industry": "Comercio digital y delivery",
+  "size": "5001-10000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C02",
+  "name": "Unilever",
+  "logo": "/img/logo-unilever.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 1,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Grupo global con productos en 190 países.",
+   "sources": [
+    "https://www.unilever.com/files/esef-nl-2025.html"
+   ],
+   "sizeSource": "https://www.unilever.com/files/unilever-annual-report-and-accounts-2025.pdf-Jaarverslag#page=143"
+  },
+  "industry": "Bienes de consumo masivo",
+  "size": "10001+",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C03",
+  "name": "Grupo Arcor",
+  "logo": "/img/logo-arcor.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": true,
+  "order": 2,
+  "dark": false,
+  "evidence": {
+   "note": "Bloqueado para publicación por restricción contractual. El alcance global se conserva como dato interno.",
+   "sources": [
+    "https://www.arcor.com/es/quienes-somos"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Alimentos y golosinas",
+  "size": "10001+",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "Bloqueo contractual. Conservar para gestión interna y retirar de cualquier vista pública si ya aparece."
+ },
+ {
+  "id": "C04",
+  "name": "Flybondi",
+  "logo": "/img/logo-flybondi.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 3,
+  "dark": false,
+  "caseCode": "flybondi",
+  "evidence": {
+   "note": "Pendiente. Base y caso de Tekiio en Argentina; rutas históricas en AR, BR, PE y PY. No se confirmó que haya retomado vuelos. Conservar el carrusel general y el caso actuales; no agregarlo a un filtro nacional solo por rutas históricas.",
+   "sources": [
+    "https://flybondi.kayako.com/es-419/article/71-a-que-destinos-viaja-flybondi",
+    "https://github.com/gastonborda-sys/tekiio-web/blob/main/src/data/cases.json",
+    "https://www.iprofesional.com/negocios/465911-flybondi-anuncio-su-concurso-preventivo"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/flybondi"
+  },
+  "industry": "Transporte aéreo",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C05",
+  "name": "Prex",
+  "logo": "/img/logo-prex.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CL",
+   "PE",
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 4,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Mercados del selector corporativo. No se cuenta uso de tarjeta en el exterior como operación local.",
+   "sources": [
+    "https://www.miprex.com/"
+   ],
+   "sizeSource": "https://www.reveliolabs.com/companies/prex/employees"
+  },
+  "industry": "Servicios financieros digitales",
+  "size": "501-1000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C06",
+  "name": "Tiendanube",
+  "logo": "/img/logo-tiendanube.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CL",
+   "CO",
+   "MX"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 5,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. En Brasil opera como Nuvemshop; mantener el logo entregado en el inventario inicial.",
+   "sources": [
+    "https://ayuda.tiendanube.com/sobre-tiendanube/que-es-tiendanube"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/tiendanube"
+  },
+  "industry": "Software de comercio electrónico",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C07",
+  "name": "PayJoy",
+  "logo": "/img/logo-payjoy.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "BR",
+   "CO",
+   "EC",
+   "ID",
+   "MX",
+   "PA",
+   "PE",
+   "PH",
+   "ZA"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 6,
+  "dark": true,
+  "caseCode": "payjoy",
+  "evidence": {
+   "note": "Verificado. Nueve mercados del selector oficial. No atribuir estos nueve al proyecto NetSuite.",
+   "sources": [
+    "https://www.payjoy.com/about"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/payjoy"
+  },
+  "industry": "Financiamiento al consumo",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C08",
+  "name": "MuleSoft",
+  "logo": "/img/logo-mulesoft.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 7,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Plataforma de distribución global de Salesforce. Conservar MuleSoft como marca del logo.",
+   "sources": [
+    "https://www.salesforce.com/news/stories/salesforce-has-announced-the-close-of-its-mulesoft-acquisition/",
+    "https://www.mulesoft.com/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/mulesoft"
+  },
+  "industry": "Software de integración empresarial",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C09",
+  "name": "Veritran",
+  "logo": "/img/logo-veritran.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CL",
+   "CO",
+   "ES",
+   "GB",
+   "MA",
+   "MX",
+   "US"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 8,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Mercados enumerados en la política, más la entidad local de Brasil. «Unión Europea» no equivale a todos sus países.",
+   "sources": [
+    "https://www.veritran.com/es/politica-de-privacidad"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/veritran"
+  },
+  "industry": "Software para banca digital",
+  "size": "501-1000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C10",
+  "name": "BetWarrior",
+  "logo": "/img/logo-betwarrior.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 9,
+  "dark": true,
+  "caseCode": "betwarrior",
+  "evidence": {
+   "note": "Parcial. Marca disponible en Argentina y caso argentino. No sumar otras jurisdicciones por licencias históricas.",
+   "sources": [
+    "https://betwarrior.bet.ar/",
+    "https://www.kambi.com/news-insights/resources/news/turnkey-sportsbook-extension-betwarrior/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/betwarrior"
+  },
+  "industry": "Apuestas en línea",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C11",
+  "name": "Onapsis",
+  "logo": "/img/logo-onapsis.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "DE",
+   "GB",
+   "RO",
+   "US"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 10,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Oficinas identificadas en el contacto corporativo. No es un listado exhaustivo de mercados atendidos.",
+   "sources": [
+    "https://onapsis.com/company/contact-us/"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/onapsis"
+  },
+  "industry": "Ciberseguridad empresarial",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C12",
+  "name": "Moova",
+  "logo": "/img/logo-moova.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BO",
+   "CL",
+   "CO",
+   "ES",
+   "GT",
+   "MX",
+   "PE",
+   "PT",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 11,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. La empresa lista ocho países en su red; Cancillería identifica además ES, PT y US para su presencia tecnológica.",
+   "sources": [
+    "https://www.moova.io/nosotros",
+    "https://cancilleria.gob.ar/es/nuevas-tecnologias/next-from-argentina/moova"
+   ],
+   "sizeSource": "https://www.moova.io/nosotros"
+  },
+  "industry": "Software y logística de última milla",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C13",
+  "name": "TelcomNFe",
+  "logo": "/img/logo-telcomnfe.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "BR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 12,
+  "dark": true,
+  "caseCode": "telcomnfe",
+  "evidence": {
+   "note": "Verificado. Producto fiscal de telecomunicaciones del mercado brasileño; se conserva el caso actual.",
+   "sources": [
+    "https://telcomnfe.com.br/"
+   ],
+   "sizeSource": "https://nfcom.telcomnfe.com.br/privacidade"
+  },
+  "industry": "Software de facturación fiscal para telecomunicaciones",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C14",
+  "name": "Farmashop",
+  "logo": "/img/logo-farmashop.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 13,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Cadena uruguaya con cobertura en sus 19 departamentos.",
+   "sources": [
+    "https://tienda.farmashop.com.uy/sobre-farmashop"
+   ],
+   "sizeSource": "https://sostenibilidad.farmashop.com.uy/wp-content/uploads/2026/01/Farmashop_sostenibilidad_2025.pdf#page=26"
+  },
+  "industry": "Farmacias y comercio minorista",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C15",
+  "name": "Digital House",
+  "logo": "/img/logo-digital-house.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CL",
+   "CO",
+   "MX",
+   "PE",
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 14,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Países declarados por la propia empresa.",
+   "sources": [
+    "https://www.digitalhouse.com/sobre-nosotros"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Educación tecnológica",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C16",
+  "name": "Xtract",
+  "logo": "/img/logo-xtract.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BO",
+   "BR",
+   "CO",
+   "CR",
+   "EC",
+   "ES",
+   "MX",
+   "NO",
+   "PA",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 15,
+  "dark": true,
+  "caseCode": "xtract",
+  "evidence": {
+   "note": "Parcial. Mercados nombrados por la marca, que declara clientes en más de 25 países. No confundir con BetWarrior ni con Tecno Acción.",
+   "sources": [
+    "https://xtract.app/en/brochure-technology/",
+    "https://xtract.app/es/"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/xtractapp"
+  },
+  "industry": "Software de captura de datos",
+  "size": "51-200",
+  "sizeStatus": "estimacion_publica"
+ },
+ {
+  "id": "C17",
+  "name": "Nubimetrics",
+  "logo": "/img/logo-nubimetrics.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "MX"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 16,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Tres sedes identificadas en el pie del sitio. Nubimetrics Enterprise reporta cobertura en 10 países latinoamericanos; no completar los faltantes por inferencia.",
+   "sources": [
+    "https://enterprise.nubimetrics.com/"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/nubimetrics"
+  },
+  "industry": "Inteligencia comercial para comercio electrónico",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C18",
+  "name": "Fundación Chile",
+  "logo": "/img/logo-fundacion-chile.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 17,
+  "dark": true,
+  "caseCode": "fch",
+  "evidence": {
+   "note": "Verificado. Institución chilena y caso localizado en Chile.",
+   "sources": [
+    "https://fch.cl/nosotros/sobre-nosotros/"
+   ],
+   "sizeSource": "https://cl.linkedin.com/company/fundacion-chile"
+  },
+  "industry": "Innovación y desarrollo sostenible",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C19",
+  "name": "Stine Seed Company",
+  "logo": "/img/logo-stine.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CA",
+   "CN",
+   "GY",
+   "US"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 18,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Países nombrados en las fuentes corporativas. Declara 14 en total; no cargar Europa ni África como países.",
+   "sources": [
+    "https://www.stineseed.com/about/global-presence/",
+    "https://stinesementes.com.br/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/stine-seed-inc."
+  },
+  "industry": "Semillas y biotecnología agrícola",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C20",
+  "name": "Paigo",
+  "logo": "/img/logo-paigo.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 19,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Marca de crédito registrada ante el Banco Central del Uruguay.",
+   "sources": [
+    "https://www.bcu.gub.uy/Servicios-Financieros-SSF/Paginas/InformacionInstitucion.aspx?nroinst=7890",
+    "https://www.paigo.com.uy/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/paigo/"
+  },
+  "industry": "Crédito al consumo",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C21",
+  "name": "Axialent",
+  "logo": "/img/logo-axialent.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "ES",
+   "MX"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 20,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. España y Argentina figuran en su política; cuenta con un socio local en México. Declara consultores en más de 45 países sin enumerarlos allí.",
+   "sources": [
+    "https://axialent.com/privacy-policy/",
+    "https://axialent.com/carmen-rodriguez-joins-axialent-mexico/",
+    "https://axialent.com/solutions/offsites-offerings-new/"
+   ],
+   "sizeSource": "https://wellfound.com/company/axialent-1"
+  },
+  "industry": "Consultoría de liderazgo",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C22",
+  "name": "InterBarge",
+  "logo": "/img/logo-inter-barge.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "PY",
+   "UY"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 21,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Contacto oficial en Asunción; presencia societaria documentada en Argentina y Uruguay. La empresa no enumera todos los puertos que atiende.",
+   "sources": [
+    "https://www.interbarge.com/contactenos/",
+    "https://www.interbarge.com/historia/",
+    "https://boletinoficial.gba.gob.ar/secciones/4391/ver#page=22"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/interbarge"
+  },
+  "industry": "Transporte fluvial de cargas",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C23",
+  "name": "Lake Resources",
+  "logo": "/img/logo-lake-resources.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "AU"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 22,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Proyecto minero en Argentina y base corporativa australiana; no contar mercados bursátiles como operaciones.",
+   "sources": [
+    "https://lakeresources.com.au/about-us/company-profile/",
+    "https://cancilleria.gob.ar/en/announcements/news/foreign-minister-mondino-met-managing-director-and-ceo-lake-resources-david"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/lake-resources"
+  },
+  "industry": "Minería de litio",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C24",
+  "name": "Todomúsica",
+  "logo": "/img/logo-todomusica.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 23,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Todomusica S.A. de Montevideo, registrada en Uruguay XXI. No mezclar con el comercio homónimo de Argentina.",
+   "sources": [
+    "https://herramientas.uruguayxxi.gub.uy/directorio_de_exportadores/ficha_empresa.php?i=212259120010",
+    "https://uy.linkedin.com/company/todom%C3%BAsica-instalaciones-de-audio"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/todomusica-s-a-"
+  },
+  "industry": "Audio e integración audiovisual",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C25",
+  "name": "Cloudgaia",
+  "logo": "/img/logo-cloud-gaia.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CO",
+   "ES",
+   "GB",
+   "US"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 24,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Países de contacto regional identificados en el sitio; no atribuirle los mercados de sus clientes.",
+   "sources": [
+    "https://cloudgaia.com/es/contacto/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/cloudgaia/jobs"
+  },
+  "industry": "Consultoría tecnológica",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C26",
+  "name": "Nuseed",
+  "logo": "/img/logo-nuseed.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 25,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Marca de semillas de Nufarm con alcance comercial multirregional, que declara atender 30 países. Conservar el logo Nuseed.",
+   "sources": [
+    "https://nuseed.com/regions/",
+    "https://nuseed.com/rsi-advancing-sorghum-worldwide/"
+   ],
+   "sizeSource": "https://downloads.regulations.gov/USDA-2024-0003-0212/attachment_1.pdf#page=1"
+  },
+  "industry": "Semillas agrícolas",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "La carta de Nuseed indica más de 400 empleados. El rango 201–500 figura en el Excel."
+ },
+ {
+  "id": "C27",
+  "name": "Directa24 (D24)",
+  "logo": "/img/logo-directa-24.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BO",
+   "BR",
+   "CA",
+   "CL",
+   "CN",
+   "CO",
+   "CR",
+   "EC",
+   "GH",
+   "GT",
+   "HN",
+   "ID",
+   "IN",
+   "JP",
+   "KE",
+   "MX",
+   "MY",
+   "NG",
+   "PA",
+   "PE",
+   "PH",
+   "PY",
+   "SV",
+   "TH",
+   "UG",
+   "VN",
+   "ZA"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 26,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. 28 mercados nombrados en las páginas regionales y el pie del sitio. D24 declara 30; no inferir los otros dos. Algunos servicios pueden prestarse por terceros.",
+   "sources": [
+    "https://www.d24.com/latam-north-america",
+    "https://www.d24.com/asia",
+    "https://www.d24.com/africa-middle-east"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/directa24"
+  },
+  "industry": "Procesamiento de pagos internacionales",
+  "size": "51-200",
+  "sizeStatus": "estimacion_publica"
+ },
+ {
+  "id": "C28",
+  "name": "Mancru",
+  "logo": "/img/logo-mancru.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 27,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Sucursales publicadas en Uruguay.",
+   "sources": [
+    "https://www.mancru.com/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/mancru-srl"
+  },
+  "industry": "Comercio minorista",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C29",
+  "name": "Ipacer",
+  "logo": "/img/logo-ipacer.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 28,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. La operación de Ipacer cubre Chile. No heredar el alcance mundial del grupo Duferco.",
+   "sources": [
+    "https://www.ipacer.cl/quienes-somos/",
+    "https://dith.com/dith/IPACER.html"
+   ],
+   "sizeSource": "https://cl.linkedin.com/company/ipacerchile"
+  },
+  "industry": "Acero para construcción",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C30",
+  "name": "SPES",
+  "logo": "/img/logo-spes.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 29,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. El lema del logo coincide con la empresa de Santiago. Declara mercados internacionales sin listarlos.",
+   "sources": [
+    "https://spes.com/quienes-somos/",
+    "https://spes.com/contacto/"
+   ],
+   "sizeSource": "https://cl.linkedin.com/company/spes-s.a."
+  },
+  "industry": "Señalización vial y pinturas industriales",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C31",
+  "name": "Asignet",
+  "logo": "/img/logo-asignet.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 30,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Asignet reporta gestión activa de dispositivos para clientes de más de 100 países, con oficinas multinacionales identificadas.",
+   "sources": [
+    "https://asignet.com/articles/asignet-named-in-the-gartner-market-guide-for-managed-mobility-services-global/",
+    "https://asignet.com/contact-us/"
+   ],
+   "sizeSource": "https://app.dealroom.co/companies/asignet_technology_dna"
+  },
+  "industry": "Software de gestión de TI",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C32",
+  "name": "Atrim",
+  "logo": "/img/logo-atrim.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BO",
+   "BR",
+   "CL",
+   "CO",
+   "EC",
+   "PE",
+   "PY",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 31,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Países mencionados en catálogo y trayectoria corporativa. No convertir Centroamérica en una lista inferida.",
+   "sources": [
+    "https://media.atrimglobal.com/catalogos/catalogo-argentina-1724077862Fj1ua.pdf#page=3",
+    "https://www.atrimglobal.com/es-ar/nosotros"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Materiales y perfiles para construcción",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C33",
+  "name": "Bignotti Hermanos",
+  "logo": "/img/logo-bignotti.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 32,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Coincide con el nombre completo que figura en el logo.",
+   "sources": [
+    "https://www.bignottihnos.cl/index.html"
+   ],
+   "sizeSource": "https://www.portalchile.org/empresa/bignotti-hermanos-sociedad-anonima-80113000"
+  },
+  "industry": "Manufactura metalúrgica",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "El perfil social lista más personas asociadas que su propio rango. Confirmar dotación con Tekiio."
+ },
+ {
+  "id": "C34",
+  "name": "Capabilia",
+  "logo": "/img/logo-capabilia.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 33,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Base argentina y alcance educativo internacional; no usar países de alumnos como equivalentes a oficinas o mercados con oferta local confirmada.",
+   "sources": [
+    "https://capabilia.org/contacto/",
+    "https://r-evolutiongroup.com/about-revolution/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/capabilia"
+  },
+  "industry": "Educación y formación digital",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C35",
+  "name": "Ceven",
+  "logo": "/img/logo-ceven.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 34,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Distribuidor tecnológico argentino; la fuente oficial y el acto societario corresponden a Ceven S.A.",
+   "sources": [
+    "https://www.ceven.com/quienes-somos",
+    "https://www.boletinoficial.gob.ar/pdf/linkQR/OS85VUZGQS9SWHAreFpJZ1U0d1UwZz09#page=1"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/ceven-sa"
+  },
+  "industry": "Distribución tecnológica",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C36",
+  "name": "Concorplast",
+  "logo": "/img/logo-concorplast.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 35,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Marca argentina de productos de PVC del Grupo Concor; no mezclar con empresas homónimas.",
+   "sources": [
+    "https://concorplast.com.ar/nosotros/",
+    "https://concorplast.com.ar/contacto/"
+   ],
+   "sizeSource": "https://concorplast.com.ar/nosotros/"
+  },
+  "industry": "Manufactura de tuberías y conexiones de PVC",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C37",
+  "name": "Farmacias Central Oeste",
+  "logo": "/img/logo-farmacias-central-oeste.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 36,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Red de sucursales argentina.",
+   "sources": [
+    "https://www.centraloeste.com.ar/farmacias"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/farmaciascentraloeste"
+  },
+  "industry": "Farmacias y comercio minorista",
+  "size": "1001-5000",
+  "sizeStatus": "estimacion_publica",
+  "sizeNote": "Rango público de la cadena. El Excel trae 50–200 para la cuenta. Confirmar entidad si se pretende usar esa cifra."
+ },
+ {
+  "id": "C38",
+  "name": "LOi (La Oferta Irresistible)",
+  "logo": "/img/logo-loi.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 37,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Comercio electrónico uruguayo; el logo coincide con LOi.",
+   "sources": [
+    "https://loi.com.uy/"
+   ],
+   "sizeSource": "https://uy.linkedin.com/company/loi-uruguay"
+  },
+  "industry": "Comercio electrónico minorista",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C39",
+  "name": "MultiAceros",
+  "logo": "/img/logo-multiaceros.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 38,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Sucursales en Chile. La venta en línea al exterior no identifica operación en otros mercados.",
+   "sources": [
+    "https://www.multiaceros.cl/sucursales/"
+   ],
+   "sizeSource": "https://datalux.cl/empresa/96798550-3-multiaceros-s-a/"
+  },
+  "industry": "Distribución de acero",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C40",
+  "name": "The Vines of Mendoza",
+  "logo": "/img/logo-the-vines-of-mendoza.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 39,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Predio en Los Chacayes, Tunuyán, Mendoza; no contar nacionalidades de visitantes como mercados.",
+   "sources": [
+    "https://vinesofmendoza.com/es/contacto/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/vines-of-mendoza/"
+  },
+  "industry": "Hotelería y vitivinicultura",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C41",
+  "name": "vLex",
+  "logo": "/img/logo-v-lex.svg",
+  "logoState": "archivo",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 40,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Producto de alcance global, con suscripción vLex Global y cobertura jurídica en más de 100 países. Mantener la marca del logo, aunque hoy forma parte de Clio.",
+   "sources": [
+    "https://es.vlex.com/plans/",
+    "https://vlex.com/coverage"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Software e información jurídica",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C42",
+  "name": "Agro & Tec (C. C. Agro & Tec S.A.)",
+  "logo": "/img/logo-agro-tec.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 41,
+  "dark": false,
+  "evidence": {
+   "note": "Verificado. Proveedor argentino identificado en el registro del Poder Judicial y en ANMAT.",
+   "sources": [
+    "https://srpcm.pjn.gov.ar/proveedores/3e1a873a-3eaa-4835-b45e-52f3587e0e80",
+    "https://boletin.anmat.gob.ar/Julio_2022/Dispo_5322-22.pdf#page=2"
+   ],
+   "sizeSource": "https://certificaciones.greatplacetowork.com.ar/agro-tec"
+  },
+  "industry": "Comercio y servicios agroindustriales",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C43",
+  "name": "Aprende Institute",
+  "logo": "/img/logo-aprende-institute.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "US"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 42,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. El sitio comercial confirma la oferta para Estados Unidos; «América Latina» no identifica otros mercados por sí sola.",
+   "sources": [
+    "https://aprende.com/",
+    "https://aprende.com/about-us/"
+   ],
+   "sizeSource": "https://co.linkedin.com/school/aprendeinstitute"
+  },
+  "industry": "Educación vocacional en línea",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C44",
+  "name": "2innovate",
+  "logo": "/img/logo-2innovate.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "MX",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "parcial",
+  "use": "carrusel_home",
+  "status": "activo",
+  "blocked": false,
+  "order": 43,
+  "dark": false,
+  "evidence": {
+   "note": "Parcial. Cuatro países con oficinas. Su ficha comercial declara 12 países de operación, pero no enumera el resto.",
+   "sources": [
+    "https://2innovateit.com/es/frame-banking-contacto/",
+    "https://aws.amazon.com/marketplace/seller-profile?id=seller-plrbulhxqltj2"
+   ],
+   "sizeSource": "https://www.freshjobsahead.com/es/companies/2innovateit"
+  },
+  "industry": "Software para banca digital",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C45",
+  "name": "Tecno Acción",
+  "logo": "/img/home-case-tecno-accion-logo.svg",
+  "logoState": "archivo",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "verificado",
+  "use": "solo_caso",
+  "status": "activo",
+  "blocked": false,
+  "order": 44,
+  "dark": false,
+  "caseCode": "tecnoaccion",
+  "evidence": {
+   "note": "Verificado. Operación argentina. El registro entra al ABM pero su logo permanece solo en el caso de éxito; no agregar al carrusel.",
+   "sources": [
+    "https://www.tecnoaccion.com.ar/",
+    "https://www.tekiio.com/success-stories-tecnoaccion"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/tecno-accion"
+  },
+  "industry": "Tecnología para loterías y juegos",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C46",
+  "name": "Deventas",
+  "logo": "/img/clients/C46_deventas.svg",
+  "logoState": "archivo",
+  "logoSource": "https://deventas.com/wp-content/uploads/2024/07/Logo-Deventas.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 100,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El sitio comercial confirma Argentina; no usar ES indicado en el Excel. Hoja 1: España.",
+   "sources": [
+    "https://deventas.com/contacto/"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/deventas"
+  },
+  "industry": "Comercio electrónico minorista",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C47",
+  "name": "Disbyte",
+  "logo": "/img/clients/C47_disbyte.png",
+  "logoState": "archivo",
+  "logoSource": "https://www.disbyte.com/home/img/grupo-disbyte.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CN",
+   "CO",
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 101,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El grupo identifica centros u oficinas en estos cuatro países. Hoja 1: Argentina.",
+   "sources": [
+    "https://www.disbyte.com/es"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Comercio y distribución de bienes de consumo",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C48",
+  "name": "Gire",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://www.gire.com/assets/logo_gire-D3ZIaijF.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 102,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Mantener marca Gire; Rapipago es una marca de la misma empresa, no otra alta. Hoja 1: Argentina. El servidor argentino respondió con una página de rechazo, no con el SVG.",
+   "sources": [
+    "https://www.gire.com/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Procesamiento de pagos y cobranzas",
+  "size": "501-1000",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C49",
+  "name": "Princess Perfumes",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 103,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Falta confirmar identidad y mercado; no usar un logo homónimo.",
+   "sources": [],
+   "sizeSource": "https://bisprofiles.com/fl/princess-perfumes-l19000281871"
+  },
+  "industry": "Distribución de perfumes",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C50",
+  "name": "Ecosistemas (EC Sistemas)",
+  "logo": "/img/clients/C50_ecosistemas.svg",
+  "logoState": "archivo",
+  "logoSource": "https://ecosistemasglobal.com/wp-content/uploads/2025/05/LogoEcosistemas.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 104,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El registro oficial identifica la marca Ecosistemas. Hoja 1: Argentina.",
+   "sources": [
+    "https://innovab.cordoba.gob.ar/organizaciones/ecosistemas"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/ecosistemasglobal"
+  },
+  "industry": "Servicios de tecnología",
+  "size": "501-1000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C51",
+  "name": "Parallel",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 105,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Solo dato del Excel; titular y logo sin confirmar. Hoja 1: Argentina.",
+   "sources": [],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Servicios financieros (según Excel, entidad por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C52",
+  "name": "SP Seguridad Privada",
+  "logo": "/img/clients/C52_sp-seguridad-privada.svg",
+  "logoState": "archivo",
+  "logoSource": "https://spseguridad.com.ar/wp-content/uploads/2025/06/logo-SP-1.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 106,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Hoja 1: Argentina.",
+   "sources": [
+    "https://spseguridad.com.ar/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Seguridad privada",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C53",
+  "name": "Nowports",
+  "logo": "/img/clients/C53_nowports.png",
+  "logoState": "archivo",
+  "logoSource": "https://www.nowports.com/assets/logo-nowports.png",
+  "scope": "por_pais",
+  "countries": [
+   "CL",
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 107,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Oficinas propias actuales en CL y MX. No cargar como oficinas los países atendidos por aliados; consolidar las dos filas. Hoja 1: México; Colombia; Chile; Perú; Brasil; Uruguay; Estados Unidos; España.",
+   "sources": [
+    "https://www.nowports.com/es/nosotros"
+   ],
+   "sizeSource": "https://www.ycombinator.com/companies/nowports/jobs"
+  },
+  "industry": "Logística internacional",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C54",
+  "name": "Cordeiro y Cía.",
+  "logo": "/img/clients/C54_cordeiro-y-cia.png",
+  "logoState": "archivo",
+  "logoSource": "https://grupocordeiro.com.ar/wp-content/uploads/2025/09/logo-cordeiro-blanco.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 108,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "Vínculo probable con Grupo Cordeiro; validar la variante de logo. Hoja 1: Argentina. Versión blanca del encabezado.",
+   "sources": [
+    "https://grupocordeiro.com.ar/"
+   ],
+   "sizeSource": "https://grupocordeiro.com.ar/"
+  },
+  "industry": "Alimentos y yerba mate (identidad por confirmar)",
+  "size": "51-200",
+  "sizeStatus": "estimacion_publica",
+  "sizeNote": "El grupo declara más de 140 colaboradores. Rango orientativo. Confirmar identidad y dotación de Cordeiro y Cía."
+ },
+ {
+  "id": "C55",
+  "name": "Authenware Uruguay",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 109,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "No usar el enlace a Nowports que figura corrido en el Excel; validar si corresponde mantener Authenware como marca histórica. Hoja 1: Uruguay.",
+   "sources": [],
+   "sizeSource": "https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/2020-02/Resolucion%20-%202020-01-54.pdf#page=1"
+  },
+  "industry": "Ciberseguridad y autenticación biométrica",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "El rango público corresponde a la corporación, no a Authenware Uruguay."
+ },
+ {
+  "id": "C56",
+  "name": "Inconcert (Tecnolink)",
+  "logo": "/img/clients/C56_inconcert.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.inconcertcx.com/es/oficinas",
+  "scope": "por_pais",
+  "countries": [
+   "CO",
+   "ES",
+   "MX",
+   "PE",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 110,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Uruguay XXI vincula Tecnolink con Inconcert; países tomados de las oficinas de la marca. Hoja 1: Argentina.",
+   "sources": [
+    "https://herramientas.uruguayxxi.gub.uy/directorio_de_exportadores/ficha_empresa.php?i=214410110011",
+    "https://www.inconcertcx.com/es/oficinas"
+   ],
+   "sizeSource": "https://www.seedops.co/companies/inconcert"
+  },
+  "industry": "Software de atención al cliente",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C57",
+  "name": "Geopagos",
+  "logo": "/img/clients/C57_geopagos.svg",
+  "logoState": "archivo",
+  "logoSource": "https://geopagos.com/en",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CL",
+   "PY",
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 111,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "Sedes/operaciones citadas puntualmente. El resto del Excel requiere corroboración. Hoja 1: Argentina; México; Chile; Colombia; Perú; Ecuador; Uruguay; Paraguay; Bolivia; Centroamérica. Versión blanca del encabezado, tomada del SVG incrustado.",
+   "sources": [
+    "https://geopagos.com/politicas-privacidad",
+    "https://blog.geopagos.com/nota/caso-de-uso-getnet-argentina",
+    "https://blog.geopagos.com/nota/caso-de-uso-fudo-chile",
+    "https://blog.geopagos.com/nota/llegamos-a-paraguay-de-la-mano-de-itau"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/geopagos"
+  },
+  "industry": "Tecnología de pagos",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C58",
+  "name": "Club de Beneficios",
+  "logo": "/img/clients/C58_club-de-beneficios.png",
+  "logoState": "archivo",
+  "logoSource": "https://clubdebeneficios.com/media/logo/stores/1/logo_CDB_SITIO.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 112,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Marca propia del club vinculada a Unilever. No crear otra ficha de Unilever. Hoja 1: Argentina.",
+   "sources": [
+    "https://clubdebeneficios.com/terminos-y-condiciones"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/clubdebeneficios"
+  },
+  "industry": "Servicios de beneficios y fidelización",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C59",
+  "name": "tapi",
+  "logo": "/img/clients/C59_tapi.svg",
+  "logoState": "archivo",
+  "logoSource": "https://tapi.la/wp-content/uploads/2024/07/Logo-nuevo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 113,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "La política vincula tapi con Auntap B2. Hoja 1: Argentina. Logotipo con texto blanco del encabezado.",
+   "sources": [
+    "https://tapi.la/politica-de-privacidad/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/tapi-latam"
+  },
+  "industry": "Infraestructura de pagos",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C60",
+  "name": "InvGate",
+  "logo": "/img/clients/C60_invgate.svg",
+  "logoState": "archivo",
+  "logoSource": "https://invgate.com/logo.svg",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 114,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Marca InvGate, vinculada por el Excel. No convertir clientes globales en países operativos sin revisar sedes.",
+   "sources": [
+    "https://invgate.com/contact-us"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/invgate/"
+  },
+  "industry": "Software de gestión de TI",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C61",
+  "name": "Winclap",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/6926f634e2aef95eb2156acb/6939c8408f925524ac1299c2_Winclap%20Logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 115,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Sede argentina identificada; otras oficinas por verificar. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://winclap.com/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/winclap"
+  },
+  "industry": "Marketing digital y tecnología publicitaria",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C62",
+  "name": "Ortiz Fischer y Cía.",
+  "logo": "/img/clients/C62_ortiz-fischer-y-cia.svg",
+  "logoState": "archivo",
+  "logoSource": "https://ortizfischer.com.ar/",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 116,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "Hoja 1: Argentina. Trazos del SVG de encabezado con el color blanco que aplica el CSS del sitio incorporado al archivo.",
+   "sources": [
+    "https://ortizfischer.com.ar/contacto"
+   ],
+   "sizeSource": "https://www.signalhire.com/companies/ortiz-fischer"
+  },
+  "industry": "Ingeniería y suministros industriales",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C63",
+  "name": "TECHO",
+  "logo": "/img/clients/C63_techo.svg",
+  "logoState": "archivo",
+  "logoSource": "https://techo.org/wp-content/uploads/2024/03/Capa_1-1.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BO",
+   "BR",
+   "CL",
+   "CO",
+   "CR",
+   "DO",
+   "EC",
+   "GT",
+   "HN",
+   "HT",
+   "MX",
+   "PA",
+   "PE",
+   "PY",
+   "SV",
+   "US",
+   "UY",
+   "VE"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 117,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Países del selector de TECHO. EE. UU. figura en su red; no equivale a país de construcción. Europa no se desglosa. Hoja 1: América Latina y el Caribe.",
+   "sources": [
+    "https://techo.org/sobre-techo/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/techo-teto/"
+  },
+  "industry": "Desarrollo comunitario y vivienda social",
+  "size": "501-1000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C64",
+  "name": "Tigabytes / Somos Nuvem (validar variante)",
+  "logo": "/img/clients/C64_tigabytes.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.tigabytes.com/wp-content/uploads/2023/03/logo_hor.svg",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "BR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 118,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El Excel y el registro de CNPJ vinculan Somos Nuvem con Tigabytes. No fusionar con Nuvemshop/Tiendanube. Confirmar la variante de logo local. Hoja 1: Brasil. Marca Tigabytes; confirmar variante de la cuenta brasileña antes de publicar.",
+   "sources": [
+    "https://www.tigabytes.com/cl/"
+   ],
+   "sizeSource": "https://www.greatplacetowork.cl/certificacion/tigabytes/"
+  },
+  "industry": "Consultoría y servicios de nube",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Los 250 colaboradores declarados corresponden a Tigabytes. Confirmar si se usa esa marca o la entidad brasileña."
+ },
+ {
+  "id": "C65",
+  "name": "Intraway",
+  "logo": "/img/clients/C65_intraway.webp",
+  "logoState": "archivo",
+  "logoSource": "https://www.intraway.com/wp-content/uploads/2026/01/logo-intraway-2026-orange-gray.webp",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CL",
+   "CO",
+   "CR",
+   "GB",
+   "GT",
+   "MX",
+   "PA",
+   "PE",
+   "PR",
+   "SV",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 119,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Plazas nombradas en su contacto, incluyendo soporte local. PR se carga solo si es un mercado habilitado. Hoja 1: Argentina; Chile; Colombia; México; Perú; Uruguay; Estados Unidos.",
+   "sources": [
+    "https://www.intraway.com/contact-us/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Software para telecomunicaciones",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C66",
+  "name": "Argentik (marca por confirmar)",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR",
+   "US"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 120,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "La fuente lista a Argentik y Patagonik; no prueba que correspondan al mismo logo. Hoja 1: Argentina; Estados Unidos.",
+   "sources": [
+    "https://public-inspection.federalregister.gov/2026-18701.pdf?1789130718=#page=10"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Industria pendiente de confirmar con identidad de Argentik LLC",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C67",
+  "name": "Track Gaming Buenos Aires (grupo DAGMA)",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://www.dagma.com.ar/im/header-dagma.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 121,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "La planilla indica DAGMA. Mantener separado de BetWarrior y Tecno Acción hasta validar la marca exacta. Hoja 1: Argentina. Logo del grupo DAGMA. No usar por defecto en la cuenta Track Gaming; validar la marca y el archivo antes de incorporarlo.",
+   "sources": [
+    "https://www.dagma.com.ar/index.php"
+   ],
+   "sizeSource": "https://datok.com.ar/empresa/30716661764"
+  },
+  "industry": "Operación y servicios para juegos de azar",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "La dotación de DAGMA no acredita el tamaño de Track Gaming."
+ },
+ {
+  "id": "C68",
+  "name": "Castle S.A. (marca por confirmar)",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 122,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Razón social genérica. No asignar logo por coincidencia de nombre. Hoja 1: Argentina.",
+   "sources": [],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Comercio minorista (según Excel, entidad por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C69",
+  "name": "Medlaser / Fotona Brasil",
+  "logo": "/img/clients/C69_medlaser-fotona-brasil.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.fotona.com.br/wp-content/uploads/2023/07/fotona-logo-white.svg",
+  "scope": "por_pais",
+  "countries": [
+   "BR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 123,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El sitio de Fotona Brasil identifica a Medlaser; no extrapolar la presencia mundial de Fotona. Hoja 1: Brasil. Logo de Fotona Brasil; confirmar si corresponde la versión de Medlaser.",
+   "sources": [
+    "https://www.fotona.com.br/contato/"
+   ],
+   "sizeSource": "https://www.fotona.com.br/termos-de-uso/"
+  },
+  "industry": "Equipamiento médico y láser",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C70",
+  "name": "Estawol",
+  "logo": "/img/clients/C70_estawol.svg",
+  "logoState": "archivo",
+  "logoSource": "https://f.fcdn.app/assets/commerce/www.estawol.com.uy/9f92_82cf/public/web/img/logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 124,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "La tienda y Uruguay XXI confirman UY; la planilla dice AR. Usar UY. Hoja 1: Argentina.",
+   "sources": [
+    "https://www.estawol.com.uy/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/estawol"
+  },
+  "industry": "Manufactura y comercio de artículos textiles",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C71",
+  "name": "Lockton",
+  "logo": "/img/clients/C71_lockton.png",
+  "logoState": "archivo",
+  "logoSource": "https://lockbox.lockton.com/m/2baa91f425c6ec45/original/Lockton_Logo_white_new.png",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 125,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "Marca global; cuenta de Tekiio identificada en Argentina. Hoja 1: Argentina (parte de una red global). Versión blanca del encabezado.",
+   "sources": [
+    "https://global.lockton.com/ar/es"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Corretaje de seguros y gestión de riesgos",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "Rango de la cuenta argentina según Excel, no del grupo mundial."
+ },
+ {
+  "id": "C72",
+  "name": "Prometeo",
+  "logo": "/img/clients/C72_prometeo.svg",
+  "logoState": "archivo",
+  "logoSource": "https://archivos.prometeoapi.com/archivos/uso-de-marca.zip",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 126,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El acuerdo identifica Qualia en Uruguay. La plataforma declara cobertura internacional; distinguir pagos, verificación de cuentas y domicilio. Hoja 1: Argentina.",
+   "sources": [
+    "https://prometeoapi.com/en/legal/msa"
+   ],
+   "sizeSource": "https://app.dealroom.co/companies/prometeo_openbanking/team"
+  },
+  "industry": "Infraestructura de banca abierta",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C73",
+  "name": "CHT Auditores / Baker Tilly Uruguay",
+  "logo": "/img/clients/C73_cht-auditores-baker-tilly-uruguay.png",
+  "logoState": "archivo",
+  "logoSource": "https://bakertilly.uy/wp-content/uploads/2023/03/bakertilly-logo-b.png",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 127,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "CHT es el nombre anterior de la firma uruguaya; no asignar alcance global de toda la red. Hoja 1: Uruguay. Marca actual de Baker Tilly Uruguay, no el logo histórico de CHT.",
+   "sources": [
+    "https://bakertilly.uy/nuestro-equipo/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/bakertillyuruguay/"
+  },
+  "industry": "Auditoría y consultoría empresarial",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C74",
+  "name": "Scholas Occurrentes",
+  "logo": "/img/clients/C74_scholas-occurrentes.webp",
+  "logoState": "archivo",
+  "logoSource": "https://scholasoccurrentes.org/wp-content/uploads/2023/11/cropped-Scholas-Verde.png.png",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 128,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Fundación internacional. No usar símbolos de terceros como sustituto del logo. Hoja 1: Global (presente en varios países).",
+   "sources": [
+    "https://scholasoccurrentes.org/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Educación e inclusión social",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C75",
+  "name": "Transportes Juango",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 129,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Solo dato del Excel; marca y logo original pendientes. Hoja 1: Argentina.",
+   "sources": [],
+   "sizeSource": "https://www.juango.com.uy/nosotros"
+  },
+  "industry": "Transporte de carga y logística",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar si el operador uruguayo es la cuenta que el Excel atribuye a Argentina."
+ },
+ {
+  "id": "C76",
+  "name": "nocnoc",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/69947ff904e3a4448cb83ab7/69c18f0fcafcdc99ca7fb703_nocnoc-logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "BR",
+   "CL",
+   "CO",
+   "CN",
+   "US",
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 130,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Operación de comercio y logística: UY como entidad; CN y US como origen logístico; CL y CO como destinos documentados. No confundir con país de proyecto. Hoja 1: Argentina. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://www.nocnocstore.com/faqs",
+    "https://www.nocnocstore.com/privacy-policy"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/nocnocstore"
+  },
+  "industry": "Comercio electrónico transfronterizo",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C77",
+  "name": "Strike",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/68a77090b95f85ab69076143/690e50e643d7ed5779d87b6c_Strike%20Logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "US"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 131,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Los términos identifican a Strike Security LLC en EE. UU.; validar otros mercados. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://strike.sh/es/terms-and-conditions/strikers"
+   ],
+   "sizeSource": "https://www.descubre.vc/en/strike-security"
+  },
+  "industry": "Ciberseguridad y pruebas de seguridad",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C78",
+  "name": "Verum Partners",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://verumpartners.com.br/",
+  "scope": "por_pais",
+  "countries": [
+   "BR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 132,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "No sustituir el logo por el de Accenture solo por el anuncio de adquisición. Hoja 1: Brasil.",
+   "sources": [
+    "https://verumpartners.com.br/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/verum-partners"
+  },
+  "industry": "Consultoría de ingeniería y proyectos",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C79",
+  "name": "Go Servicios Digitales",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 133,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Solo dato del Excel; no asociar a una marca de pagos parecida sin evidencia. Hoja 1: Argentina.",
+   "sources": [],
+   "sizeSource": "https://datok.com.ar/empresa/30716325586"
+  },
+  "industry": "Servicios digitales (actividad específica por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C80",
+  "name": "Manos del Uruguay",
+  "logo": "/img/clients/C80_manos-del-uruguay.png",
+  "logoState": "archivo",
+  "logoSource": "https://manos.uy/media/logo/stores/2/logoapaisado.png",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 134,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Locales de Uruguay; exportaciones no son sucursales. Hoja 1: Uruguay.",
+   "sources": [
+    "https://manos.uy/locales-manos-del-uruguay"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Producción artesanal textil",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "El perfil amplio puede incluir cooperativas y artesanas. Confirmar alcance de la cifra."
+ },
+ {
+  "id": "C81",
+  "name": "Cooperativa Highland Park",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 135,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El nombre referencia la cooperativa; no usar el escudo del club sin confirmar. Hoja 1: Argentina.",
+   "sources": [],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Servicios cooperativos y del barrio",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C82",
+  "name": "Fundación Manos Abiertas",
+  "logo": "/img/clients/C82_fundacion-manos-abiertas.png",
+  "logoState": "archivo",
+  "logoSource": "https://manosabiertas.org.ar/wp-content/uploads/2020/07/logo-21.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 136,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Hoja 1: Argentina.",
+   "sources": [
+    "https://manosabiertas.org.ar/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Asistencia social",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C83",
+  "name": "FUSA Asociación Civil",
+  "logo": "/img/clients/C83_fusa-asociacion-civil.svg",
+  "logoState": "archivo",
+  "logoSource": "https://grupofusa.org/wp-content/uploads/2022/01/identidad-fusa-color-header.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 137,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "ONG argentina; no confundir con Fusa Mascotas. Hoja 1: Argentina.",
+   "sources": [
+    "https://grupofusa.org/"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/fusa-ac"
+  },
+  "industry": "Salud sexual y reproductiva",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C84",
+  "name": "Fundación Vida Silvestre Argentina",
+  "logo": "/img/clients/C84_fundacion-vida-silvestre-argentina.svg",
+  "logoState": "archivo",
+  "logoSource": "https://alimentacionsustentable.vidasilvestre.org.ar/wp-content/uploads/2024/07/logo-vida-silvestre-1.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 138,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "No usar el logo WWF. Hoja 1: Argentina.",
+   "sources": [
+    "https://www.vidasilvestre.org.ar/quienes_somos/contacto/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Conservación ambiental",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "El perfil público indica 11-50. Confirmar dotación remunerada y alcance."
+ },
+ {
+  "id": "C85",
+  "name": "Cáritas Argentina",
+  "logo": "/img/clients/C85_caritas-argentina.png",
+  "logoState": "archivo",
+  "logoSource": "https://caritas.org.ar/wp-content/uploads/2021/05/70anos-1024x587.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 139,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Comisión argentina; no usar alcance global de Cáritas Internationalis. Hoja 1: Argentina. Versión oficial del encabezado con sello aniversario; confirmar si se debe usar sin sello.",
+   "sources": [
+    "https://caritas.org.ar/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Asistencia social",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "El perfil público indica 501-1000. Confirmar dotación remunerada y alcance."
+ },
+ {
+  "id": "C86",
+  "name": "Fundación Pleroma",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 140,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Fundación argentina; el registro no entrega un logo. Hoja 1: Argentina.",
+   "sources": [
+    "https://www.argentina.gob.ar/justicia/igj/institucional-igj/resoluciones-particulares-ano-2023"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Organización sin fines de lucro (actividad específica por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C87",
+  "name": "Fundación ACNUR Comité Argentino",
+  "logo": "/img/clients/C87_fundacion-acnur-comite-argentino.png",
+  "logoState": "archivo",
+  "logoSource": "https://fundacionacnur.org/wp-content/uploads/2024/07/ACNUR_ARGENTINA_LOGO_Horizontal-Azul.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 141,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Comité argentino. No usar alcance global de la agencia internacional. Hoja 1: Argentina (apoya operaciones de ACNUR a nivel mundial).",
+   "sources": [
+    "https://fundacionacnur.org/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Asistencia humanitaria a personas refugiadas",
+  "size": "51-200",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C88",
+  "name": "Proseind",
+  "logo": "/img/clients/C88_proseind.png",
+  "logoState": "archivo",
+  "logoSource": "https://proseind.com.ar/wp-content/uploads/2023/03/brand_light.png",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 142,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "Hoja 1: Argentina. Versión con texto blanco del encabezado.",
+   "sources": [
+    "https://proseind.com.ar/"
+   ],
+   "sizeSource": "https://ar.linkedin.com/company/proseind-sa/"
+  },
+  "industry": "Manufactura y servicios industriales",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C89",
+  "name": "BNP Paribas Cardif",
+  "logo": "/img/clients/C89_bnp-paribas-cardif.png",
+  "logoState": "archivo",
+  "logoSource": "https://bnpparibascardif.cl/wp-content/uploads/sites/15/2026/07/BNPP_CARDIF_BL_H_DIGI_RVBF.png",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 143,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El Excel indica la entidad de seguros generales de Chile; el alcance sugerido corresponde a la marca del grupo. Hoja 1: Francia (casa matriz); Chile (presencia); Global + 30países.",
+   "sources": [
+    "https://www.bnpparibascardif.com/en/who-we-are/a-worldwide-presence/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Seguros",
+  "size": "501-1000",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "Rango de BNP Paribas Cardif Seguros Generales de Chile según Excel. El dato mundial es de otro alcance."
+ },
+ {
+  "id": "C90",
+  "name": "Inversiones Triple i",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 144,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "No se pudo identificar inequívocamente la entidad o marca.",
+   "sources": [],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Servicios financieros e inversiones (según Excel, entidad por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C91",
+  "name": "Latam Trade Capital",
+  "logo": "/img/clients/C91_latam-trade-capital.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.latamtradecapital.com/static/chile/images/Logo%20vector.svg",
+  "scope": "por_pais",
+  "countries": [
+   "CL",
+   "CO",
+   "PE"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 145,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Oficinas en Chile, Colombia y Perú. Hoja 1: Chile; Perú.",
+   "sources": [
+    "https://latamtradecapital.com/contacto.html"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/latam-trade-capital"
+  },
+  "industry": "Financiamiento empresarial y factoring",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C92",
+  "name": "Lemontech",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/684839795a6e14e881dc954d/6aa8c6f2638fd8aed799609d_logo_lemontech.webp",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 146,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Presencia regional; solo asignar países respaldados por nombre. Hoja 1: Chile; Perú; Colombia; México. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://www.lemontech.com/sobre-nosotros"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/lemontech"
+  },
+  "industry": "Software para estudios jurídicos",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C93",
+  "name": "Talbot Hotels",
+  "logo": "/img/clients/C93_talbot-hotels.jpg",
+  "logoState": "archivo",
+  "logoSource": "https://talbothotels.com/wp-content/themes/talbot/img/logo.jpg",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 147,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Usar la marca operadora Talbot, no la de las cadenas hoteleras que opera. Hoja 1: Chile.",
+   "sources": [
+    "https://talbothotels.com/"
+   ],
+   "sizeSource": "https://www.duncanfox.cl/wp-content/uploads/Talbot-Hotels-S.A.-y-subsidiarias-resumidos-2024.pdf#page=10"
+  },
+  "industry": "Hotelería",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C94",
+  "name": "ALTO (marca por confirmar)",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://www.alto.cl/wp-content/uploads/2025/12/logo-hor.webp",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 148,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Posible marca ALTO de origen chileno. La referencia a Suiza del Excel no coincide; pedir confirmación antes de usar cualquier logo. Hoja 1: Suiza (casa matriz); con actividad creciente en África; Sudamérica; Medio Oriente; Europa. Candidato del sitio ALTO Chile. No asignar hasta aclarar la razón social que figura en el Excel.",
+   "sources": [
+    "https://www.alto.cl/preguntas-frecuentes/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Industria pendiente de confirmar con identidad de ALTO",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "El candidato chileno y la referencia de Suiza son inconsistentes."
+ },
+ {
+  "id": "C95",
+  "name": "Aqseptence Group",
+  "logo": "/img/clients/C95_aqseptence-group.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.aqseptence.com/fileadmin/Resources/sampe_images/logos/logo-aqseptence-group.svg",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 149,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Usar logo del grupo, no de sus marcas de producto. Hoja 1: Alemania (país de origen); presencia global.",
+   "sources": [
+    "https://www.aqseptence.com/en/brands-1/aqseptence-group-among-the-global-market-leaders"
+   ],
+   "sizeSource": "https://www.aqseptence.com/en/about-us"
+  },
+  "industry": "Equipamiento para filtración y tratamiento de agua",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C96",
+  "name": "Hagen Chile",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 150,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "SERNAC identifica Hagen Chile como entidad local. Confirmar que el logo de grupo corresponda. Hoja 1: Chile.",
+   "sources": [
+    "https://www.sernac.cl/portal/619/w3-article-39624.html"
+   ],
+   "sizeSource": "https://www.portalchile.org/empresa/hagen-chile-spa-78708490"
+  },
+  "industry": "Distribución de productos para mascotas",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica",
+  "sizeNote": "El directorio consultado indica 29 personas; otro lista 9 sin fecha comparable. Confirmar vigencia."
+ },
+ {
+  "id": "C97",
+  "name": "Bravo Energy",
+  "logo": "/img/clients/C97_bravo-energy.png",
+  "logoState": "archivo",
+  "logoSource": "https://bravoenergy.com/contact-es",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CL",
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 151,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El contacto corporativo enumera AR, CL y MX. La presencia en EE. UU. indicada en el Excel no queda confirmada por esta página. Hoja 1: México; Estados Unidos.",
+   "sources": [
+    "https://bravoenergy.com/contact-es"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/bravo-energy-chile-sa/"
+  },
+  "industry": "Valorización de residuos y energía",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica",
+  "sizeNote": "El rango es de Bravo Energy Chile. Confirmar dotación del grupo si se usará como marca regional."
+ },
+ {
+  "id": "C98",
+  "name": "Polimin",
+  "logo": "/img/clients/C98_polimin.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.polimin.com/cdn/shop/files/polimin-logo-final_mesa-de-trabajo.svg?height=36&v=1782934767",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 152,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Hoja 1: Chile.",
+   "sources": [
+    "https://www.polimin.com/"
+   ],
+   "sizeSource": "https://datalux.cl/empresa/79760310-4-polimin-comercial-e-industrial-spa/"
+  },
+  "industry": "Equipamiento industrial y separación magnética",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C99",
+  "name": "Disantel",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 153,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Dominio homónimo localizado; confirmar titular y variante antes de importarlo. Hoja 1: Chile.",
+   "sources": [
+    "https://disantel.cl/"
+   ],
+   "sizeSource": "https://datalux.cl/empresa/77144150-5-distribuidora-y-comercializadora-disantel-ltda/"
+  },
+  "industry": "Distribución y comercio mayorista",
+  "size": "1-10",
+  "sizeStatus": "referencia_publica",
+  "sizeNote": "Promedio histórico de siete empleados para la razón social. El logo sigue pendiente."
+ },
+ {
+  "id": "C100",
+  "name": "Sociedad Comercial e Inversiones Los Alerces",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 154,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El registro fiscal respalda la entidad chilena; no identifica el logo. Hoja 1: Chile.",
+   "sources": [
+    "https://www.sii.cl/normativa_legislacion/resoluciones/2024/reso83_anexo1.pdf#page=23"
+   ],
+   "sizeSource": "https://www.portalchile.org/empresa/sociedad-comercial-e-inversiones-los-alerces-sa-76085332"
+  },
+  "industry": "Comercio mayorista e inversiones",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica",
+  "sizeNote": "El registro informa 46 trabajadores."
+ },
+ {
+  "id": "C101",
+  "name": "FG High End",
+  "logo": "/img/clients/C101_fg-high-end.webp",
+  "logoState": "archivo",
+  "logoSource": "https://fghighend.cl/wp-content/uploads/2023/07/logo.jpeg.webp",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 155,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Tienda de audio en Santiago; el dominio vigente confirma la marca. Hoja 1: Chile.",
+   "sources": [
+    "https://fghighend.cl/nosotros/"
+   ],
+   "sizeSource": "https://cl.linkedin.com/company/fg-high-end"
+  },
+  "industry": "Comercio de audio de alta fidelidad",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C102",
+  "name": "PayScan",
+  "logo": "/img/clients/C102_payscan.png",
+  "logoState": "archivo",
+  "logoSource": "https://payscan.cl/wp-content/uploads/2023/09/Logo-menu-footer.png",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 156,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Sitio propio de PayScan. No usar el logo Transtel que aparece sugerido en la planilla. Hoja 1: Chile.",
+   "sources": [
+    "https://payscan.cl/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/payscan"
+  },
+  "industry": "Tecnología de pagos",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C103",
+  "name": "Streat Burger",
+  "logo": "/img/clients/C103_streat-burger.svg",
+  "logoState": "archivo",
+  "logoSource": "https://streat.cl/wp-content/uploads/2026/08/logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 157,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "No hay países anotados en el Excel.",
+   "sources": [
+    "https://streat.cl/"
+   ],
+   "sizeSource": "https://www.reveliolabs.com/companies/streat-burger/employees"
+  },
+  "industry": "Restaurantes de servicio rápido",
+  "size": "201-500",
+  "sizeStatus": "estimacion_publica"
+ },
+ {
+  "id": "C104",
+  "name": "Cabify",
+  "logo": "/img/clients/C104_cabify.svg",
+  "logoState": "archivo",
+  "logoSource": "https://drive.google.com/file/d/18JDV9BbJjyzVHpTgrG9qvdlSkq3fWBzq/view?usp=drivesdk",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "CL",
+   "CO",
+   "ES",
+   "PE",
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 158,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Listado actual de ciudades y países. Excluir los mercados históricos. Hoja 1: España; Colombia; Perú; Argentina; Chile; Uruguay (anteriormente también en Portugal; México; Brasil).",
+   "sources": [
+    "https://help.cabify.com/hc/es/articles/115000996089--En-qu%C3%A9-ciudades-opera-Cabify"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Movilidad y transporte bajo demanda",
+  "size": "1001-5000",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C105",
+  "name": "Footballco",
+  "logo": "/img/clients/C105_footballco.webp",
+  "logoState": "archivo",
+  "logoSource": "https://images.squarespace-cdn.com/content/v1/62a70d4f1186226a99caebf5/91f72913-e9cc-4c93-b31c-d335372a1da8/FOOTBALLCO_LOGO_CMYK_WHITE.png?format=1500w",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 159,
+  "dark": false,
+  "whiteLogo": true,
+  "evidence": {
+   "note": "La cuenta del Excel es argentina; el alcance sugerido corresponde a la marca. Hoja 1: Argentina. Versión blanca, servida en WebP por el CDN de la marca.",
+   "sources": [
+    "https://www.footballco.com/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/footballco"
+  },
+  "industry": "Medios deportivos digitales",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C106",
+  "name": "Clip",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/640a110ff475260ce6551685/6aa2b27e168ba62b7f2cc759_g18.svg",
+  "scope": "por_pais",
+  "countries": [
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 160,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Payclip es la entidad detrás de Clip. Hoja 1: México. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://www.clip.mx/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/payclip"
+  },
+  "industry": "Pagos y servicios financieros para comercios",
+  "size": "501-1000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C107",
+  "name": "Jampp",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://cdn.prod.website-files.com/60ccf8130541d43f4836b8ef/66a143e08c558d7ff5455b6e_Jampp%20logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 161,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Sede de Buenos Aires identificada. El alcance de clientes no se toma como listado de oficinas. Logo localizado en el header; descarga no habilitada en este entorno.",
+   "sources": [
+    "https://www.jampp.com/about"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/jampp"
+  },
+  "industry": "Publicidad programática móvil",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C108",
+  "name": "CIMA Industries",
+  "logo": "/img/clients/C108_cima-industries.png",
+  "logoState": "archivo",
+  "logoSource": "https://cimaindustries.com/wp-content/uploads/2019/02/CIMA_INDUSTRIES_LOGOTYPE_2019.png",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 162,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Verificar sedes; un país de importación consignado en el Excel no prueba presencia. Hoja 1: Argentina; China (importación).",
+   "sources": [
+    "https://cimapharma.com/en/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/cima-industries-inc-s.a./"
+  },
+  "industry": "Maquinaria industrial y farmacéutica",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C109",
+  "name": "Nayax Chile",
+  "logo": "/img/clients/C109_nayax-chile.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.nayax.com/wp-content/uploads/2021/04/Nayax-company-logo.svg",
+  "scope": "global",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 163,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Marca global; el Excel identifica la cuenta de Chile. Hoja 1: Chile (parte de una red global).",
+   "sources": [
+    "https://www.nayax.com/"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Tecnología de pagos automatizados",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "Rango de Nayax Chile informado en Excel. El dato mundial es de otro alcance."
+ },
+ {
+  "id": "C110",
+  "name": "Admetricks (Similarweb)",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 164,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Admetricks fue adquirida. Mantener una sola ficha; no sustituir su marca histórica por Similarweb sin validación. Hoja 1: Israel (casa matriz); Chile (Admetricks).",
+   "sources": [
+    "https://www.similarweb.com/corp/about/acquisitions/admetricks/"
+   ],
+   "sizeSource": "https://wellfound.com/company/admetricks"
+  },
+  "industry": "Inteligencia de publicidad digital",
+  "size": "11-50",
+  "sizeStatus": "referencia_publica",
+  "sizeNote": "Estimación de la marca Admetricks. La cifra del Excel puede corresponder a Similarweb."
+ },
+ {
+  "id": "C111",
+  "name": "Healthatom (Engenis SpA)",
+  "logo": "/img/clients/C111_healthatom.svg",
+  "logoState": "archivo",
+  "logoSource": "https://www.healthatom.com/_next/static/immutable/media/healthatom-logo.3h30rll5uj_pw.svg",
+  "scope": "por_pais",
+  "countries": [
+   "CL",
+   "ES"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 165,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Engenis SpA es la entidad chilena identificada en la política de Healthatom. El sitio confirma oficina en España. No crear altas separadas de Engenis, Dentalink ni Medilink. Hoja 1: Chile; Colombia; México; Perú.",
+   "sources": [
+    "https://www.healthatom.com/politica-de-cookies",
+    "https://www.healthatom.com/prensa"
+   ],
+   "sizeSource": "https://es.linkedin.com/company/healthatom/"
+  },
+  "industry": "Software para gestión de clínicas",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C112",
+  "name": "Dipisa",
+  "logo": "/img/clients/C112_dipisa.png",
+  "logoState": "archivo",
+  "logoSource": "https://dipisa.cl/wp-content/uploads/2024/04/logo_header.png",
+  "scope": "por_pais",
+  "countries": [
+   "CL"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 166,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Hoja 1: Chile.",
+   "sources": [
+    "https://dipisa.cl/contacto/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/distribuidora-papeles-industriales-s-a/"
+  },
+  "industry": "Distribución de papeles industriales",
+  "size": "51-200",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C113",
+  "name": "Memory (Siigo)",
+  "logo": "/img/clients/C113_memory.webp",
+  "logoState": "archivo",
+  "logoSource": "https://memory.com.uy/_assets_/uy/wordpress/2025/12/siigo-memory-1-1.webp",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 167,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "La cuenta indicada es Memory Uruguay. No crear otra alta para Siigo con la misma fila. Hoja 1: Colombia (Siigo); Uruguay (Memory S.A.).",
+   "sources": [
+    "https://memory.com.uy/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/memory?originalSubdomain=es"
+  },
+  "industry": "Software de contabilidad y gestión",
+  "size": "51-200",
+  "sizeStatus": "estimacion_publica",
+  "sizeNote": "85 perfiles asociados a Siigo Memory, no un total contractual. Excel y fuentes corporativas mezclan Memory y Siigo."
+ },
+ {
+  "id": "C114",
+  "name": "Interag (Agrihold)",
+  "logo": "/img/clients/C114_interag.png",
+  "logoState": "archivo",
+  "logoSource": "https://agrihold.com/wp-content/uploads/2026/06/logo-interag.png",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 168,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El Excel asigna la fila a Interag y su logo figura en Agrihold. Usar Interag como propuesta; confirmar los mercados de la entidad, no los de todo el grupo. Hoja 1: Paraguay; Uruguay; Brasil; China. Marca Interag, tomada de la página de Agrihold.",
+   "sources": [
+    "https://agrihold.com/"
+   ],
+   "sizeSource": "https://campoagropecuario.com.py/web/public/notas/agrihold-anuncia-inversion-en-agrivalle"
+  },
+  "industry": "Insumos y comercialización agrícola",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "La cifra pública corresponde al grupo Agrihold. Confirmar el tamaño de Interag."
+ },
+ {
+  "id": "C115",
+  "name": "Bitso",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://bitso.com/",
+  "scope": "por_pais",
+  "countries": [
+   "AR",
+   "BR",
+   "CO",
+   "MX"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 169,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Cuatro operaciones locales identificadas por la empresa. Hoja 1: México; Argentina; Brasil; Colombia.",
+   "sources": [
+    "https://blog.bitso.com/wp-content/uploads/2025/03/110325_FINAL-FINAL-INFORME_BITSO_ingles.pdf#page=9"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Servicios financieros y criptoactivos",
+  "size": "501-1000",
+  "sizeStatus": "informado_en_excel"
+ },
+ {
+  "id": "C116",
+  "name": "SecureAuth",
+  "logo": null,
+  "logoState": "enlace_pendiente",
+  "logoCandidate": "https://www.secureauth.com/",
+  "scope": "por_pais",
+  "countries": [],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 170,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Marca SecureAuth; mantener separada de Authenware hasta verificar si son la misma cuenta. Hoja 1: Estados Unidos.",
+   "sources": [
+    "https://www.secureauth.com/"
+   ],
+   "sizeSource": "https://www.linkedin.com/company/secureauth-corporation"
+  },
+  "industry": "Ciberseguridad de identidades",
+  "size": "201-500",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C117",
+  "name": "Movile / Cyclelogic (marca por confirmar)",
+  "logo": null,
+  "logoState": "sin_archivo",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "BR",
+   "EC"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 171,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "BR es dato del Excel para la fila combinada. EC corresponde a Cyclelogic en el registro de ARCOTEL; no asignarlos a una sola marca todavía. Hoja 1: Brasil.",
+   "sources": [
+    "https://www.arcotel.gob.ec/wp-content/uploads/downloads/2021/08/Resolucion-ARCOTEL-2021-0965.pdf#page=5"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Tecnología y servicios digitales (entidad por confirmar)",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ },
+ {
+  "id": "C118",
+  "name": "Encompass Digital Media",
+  "logo": "/img/clients/C118_encompass-digital-media.svg",
+  "logoState": "archivo",
+  "logoSource": "https://encompass.tv/wp-content/themes/encompassmarketing/library/images/logo.svg",
+  "scope": "por_pais",
+  "countries": [
+   "GB",
+   "SG",
+   "US"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 172,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "El Excel y referencias corporativas respaldan estas plazas. No generalizar cobertura técnica mundial. Hoja 1: Estados Unidos; Reino Unido; Singapur.",
+   "sources": [
+    "https://encompass.tv/contact-us/",
+    "https://encompass.tv/about-us/index.html",
+    "https://find-and-update.company-information.service.gov.uk/company/02263617"
+   ],
+   "sizeSource": "https://www.reveliolabs.com/companies/encompass-digital-media/employees"
+  },
+  "industry": "Distribución técnica de contenidos audiovisuales",
+  "size": "1001-5000",
+  "sizeStatus": "referencia_publica"
+ },
+ {
+  "id": "C119",
+  "name": "The Marketing Store / tms",
+  "logo": "/img/clients/C119_tms-marca-vigente.png",
+  "logoState": "archivo",
+  "logoSource": "https://www.tmsw.com/wp-content/uploads/tms-white-background-logo.png",
+  "scope": "por_pais",
+  "countries": [],
+  "countriesPending": [
+   "AR"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 173,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "Confirmar si corresponde el logo histórico The Marketing Store o el de tms; la referencia es la página corporativa de tms. Hoja 1: Argentina (parte de una red global). Variante corporativa vigente tms. Confirmar si Tekiio debe usar la marca histórica de su cuenta argentina.",
+   "sources": [
+    "https://www.linkedin.com/company/tms-worldwide"
+   ],
+   "sizeSource": "https://docs.google.com/spreadsheets/d/15OMtghJZ7GvczNw1_d3YWSuqRfwkNjZZ/edit"
+  },
+  "industry": "Marketing y servicios a marcas",
+  "size": "201-500",
+  "sizeStatus": "informado_en_excel",
+  "sizeNote": "Rango de la cuenta argentina según Excel, no de tms global."
+ },
+ {
+  "id": "C120",
+  "name": "Clipex Uruguay (Mestrene)",
+  "logo": "/img/clients/C120_clipex-uruguay.png",
+  "logoState": "archivo",
+  "logoSource": "https://storage.googleapis.com/cms-clipex-bucket/logo_clipex_header_0644ac23f8_56226f8ad7/logo_clipex_header_0644ac23f8_56226f8ad7.png",
+  "scope": "por_pais",
+  "countries": [
+   "UY"
+  ],
+  "countryStatus": "pendiente",
+  "use": "carrusel_home",
+  "status": "borrador",
+  "blocked": false,
+  "order": 174,
+  "dark": false,
+  "whiteLogo": false,
+  "evidence": {
+   "note": "La cuenta es Clipex Uruguay (Mestrene). Australia corresponde al origen de la marca, no al registro local. Hoja 1: Australia (Clipex); Uruguay (Mestrene S.A.).",
+   "sources": [
+    "https://clipex.uy/distribuidores/"
+   ],
+   "sizeSource": "https://clipex.uy/distribuidores/"
+  },
+  "industry": "Equipamiento ganadero y cercado",
+  "size": null,
+  "sizeStatus": "requiere_confirmacion",
+  "sizeNote": "Confirmar la dotación de la entidad con Tekiio."
+ }
+]

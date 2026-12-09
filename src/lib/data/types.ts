@@ -15,6 +15,7 @@ export type SiteData = {
   hero: { n: number; pos: string; image: string; eyebrow: string; t1: string; t2: string; lead: string; cta: string; target: string; video: string; kind: 'ai' | 'map' | 'photo' | 'graph' }[];
   metrics: { sign: string; v: number; unit: string; label: string; img: string; pos: string; desc?: string; first?: boolean }[];
   trust: [name: string, logo: string, dark?: 1][];
+  clients: Client[];
   homeCases: { name: string; text: string; img: string; logo: string; lh: number }[];
   industries: Industry[]; why: { t: string; d: string }[]; differentiators: [string, string][];
   cases: Case[]; caseDet: Record<string, CaseDet>;
@@ -23,4 +24,11 @@ export type SiteData = {
   integr: [name: string, partners: string, kw: string][]; syn: Record<string, string>;
   legal: { id: string; title: string; updated: string; articles: { h: string; html: string }[] }[];
   icons: Record<string, string>;
+};
+
+/** Ficha del ABM de clientes (C01–C120). `logo` = ruta pública. La evidencia interna nunca llega al sitio. */
+export type Client = {
+  id: string; name: string; logo: string | null; logoState: 'archivo' | 'enlace_pendiente' | 'sin_archivo'; scope: 'global' | 'por_pais'; countries: string[];
+  countryStatus: 'verificado' | 'parcial' | 'pendiente'; use: 'carrusel_home' | 'solo_caso'; status: 'borrador' | 'activo' | 'archivado'; blocked: boolean; order: number; dark: boolean;
+  industry: string | null; size: string | null; sizeStatus: string; caseCode?: string;
 };

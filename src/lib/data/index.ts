@@ -5,13 +5,14 @@ import { fromRows, TABLES, type Rows } from './db';
 import type { SiteData } from './types';
 export type * from './types';
 const REVALIDATE = 60; // segundos (ISR); la publicación desde el CMS revalida por etiqueta `content`
+const OPTIONAL = new Set(['clients']); // tabla nueva (migración 006): si aún no existe, el sitio usa el carrusel de trust_logos
 async function fromSupabase(url: string, key: string): Promise<SiteData> {
   const rows: Rows = {};
   // Las claves nuevas (`sb_publishable_…`) no son JWT: van solo en `apikey`. Las anon JWT clásicas también llevan Authorization.
   const headers: Record<string, string> = key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
   await Promise.all(TABLES.map(async (t) => {
     const r = await fetch(`${url}/rest/v1/${t}?select=*&limit=5000`, { headers, next: { revalidate: REVALIDATE, tags: ['content'] } });
-    if (!r.ok) throw new Error(`${t}: HTTP ${r.status}`); rows[t] = await r.json();
+    if (!r.ok) { if (OPTIONAL.has(t)) { rows[t] = []; return; } throw new Error(`${t}: HTTP ${r.status}`); } rows[t] = await r.json();
   }));
   return fromRows(rows);
 }
