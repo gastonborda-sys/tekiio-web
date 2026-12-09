@@ -7,12 +7,14 @@ import { isLang } from '@/lib/i18n';
 import { img } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { PageHero } from '@/components/layout/PageHero';
+import { ClientDirectory } from '@/components/industries/ClientDirectory';
+import { homeClients } from '@/lib/clients';
 import { CtaBand } from '@/components/layout/CtaBand';
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { return pageMeta((await params).lang, '/industrias', 'Industrias', 'Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector.'); }
 // ref: Main.dc.html:L1448-L1509 (I1, I2, I8 lista) · captura *-industrias
 export default async function Industrias({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params; if (!isLang(lang)) notFound();
-  const { industries } = await getSiteData();
+  const { industries, clients } = await getSiteData(); const dir = homeClients(clients);
   return (
     <section id="ivw" className="ivw pg" aria-labelledby="ivw-t">
       <PageHero id="ivw-t" eyebrow="Industrias" a="Experiencia en distintas industrias." b="Conocimiento aplicado a tu operación." sub="Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector." image={img('/_blob/22296796299b3fd9c0bb9c939118c783')} />
@@ -26,6 +28,7 @@ export default async function Industrias({ params }: { params: Promise<{ lang: s
             </Link></li>); })}
         </ul>
       </div>
+      {dir.length > 0 && <ClientDirectory clients={dir} />}
       <CtaBand lang={lang} a="Tu industria," b="tu próximo paso" text="Contanos tu operación y te mostramos cómo lo resolvemos." />
     </section>
   );

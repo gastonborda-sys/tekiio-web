@@ -30,3 +30,14 @@ describe('ABM clientes', () => {
     expect(homeClients(pub).filter((c) => c.dark).map((c) => c.id)).toEqual(['C07', 'C10', 'C13', 'C16', 'C18']);
   });
 });
+import { clientOptions, filterClients } from '@/lib/clients';
+describe('directorio', () => {
+  const h = homeClients(pub);
+  it('busca sin tildes, por industria y tamaño', () => {
+    expect(filterClients(h, { q: 'rappi', ind: '', size: '' }).map((c) => c.id)).toEqual(['C01']);
+    expect(filterClients(h, { q: 'educacion', ind: '', size: '' }).length).toBeGreaterThan(0);
+    expect(filterClients(h, { q: '', ind: '', size: '10001+' }).every((c) => c.size === '10001+')).toBe(true);
+    expect(filterClients(h, { q: '', ind: 'Seguridad', size: '' })).toHaveLength(0);
+  });
+  it('opciones ordenadas', () => { expect(clientOptions(h).size[0]).toBe('11-50'); });
+});

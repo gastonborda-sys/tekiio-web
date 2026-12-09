@@ -20,3 +20,8 @@ export const trustLogos = (d: { clients: Client[]; trust: [string, string, 1?][]
   const list = marketClients(d.clients, iso); if (!d.clients.length) return d.trust;
   return list.map((c) => (c.dark ? [c.name, c.logo!, 1] : [c.name, c.logo!]));
 };
+export type ClientFilters = { q: string; ind: string; size: string };
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+/** Directorio por industria: búsqueda (nombre/industria), industria y rango de empleados. Los «por confirmar» (size null) no entran al filtro de tamaño. */
+export const filterClients = (cs: Client[], f: ClientFilters): Client[] => cs.filter((c) => (!f.q || fold(`${c.name} ${c.industry ?? ''}`).includes(fold(f.q.trim()))) && (!f.ind || c.industry === f.ind) && (!f.size || c.size === f.size));
+export const clientOptions = (cs: Client[]) => ({ ind: [...new Set(cs.map((c) => c.industry).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b, 'es')), size: SIZE_ORDER.filter((s) => cs.some((c) => c.size === s)) });

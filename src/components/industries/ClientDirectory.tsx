@@ -1,0 +1,23 @@
+'use client';
+// Directorio de clientes por industria (ABM). Búsqueda + industria + empleados, mismo patrón que Casos de Éxito (.csf).
+import { useState } from 'react';
+import { clientOptions, filterClients, type ClientFilters } from '@/lib/clients';
+import type { Client } from '@/lib/data/types';
+const EMPTY: ClientFilters = { q: '', ind: '', size: '' };
+export function ClientDirectory({ clients }: { clients: Client[] }) {
+  const [f, setF] = useState<ClientFilters>(EMPTY); const list = filterClients(clients, f); const o = clientOptions(clients);
+  const set = (k: keyof ClientFilters) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  return (
+    <div className="vx cdir">
+      <h2 className="cdir-h">Empresas que ya confían en Tekiio</h2>
+      <form className="csf" role="search" aria-label="Buscar clientes" onSubmit={(e) => e.preventDefault()}>
+        <label className="csf-q" htmlFor="cd-q">Buscar por empresa o industria<input id="cd-q" type="search" placeholder="Ej.: pagos, logística, Rappi…" value={f.q} onChange={set('q')} /></label>
+        <label>Industria<select value={f.ind} onChange={set('ind')}><option value="">Todas</option>{o.ind.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+        <label>Cantidad de empleados<select value={f.size} onChange={set('size')}><option value="">Todos</option>{o.size.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+        <div className="csf-r" style={{ gridColumn: '1/-1' }}><span aria-live="polite">{list.length} {list.length === 1 ? 'empresa' : 'empresas'}</span><button type="button" className="csf-x" onClick={() => setF(EMPTY)}>Limpiar filtros</button></div>
+      </form>
+      <ul className="cdir-g">{list.map((c) => (<li key={c.id}><img className={c.dark ? 'bk' : ''} src={c.logo!} alt={c.name} loading="lazy" /><span>{c.industry}</span></li>))}</ul>
+      {list.length === 0 && <p className="vempty">No encontramos empresas con esos criterios. Probá con otras palabras o limpiá los filtros.</p>}
+    </div>
+  );
+}
