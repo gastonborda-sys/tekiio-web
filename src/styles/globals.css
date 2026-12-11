@@ -57,7 +57,9 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .cell.on .c-desc{opacity:1;transform:none;max-height:120px}
 @media(min-width:1024px){
   .cell.on .mx>div>div{flex-direction:row!important;align-items:center!important;gap:calc(var(--c)*.22)}
-  .cell.on .mx>div>div>p:nth-of-type(2){font-size:calc(var(--c)*.5)!important;line-height:1.05!important;margin:0!important;max-width:calc(var(--c)*3.2);white-space:normal}
+  .c-body{container-type:inline-size}
+  /* etiqueta en UNA línea: el tamaño se ajusta al ancho disponible (panel − cifra − aire), con tope en .5c */
+  .cell.on .mx>div>div>p:nth-of-type(2){font-size:clamp(11px,calc((100cqw - 32px - var(--c)*.6*var(--nc) - var(--c)*.22) / (var(--ll)*.64)),calc(var(--c)*.5))!important;line-height:1.05!important;margin:0!important;white-space:nowrap}
   .cell.on .mx>div>div>span[aria-hidden="true"]{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.c-desc{transition:none}}
@@ -74,3 +76,14 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .cdir-g{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .cdir-g li{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:18px 14px;background:#fff;border:1px solid rgba(7,30,51,.1);border-radius:14px;min-height:112px}
 .cdir-g img{max-width:100%;max-height:44px;object-fit:contain}.cdir-g span{font-size:12px;line-height:1.3;text-align:center;color:rgba(7,30,51,.65)}
+
+/* Quiénes somos: «Tekiio en cifras» con el mismo formato de paneles del Home */
+.metrics-emb{background:transparent}.metrics-emb .bar{border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+/* Quiénes somos · Presencia global: banner más bajo y países en una sola línea (PO, 10-dic-2026) */
+.ab-pn .fls b,.ab-pn .fls small{white-space:nowrap}
+@media(min-width:1024px){.ab-pn{min-height:0;gap:28px;padding:40px 48px 28px}.ab-pn .fls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1280px){
+  .ab-pn{min-height:clamp(300px,26vw,360px)}
+  .ab-pn .fls{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px}.ab-pn .fls li{gap:8px;min-width:0}
+  .ab-pn .fl44{width:38px;height:38px}.ab-pn .fls b{font-size:14px}.ab-pn .fls small{font-size:12.5px}
+}

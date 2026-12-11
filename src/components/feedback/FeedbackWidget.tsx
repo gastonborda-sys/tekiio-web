@@ -36,7 +36,7 @@ export function FeedbackWidget() {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMode(null); setDraft(null); setGhost(null); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
 
   const toggle = (v: boolean) => { setPanel(v); lsSet(LS_OPEN, v ? '1' : '0'); };
-  const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const em = String(new FormData(e.currentTarget).get('email') ?? '').trim().toLowerCase(); setErr(''); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); setTeam(j.team ?? null); } catch { setErr('Ingresá un email válido.'); } };
+  const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const em = String(new FormData(e.currentTarget).get('email') ?? '').trim().toLowerCase(); setErr(''); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); setTeam(j.team ?? null); } catch (x) { setErr(x instanceof Error && x.message === 'dominio' ? 'Solo emails @tekiio.com (y de sus países) o @deployday.com.' : 'Ingresá un email válido.'); } };
   const logout = () => { try { localStorage.removeItem(LS); } catch { /* */ } setEmail(null); setTeam(null); setThreads([]); };
 
   const W = () => document.documentElement.clientWidth;

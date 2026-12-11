@@ -6,7 +6,7 @@ import { Metrica } from '@/components/ds/Metrica';
 import { img } from '@/lib/content';
 import type { SiteData } from '@/lib/data/types';
 const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
-export function MetricsPanels({ metrics }: { metrics: SiteData['metrics'] }) {
+export function MetricsPanels({ metrics, embedded = false }: { metrics: SiteData['metrics']; embedded?: boolean }) {
   const [sel, setSel] = useState(0); const [counts, setCounts] = useState(metrics.map(() => 0)); const [shown, setShown] = useState(metrics.map(() => false));
   const [vw, setVw] = useState(1440); const [rm, setRm] = useState(false); const [hold, setHold] = useState(false); const [inView, setInView] = useState(false);
   const started = useRef(metrics.map(() => false)); const barRef = useRef<HTMLDivElement>(null);
@@ -28,18 +28,18 @@ export function MetricsPanels({ metrics }: { metrics: SiteData['metrics'] }) {
   useEffect(() => { // el panel activo avanza solo cada 4 s; se frena con hover/foco y fuera de pantalla
     if (rm || !shown.some(Boolean) || !inView || hold) return; const t = setTimeout(() => setSel((s) => (s + 1) % metrics.length), 4000); return () => clearTimeout(t);
   }, [sel, rm, shown, inView, hold]);
-  const mSize = vw >= 1280 ? Math.round(Math.min(76, vw * 0.0528)) : 84;
+  const mSize = vw >= 1280 ? Math.round(Math.min(embedded ? 56 : 76, vw * (embedded ? 0.036 : 0.0528))) : embedded ? 64 : 84;
   const canHover = () => mm('(hover: hover)');
   return (
-    <section className="metrics home-only" aria-labelledby="mt">
+    <section className={`metrics${embedded ? ' metrics-emb' : ' home-only'}`} aria-labelledby={embedded ? undefined : 'mt'}>
       <div className="bar-in">
-        <h2 id="mt" className="sr-only">Tekiio en cifras</h2>
+        {!embedded && <h2 id="mt" className="sr-only">Tekiio en cifras</h2>}
         <div id="bar" className="bar" ref={barRef} onMouseEnter={() => canHover() && setHold(true)} onMouseLeave={() => setHold(false)}
           onFocus={(e) => { try { if ((e.target as HTMLElement).matches(':focus-visible')) setHold(true); } catch {} }}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}>
           {metrics.map((m, k) => (
             <button key={k} id={`m-${k}`} className={`cell ${k === sel ? 'on' : ''}${!shown[k] && !rm ? ' pre' : ''}`} type="button" aria-pressed={k === sel}
-              style={{ '--c': `${mSize}px`, '--d': `${k * 90}ms` } as CSSProperties} onClick={() => setSel(k)} onMouseEnter={() => canHover() && setSel(k)} onFocus={() => setSel(k)}>
+              style={{ '--c': `${mSize}px`, '--d': `${k * 90}ms`, '--nc': m.sign.length + String(m.v).length + m.unit.length * 0.8, '--ll': m.label.length } as CSSProperties} onClick={() => setSel(k)} onMouseEnter={() => canHover() && setSel(k)} onFocus={() => setSel(k)}>
               <img className="c-img" src={img(m.img)} alt="" aria-hidden="true" style={{ objectPosition: m.pos }} />
               <span className="c-veil" aria-hidden="true" />
               <span className="c-body">

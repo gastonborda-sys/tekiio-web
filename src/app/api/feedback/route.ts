@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const o = off(); if (o) return o;
   let b: Record<string, unknown>; try { b = await req.json(); } catch { return json({ error: 'json' }, 400); }
   const email = clean(b.email, 254).toLowerCase(); if (!EMAIL_RE.test(email)) return json({ error: 'email' }, 400);
-  const team = teamOf(email);
+  const team = teamOf(email); if (!team) return json({ error: 'dominio' }, 403);
   const now = new Date().toISOString();
   await sb('feedback_users?on_conflict=email', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ email, last_seen: now }) });
   switch (b.op) {

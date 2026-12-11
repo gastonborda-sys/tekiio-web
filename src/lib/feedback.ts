@@ -2,11 +2,12 @@
 export const FEEDBACK_ON = (process.env.NEXT_PUBLIC_FEEDBACK ?? '').trim().toLowerCase() === 'true';
 export type Team = 'tk' | 'dd' | null;
 const list = (v?: string) => (v ?? '').split(',').map((s) => s.trim().toLowerCase().replace(/^@/, '')).filter(Boolean);
-/** Equipo según el dominio del email. TK: FEEDBACK_TK_DOMAINS (por defecto tekiio.com). DD: FEEDBACK_DD_DOMAINS. */
+/** Equipo según el dominio. TK: tekiio.com, tekiio.com.<país> (ej. .ar, .br, .mx) y tekiio.<país>. DD: deployday.com (+ FEEDBACK_DD_DOMAINS). Otro dominio → null (sin acceso). */
+const TK_RE = /^tekiio\.(com(\.[a-z]{2})?|[a-z]{2})$/;
 export function teamOf(email: string): Team {
   const d = email.split('@')[1]?.toLowerCase() ?? '';
-  if (list(process.env.FEEDBACK_TK_DOMAINS ?? 'tekiio.com').includes(d)) return 'tk';
-  if (list(process.env.FEEDBACK_DD_DOMAINS).includes(d)) return 'dd';
+  if (TK_RE.test(d) || list(process.env.FEEDBACK_TK_DOMAINS).includes(d)) return 'tk';
+  if (d === 'deployday.com' || list(process.env.FEEDBACK_DD_DOMAINS).includes(d)) return 'dd';
   return null;
 }
 export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
