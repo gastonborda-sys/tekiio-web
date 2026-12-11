@@ -15,5 +15,5 @@ export function teamOf(email: string): Team {
   return null;
 }
 export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
-export type FbComment = { id: string; thread_id: string; author: string; body: string; created_at: string };
-export type FbThread = { id: string; num: number; path: string; lang: string; bucket: 'm' | 't' | 'd'; kind: 'pin' | 'box'; x: number; y: number; w: number | null; h: number | null; created_by: string; created_at: string; resolved_tk_by: string | null; resolved_tk_at: string | null; resolved_dd_by: string | null; resolved_dd_at: string | null; comments: FbComment[] };
+export type FbComment = { id: string; thread_id: string; author: string; body: string; audio_path: string | null; edited_at: string | null; created_at: string };
+export type FbThread = { id: string; num: number; path: string; lang: string; bucket: 'm' | 't' | 'd'; kind: 'pin' | 'box'; x: number; y: number; w: number | null; h: number | null; sel: string | null; ax: number | null; ay: number | null; aw: number | null; ah: number | null; created_by: string; created_at: string; resolved_tk_by: string | null; resolved_tk_at: string | null; resolved_dd_by: string | null; resolved_dd_at: string | null; comments: FbComment[] };

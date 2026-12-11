@@ -3,8 +3,8 @@
 .fbk-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2147483000;overflow:hidden}
 .fbk-cap{position:absolute;inset:0;pointer-events:auto;background:rgba(39,183,199,.06);touch-action:none}
 .fbk-m{position:absolute;pointer-events:auto;padding:0;border:0;background:none;cursor:pointer}
-.fbk-m.pin{width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#27b7c7;color:#0c1123;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.3);font-weight:700}
-.fbk-m.pin i{font-style:normal;font-size:12px;display:grid;place-items:center;height:100%}
+.fbk-m.pin{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#27b7c7;color:#0c1123;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.3);font-weight:700}
+.fbk-m.pin i{font-style:normal;font-size:14px;display:grid;place-items:center;height:100%}
 .fbk-m.box{border:2px dashed #27b7c7;background:rgba(39,183,199,.08);border-radius:4px}
 .fbk-m.box i{position:absolute;left:-2px;top:-22px;font-style:normal;font-size:11px;font-weight:700;background:#27b7c7;color:#0c1123;border-radius:4px;padding:1px 6px}
 .fbk-m.done.pin{background:#1f9d55;color:#fff}.fbk-m.done.box{border-color:#9aa8a6;background:rgba(154,168,166,.08)}.fbk-m.done.box i{background:#b9c4c2}
@@ -51,3 +51,35 @@
 .fbk-tick{display:inline-block;width:14px;height:14px;border-radius:50%;background:#1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.3l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;flex:none}
 .fbk-m .fbk-tick{position:absolute;right:-6px;top:-6px;width:14px;height:14px;box-shadow:0 0 0 1.5px #fff}
 .fbk-m.box .fbk-tick{right:-8px;top:-8px}
+
+/* v2 */
+.fbk-m.pin{box-shadow:0 0 0 3px #fff,0 3px 12px rgba(0,0,0,.4)}
+.fbk-m.sel.pin{transform:scale(1.15)}
+.fbk-m.pulse.pin::after,.fbk-m.pulse.box::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #ff5a36;animation:fbkPulse 1s ease-out 3}
+.fbk-m.pulse.box::after{border-radius:6px;inset:-6px}
+.fbk-m.pulse.pin{background:#ff5a36;color:#fff;animation:fbkBounce .6s ease-out 3}
+.fbk-m.pulse.box{border-color:#ff5a36;background:rgba(255,90,54,.12)}
+@keyframes fbkPulse{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
+@keyframes fbkBounce{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.fbk-m.pulse::after,.fbk-m.pulse.pin{animation:none}}
+.fbk-panel.win{position:fixed;z-index:2147483001;width:auto;max-height:none;box-shadow:0 20px 60px rgba(12,17,35,.35)}
+.fbk-panel header.drag{cursor:move;touch-action:none;user-select:none}
+.fbk-rz{position:absolute;width:18px;height:18px;z-index:2;touch-action:none}
+.fbk-rz.nw{left:0;top:0;cursor:nwse-resize}.fbk-rz.ne{right:0;top:0;cursor:nesw-resize}.fbk-rz.sw{left:0;bottom:0;cursor:nesw-resize}.fbk-rz.se{right:0;bottom:0;cursor:nwse-resize}
+.fbk-rz::after{content:"";position:absolute;width:9px;height:9px;border:2px solid #9aa8a6;opacity:.8}
+.fbk-rz.se::after{right:3px;bottom:3px;border-width:0 2px 2px 0}.fbk-rz.sw::after{left:3px;bottom:3px;border-width:0 0 2px 2px}.fbk-rz.ne::after{right:3px;top:3px;border-width:2px 2px 0 0}.fbk-rz.nw::after{left:3px;top:3px;border-width:2px 0 0 2px}
+.fbk-panel.win .fbk-list{flex:1;min-height:0}
+.fbk-lo{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f6f8f3;border-bottom:1px solid #eef1ea;font-size:12px}
+.fbk-cmp{display:grid;gap:6px}
+.fbk-cmp .fbk-row{flex-wrap:wrap}
+.fbk-b.on{background:#e6f5f7;border-color:#27b7c7}.fbk-b.rec{background:#fde8e4;border-color:#d92d20;color:#b42318}
+.fbk-b:disabled{opacity:.6;cursor:wait}
+.fbk-live{margin:0;font-size:12px;color:#b42318;display:flex;align-items:center;gap:6px}.fbk-live i{width:8px;height:8px;border-radius:50%;background:#d92d20;animation:fbkBlink 1s infinite}
+@keyframes fbkBlink{50%{opacity:.2}}
+.fbk-clip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fbk audio{max-width:100%;height:36px}
+.fbk-acts{display:flex;gap:10px;font-size:11px;margin-top:2px}
+.fbk-lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#157683}
+.fbk-panel header .fbk-lnk{color:#5b6670}
+.fbk-warn{margin:0;padding:6px 8px;background:#fff3da;border-radius:8px;color:#8a5a00;font-size:12px}
+.fbk-x{width:28px;height:28px;font-size:15px}
+.fbk-pop{width:296px}
