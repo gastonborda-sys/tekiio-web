@@ -4,10 +4,14 @@ export type Team = 'tk' | 'dd' | null;
 const list = (v?: string) => (v ?? '').split(',').map((s) => s.trim().toLowerCase().replace(/^@/, '')).filter(Boolean);
 /** Equipo según el dominio. TK: tekiio.com, tekiio.com.<país> (ej. .ar, .br, .mx) y tekiio.<país>. DD: deployday.com (+ FEEDBACK_DD_DOMAINS). Otro dominio → null (sin acceso). */
 const TK_RE = /^tekiio\.(com(\.[a-z]{2})?|[a-z]{2})$/;
+/** Deployday: solo estas 3 casillas. */
+export const DD_EMAILS = ['gaston@deployday.com', 'natalia@deployday.com', 'cnara@deployday.com'];
+/** Clave del equipo Deployday: variable de entorno FEEDBACK_DD_PASS (Secret en Vercel). Sin variable → Deployday queda sin acceso. */
+export const ddPassOk = (pw: unknown) => { const k = process.env.FEEDBACK_DD_PASS; return !!k && typeof pw === 'string' && pw === k; };
 export function teamOf(email: string): Team {
   const d = email.split('@')[1]?.toLowerCase() ?? '';
   if (TK_RE.test(d) || list(process.env.FEEDBACK_TK_DOMAINS).includes(d)) return 'tk';
-  if (d === 'deployday.com' || list(process.env.FEEDBACK_DD_DOMAINS).includes(d)) return 'dd';
+  if (DD_EMAILS.includes(email.toLowerCase())) return 'dd';
   return null;
 }
 export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;

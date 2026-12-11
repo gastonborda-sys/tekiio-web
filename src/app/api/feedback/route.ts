@@ -1,4 +1,4 @@
-import { EMAIL_RE, FEEDBACK_ON, teamOf } from '@/lib/feedback';
+import { EMAIL_RE, FEEDBACK_ON, ddPassOk, teamOf } from '@/lib/feedback';
 export const dynamic = 'force-dynamic';
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const sb = (path: string, init: RequestInit = {}) => fetch(`${URL_}/rest/v1/${path}`, { ...init, headers: { apikey: KEY!, ...(KEY!.startsWith('sb_') ? {} : { Authorization: `Bearer ${KEY}` }), 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init.headers ?? {}) }, cache: 'no-store' });
@@ -20,6 +20,7 @@ export async function POST(req: Request) {
   let b: Record<string, unknown>; try { b = await req.json(); } catch { return json({ error: 'json' }, 400); }
   const email = clean(b.email, 254).toLowerCase(); if (!EMAIL_RE.test(email)) return json({ error: 'email' }, 400);
   const team = teamOf(email); if (!team) return json({ error: 'dominio' }, 403);
+  if (team === 'dd' && !ddPassOk(b.pw)) return json({ error: 'clave' }, 403);
   const now = new Date().toISOString();
   await sb('feedback_users?on_conflict=email', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ email, last_seen: now }) });
   switch (b.op) {

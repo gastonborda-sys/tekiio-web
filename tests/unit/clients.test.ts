@@ -45,7 +45,8 @@ import { teamOf } from '@/lib/feedback';
 describe('feedback: dominios', () => {
   it('solo Tekiio (y países) y Deployday', () => {
     for (const e of ['a@tekiio.com', 'a@tekiio.com.ar', 'a@tekiio.com.br', 'a@tekiio.cl', 'A@TEKIIO.COM.MX']) expect(teamOf(e.toLowerCase()), e).toBe('tk');
-    expect(teamOf('a@deployday.com')).toBe('dd');
+    for (const e of ['gaston@deployday.com', 'natalia@deployday.com', 'cnara@deployday.com']) expect(teamOf(e)).toBe('dd');
+    expect(teamOf('otro@deployday.com')).toBeNull();
     for (const e of ['a@gmail.com', 'a@tekiio.com.evil.com', 'a@xtekiio.com', 'a@tekiio.net', 'a@tekiio.comx']) expect(teamOf(e), e).toBeNull();
   });
 });

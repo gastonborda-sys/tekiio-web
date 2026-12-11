@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { FbThread, Team } from '@/lib/feedback';
-const LS = 'tk-fb-email', LS_OPEN = 'tk-fb-open', LS_VIS = 'tk-fb-vis';
+const LS_PW = 'tk-fb-pw', LS = 'tk-fb-email', LS_OPEN = 'tk-fb-open', LS_VIS = 'tk-fb-vis';
 const bucketOf = () => (innerWidth < 640 ? 'm' : innerWidth < 1024 ? 't' : 'd') as 'm' | 't' | 'd';
 const BN = { m: 'móvil', t: 'tablet', d: 'escritorio' };
 const DD_LOGO: string | null = '/feedback/dd.svg'; // «d.» de Deployday (1 color)
@@ -22,22 +22,22 @@ export function FeedbackWidget() {
   const [email, setEmail] = useState<string | null>(null); const [team, setTeam] = useState<Team>(null); const [panel, setPanel] = useState(false);
   const [threads, setThreads] = useState<FbThread[]>([]); const [mode, setMode] = useState<'pin' | 'box' | null>(null); const [vis, setVis] = useState(true);
   const [sel, setSel] = useState<string | null>(null); const [draft, setDraft] = useState<Draft | null>(null); const [all, setAll] = useState(false); const [err, setErr] = useState('');
-  const [docH, setDocH] = useState(0); const [bucket, setBucket] = useState<'m' | 't' | 'd'>('d'); const drag = useRef<{ x0: number; y0: number } | null>(null); const [ghost, setGhost] = useState<Draft | null>(null);
+  const [dd, setDd] = useState(false); const [docH, setDocH] = useState(0); const [bucket, setBucket] = useState<'m' | 't' | 'd'>('d'); const drag = useRef<{ x0: number; y0: number } | null>(null); const [ghost, setGhost] = useState<Draft | null>(null);
 
   const api = useCallback(async (op: string, data: Record<string, unknown> = {}, em = email) => {
-    const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, email: em, ...data }) });
+    const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, email: em, pw: lsGet(LS_PW) ?? undefined, ...data }) });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error ?? 'error'); return j;
   }, [email]);
   const load = useCallback(async () => { try { const r = await fetch('/api/feedback', { cache: 'no-store' }); if (r.ok) setThreads((await r.json()).threads); } catch { /* reintenta */ } }, []);
 
-  useEffect(() => { const e = lsGet(LS); setPanel(lsGet(LS_OPEN) === '1'); setVis(lsGet(LS_VIS) !== '0'); setBucket(bucketOf()); if (e) { setEmail(e); fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'login', email: e }) }).then((r) => r.json()).then((j) => setTeam(j.team ?? null)).catch(() => {}); } }, []);
+  useEffect(() => { const e = lsGet(LS); setPanel(lsGet(LS_OPEN) === '1'); setVis(lsGet(LS_VIS) !== '0'); setBucket(bucketOf()); if (e) { setEmail(e); fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'login', email: e, pw: lsGet(LS_PW) ?? undefined }) }).then((r) => r.json()).then((j) => setTeam(j.team ?? null)).catch(() => {}); } }, []);
   useEffect(() => { if (!email) return; load(); const id = setInterval(load, 15000); const f = () => { if (document.visibilityState === 'visible') load(); }; document.addEventListener('visibilitychange', f); return () => { clearInterval(id); document.removeEventListener('visibilitychange', f); }; }, [email, load]);
   useEffect(() => { const d = document.documentElement; const upd = () => { { const r = document.body.getBoundingClientRect(); setDocH(Math.ceil(r.height + r.top + window.scrollY)); } /* alto del contenido SIN la capa de marcas (si no, la capa agranda el documento y aparece un blanco bajo el pie) */ setBucket(bucketOf()); }; upd(); const ro = new ResizeObserver(upd); ro.observe(d); ro.observe(document.body); addEventListener('resize', upd); return () => { ro.disconnect(); removeEventListener('resize', upd); }; }, [path]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMode(null); setDraft(null); setGhost(null); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
 
   const toggle = (v: boolean) => { setPanel(v); lsSet(LS_OPEN, v ? '1' : '0'); };
-  const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const em = String(new FormData(e.currentTarget).get('email') ?? '').trim().toLowerCase(); setErr(''); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); setTeam(j.team ?? null); } catch (x) { setErr(x instanceof Error && x.message === 'dominio' ? 'Solo emails @tekiio.com (y de sus países) o @deployday.com.' : 'Ingresá un email válido.'); } };
-  const logout = () => { try { localStorage.removeItem(LS); } catch { /* */ } setEmail(null); setTeam(null); setThreads([]); };
+  const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const em = String(fd.get('email') ?? '').trim().toLowerCase(); const pw = String(fd.get('pw') ?? ''); setErr(''); lsSet(LS_PW, pw); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); setTeam(j.team ?? null); } catch (x) { setErr(x instanceof Error && x.message === 'clave' ? 'Clave incorrecta.' : 'Ingrese un mail válido.'); } };
+  const logout = () => { try { localStorage.removeItem(LS); localStorage.removeItem(LS_PW); } catch { /* */ } setEmail(null); setTeam(null); setThreads([]); };
 
   const W = () => document.documentElement.clientWidth;
   const pos = (e: React.PointerEvent) => ({ x: Math.min(1, Math.max(0, e.pageX / W())), y: Math.max(0, e.pageY) });
@@ -76,7 +76,7 @@ export function FeedbackWidget() {
           <section className="fbk-panel" aria-label="Feedback">
             <header><b>Feedback</b><span>{email ? <button type="button" className="fbk-lnk" onClick={logout} title="Cambiar de usuario">{email}</button> : null}<button type="button" className="fbk-x" onClick={() => toggle(false)} aria-label="Minimizar">–</button></span></header>
             {!email ? (
-              <form onSubmit={login} className="fbk-body"><p>Ingresá tu email para comentar y ver los comentarios del equipo.</p><input name="email" type="email" required autoComplete="email" placeholder="tu@email.com" aria-label="Email" />{err && <p className="fbk-err" role="alert">{err}</p>}<button className="fbk-b pri">Ingresar</button></form>
+              <form onSubmit={login} className="fbk-body"><p>Ingresá tu email para comentar y ver los comentarios del equipo.</p><input name="email" type="email" required autoComplete="email" placeholder="tu@email.com" aria-label="Email" onChange={(ev) => setDd(ev.target.value.trim().toLowerCase().endsWith("@deployday.com"))} />{dd && <input name="pw" type="password" required autoComplete="current-password" placeholder="Clave" aria-label="Clave" />}{err && <p className="fbk-err" role="alert">{err}</p>}<button className="fbk-b pri">Ingresar</button></form>
             ) : (<>
               <div className="fbk-tools">
                 <button type="button" className={`fbk-b ${mode === 'pin' ? 'pri' : ''}`} onClick={() => { setMode(mode === 'pin' ? null : 'pin'); setDraft(null); }}>● Marcar</button>
