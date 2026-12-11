@@ -1,5 +1,5 @@
 // Herramienta de feedback: se activa solo con NEXT_PUBLIC_FEEDBACK=true (Testing). En Producción queda apagada.
-export const FEEDBACK_ON = process.env.NEXT_PUBLIC_FEEDBACK === 'true';
+export const FEEDBACK_ON = (process.env.NEXT_PUBLIC_FEEDBACK ?? '').trim().toLowerCase() === 'true';
 export type Team = 'tk' | 'dd' | null;
 const list = (v?: string) => (v ?? '').split(',').map((s) => s.trim().toLowerCase().replace(/^@/, '')).filter(Boolean);
 /** Equipo según el dominio del email. TK: FEEDBACK_TK_DOMAINS (por defecto tekiio.com). DD: FEEDBACK_DD_DOMAINS. */
