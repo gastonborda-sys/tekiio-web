@@ -32,3 +32,11 @@ create index if not exists feedback_comments_thread on feedback_comments(thread_
 alter table feedback_users enable row level security;
 alter table feedback_threads enable row level security;
 alter table feedback_comments enable row level security;
+
+-- Permisos del rol de servicio (proyectos nuevos de Supabase no los otorgan por defecto)
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+notify pgrst, 'reload schema';

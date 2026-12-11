@@ -32,3 +32,8 @@ drop policy if exists clients_read on clients;  create policy clients_read  on c
 drop policy if exists clients_write on clients; create policy clients_write on clients for all to authenticated using (app.can_content('editar')) with check (app.can_content('editar'));
 drop policy if exists clients_staff_read on clients; create policy clients_staff_read on clients for select to authenticated using (app.can_content('ver'));
 drop policy if exists evidence_staff on client_evidence; create policy evidence_staff on client_evidence for all to authenticated using (app.can_content('editar')) with check (app.can_content('editar'));
+
+grant select on clients to anon, authenticated;
+grant insert, update, delete on clients to authenticated;
+grant select, insert, update, delete on client_evidence to authenticated;
+notify pgrst, 'reload schema';
