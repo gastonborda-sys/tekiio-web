@@ -58,7 +58,7 @@ export function FeedbackWidget() {
   return (
     <div className="fbk" data-fbk>
       <div className="fbk-layer" style={{ height: docH }} aria-hidden={!mode}>
-        {marks.map((t) => (<button key={t.id} type="button" className={`fbk-m ${t.kind} ${open(t) ? '' : 'done'} ${sel === t.id ? 'sel' : ''}`} style={style(t, t.kind === 'box')} onClick={() => { setSel(t.id); toggle(true); }} aria-label={`Comentario ${t.num}`}><i>{t.num}</i></button>))}
+        {marks.map((t) => (<button key={t.id} type="button" className={`fbk-m ${t.kind} ${open(t) ? '' : 'done'} ${sel === t.id ? 'sel' : ''}`} style={style(t, t.kind === 'box')} onClick={() => { setSel(t.id); toggle(true); }} aria-label={`Comentario ${t.num}`}><i>{t.num}</i>{!open(t) && <b className="fbk-tick" aria-hidden="true" />}</button>))}
         {ghost && <div className="fbk-m box ghost" style={style(ghost, true)} />}
         {draft && <div className={`fbk-m ${draft.kind} ghost`} style={style(draft, draft.kind === 'box')}><i>+</i></div>}
         {mode && <div className="fbk-cap" onPointerDown={down} onPointerMove={move} onPointerUp={up} style={{ cursor: 'crosshair' }} />}
@@ -97,9 +97,9 @@ export function FeedbackWidget() {
                         {t.comments.map((c) => (<div key={c.id} className="fbk-c"><b>{c.author}</b><time>{new Date(c.created_at).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}</time><p>{c.body}</p></div>))}
                         <form onSubmit={(e) => reply(e, t.id)} className="fbk-rep"><input name="body" required maxLength={2000} placeholder="Responder…" aria-label="Responder" /><button className="fbk-b pri">Enviar</button></form>
                         <div className="fbk-res">
-                          {(['tk', 'dd'] as const).map((tm) => { const at = t[`resolved_${tm}_at`], by = t[`resolved_${tm}_by`]; return (
-                            <button key={tm} type="button" className={`fbk-rs ${at ? 'on' : ''}`} disabled={team !== tm} onClick={() => resolve(t, tm)} title={at ? `Resuelto por ${by}` : team === tm ? 'Marcar como resuelto' : `Solo el equipo ${tm.toUpperCase()} puede validar`}>
-                              <Mini team={tm} />{at ? `RESUELTO ${tm.toUpperCase()}` : `Resolver ${tm.toUpperCase()}`}</button>); })}
+                          {(['tk', 'dd'] as const).map((tm) => { const at = t[`resolved_${tm}_at`], by = t[`resolved_${tm}_by`]; const mine = team === tm; if (!mine && !at) return null; const lb = at ? `Resuelto ${tm.toUpperCase()}` : `Resolver ${tm.toUpperCase()}`; return mine ? (
+                            <button key={tm} type="button" className={`fbk-rs ${at ? 'on' : ''}`} onClick={() => resolve(t, tm)} title={at ? `Resuelto por ${by} (clic para deshacer)` : 'Marcar como resuelto'}>{at && <b className="fbk-tick" aria-hidden="true" />}{lb}</button>) : (
+                            <span key={tm} className="fbk-rs on ro" title={`Resuelto por ${by}`}><b className="fbk-tick" aria-hidden="true" />{lb}</span>); })}
                         </div>
                       </div>)}
                   </li>))}
