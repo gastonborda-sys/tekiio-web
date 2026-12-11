@@ -7,6 +7,7 @@ import { buildIndex } from '@/lib/search';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { Analytics } from '@/components/layout/Analytics';
 import { orgLd, siteLd } from '@/lib/seo';
+import { buildSubnav } from '@/lib/subnav';
 import { FEEDBACK_ON } from '@/lib/feedback';
 import { FeedbackWidget } from '@/components/feedback/FeedbackWidget';
 import '@/styles/feedback.css';
@@ -15,6 +16,6 @@ export default async function LangLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = await getSiteData();
-  const shell = { nav: d.nav, social: d.social, offices: d.offices, searchIndex: buildIndex(d), syn: d.syn };
+  const shell = { nav: d.nav, social: d.social, offices: d.offices, searchIndex: buildIndex(d), syn: d.syn, subnav: buildSubnav(d) };
   return (<><SiteShell lang={lang} shell={shell}>{children}</SiteShell><Analytics />{FEEDBACK_ON && <FeedbackWidget />}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgLd, siteLd]) }} /></>);
 }

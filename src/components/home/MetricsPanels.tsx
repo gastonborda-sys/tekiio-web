@@ -20,7 +20,7 @@ export function MetricsPanels({ metrics, embedded = false }: { metrics: SiteData
       requestAnimationFrame(step);
     };
     if (!('IntersectionObserver' in window)) { metrics.forEach((_, k) => start(k)); setInView(true); return; }
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { start(Number(e.target.id.replace('m-', ''))); io.unobserve(e.target); } }), { threshold: 0.6, rootMargin: '0px 0px -18% 0px' });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { start(Number(e.target.id.replace('m-', ''))); io.unobserve(e.target); } }), { threshold: 0.15 });
     metrics.forEach((_, k) => { const el = document.getElementById('m-' + k); if (el) io.observe(el); });
     const io2 = new IntersectionObserver((es) => es.forEach((e) => setInView(e.isIntersecting)), { threshold: 0.2 }); if (barRef.current) io2.observe(barRef.current);
     return () => { io.disconnect(); io2.disconnect(); };

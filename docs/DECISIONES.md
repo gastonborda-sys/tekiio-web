@@ -45,3 +45,13 @@ El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
 - Filtro por país implementado en `src/lib/clients.ts` (global + países confirmados; «pendiente» no cuenta). **No se activó geolocalización**: el README del ABM pide esperar al selector real de mercados; la portada sigue general (43 logos). Contradice el pedido original «logos por IP» → a confirmar con Gaston.
 - Industria y tamaño cargados del CSV; las 20+ fichas «Por confirmar con Tekiio» quedan sin rango (no filtrable). Pendiente de Tekiio: dotación, derechos de uso de logos, 7 logos en versión blanca (revisar contraste).
 - Pendiente: Industrias con buscador/filtros (industria, empleados, servicios, productos). Falta el vínculo cliente↔servicio/producto.
+
+## Cambios del PO · 10–11 dic 2026 (acumulados, sin deployar)
+- Logo oficial único: lockup Tekiio + Oracle NetSuite Solution Provider Partner (`public/brand/lockup-sp.svg`). Header a color (+10 %); heros y pie a un solo color (negro sobre claro, blanco sobre oscuro). Eliminados los logos «NetSuite SPP» no oficiales.
+- Banda de cierre: solo el sello Latin America Partner of the Year 2025 (`poty-latam-2025.svg`, convertido del EPS oficial; fuente en `docs/brand/`). Eliminado el POTY anterior.
+- Quiénes somos: «Tekiio en cifras» reutiliza los paneles del Home (6 en una línea desde 1280 px); banner «Presencia global» bajo y en una línea.
+- Home: etiquetas de indicadores en una sola línea; descripción +50 %; los indicadores arrancan al estar visibles (sin exigir scroll).
+- Industrias: directorio de clientes (buscador + industria + empleados), logos a un color (negro).
+- Servicios: catálogo compacto (chips en 1–2 filas, sin panel lateral; elegir uno baja a la ficha).
+- Menú principal (desktop): árbol de subsecciones al pasar el cursor en Servicios, Productos, Industrias y Alianzas. Casos de Éxito sin árbol (la lista crecerá). Mobile sin cambios.
+- Feedback: solo emails @tekiio.com (y países) y @deployday.com; corregido el blanco bajo el pie (la capa de marcas agrandaba el documento).

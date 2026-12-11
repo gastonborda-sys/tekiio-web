@@ -23,7 +23,7 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
   const items = SOL_ITEMS.filter((s) => s.g === tab); const it = SOL_ITEMS.find((s) => s.id === sel) ?? items[0]!; const det: SolDetail | undefined = DET[it.id]; const grp = groups[tab]!; const grpOf = groups[it.g]!;
   const contact = () => router.push(`/${lang}/contacto`);
   const scrollTo = (id: string, always = true) => setTimeout(() => { const el = document.getElementById(id); if (el && (always || window.innerWidth < 1024)) el.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' }); }, 80);
-  const pick = (id: string) => { setSel(id); scrollTo(DET[id] ? 'sol-fic' : 'sol-pv'); };
+  const pick = (id: string) => { setSel(id); if (DET[id]) scrollTo('sol-fic'); };
   const pickTab = (t: number) => { setTab(t); setSel(SOL_ITEMS.find((s) => s.g === t)!.id); };
   const ico = (s: SolItem, px: number) => (<span className="sl-ico"><img src={iconSrc(s)} alt="" aria-hidden="true" width={px} height={px} /></span>);
   return (
@@ -47,17 +47,8 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
         <div className="sl-head"><h2>{grp.title}</h2><p>{grp.text}</p></div>
         <div className="sl-body">
           <ul className="sl-grid" aria-label={grp.label}>
-            {items.map((p, k) => (<li key={p.id}><button className={`sl-card ${p.id === sel ? 'on' : ''}`} type="button" aria-pressed={p.id === sel} style={d(k * 40)} onClick={() => pick(p.id)}>{ico(p, 72)}<span>{p.name}</span>{!p.ready && <span className="soon">Próximamente</span>}</button></li>))}
+            {items.map((p, k) => (<li key={p.id}><button className={`sl-card ${p.id === sel ? 'on' : ''}`} type="button" aria-pressed={p.id === sel} style={d(k * 40)} onClick={() => pick(p.id)}>{ico(p, 28)}<span>{p.name}</span>{!p.ready && <span className="soon">Próximamente</span>}</button></li>))}
           </ul>
-          <aside id="sol-pv" className="sl-pv" aria-live="polite">
-            {ico(it, 96)}
-            <p className="g">{grpOf.short}</p><h3>{it.name}</h3><p>{it.brief}</p>
-            {!(it.ready && det) && <span className="st">Ficha en preparación</span>}
-            <div className="sl-btns">
-              {it.ready && det && <div className="ds-btn"><Button size={size} onClick={() => scrollTo('sol-fic')}>Ver ficha</Button></div>}
-              <div className="ds-btn"><Button variant="secondary" size={size} onClick={contact}>Hablar con un experto</Button></div>
-            </div>
-          </aside>
         </div>
         {it.ready && det && (
           <div id="sol-fic" className="sl-fic">

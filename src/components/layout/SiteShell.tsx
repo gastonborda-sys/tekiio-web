@@ -10,7 +10,7 @@ import { SearchDialog } from '@/components/search/SearchDialog';
 import type { Lang } from '@/lib/i18n';
 import type { SiteData } from '@/lib/data/types';
 import type { Entry } from '@/lib/search';
-export type ShellData = Pick<SiteData, 'nav' | 'social' | 'offices'> & { searchIndex: Entry[]; syn: Record<string, string> };
+export type ShellData = Pick<SiteData, 'nav' | 'social' | 'offices'> & { searchIndex: Entry[]; syn: Record<string, string>; subnav: import('@/lib/subnav').Subnav };
 export function SiteShell({ lang, shell, children }: { lang: Lang; shell: ShellData; children: ReactNode }) {
   const [search, setSearch] = useState(false);
   const path = usePathname();
@@ -20,7 +20,7 @@ export function SiteShell({ lang, shell, children }: { lang: Lang; shell: ShellD
   return (
     <CookieProvider lang={lang}>
       <div id="top">
-        <Header lang={lang} nav={shell.nav.header} onSearch={() => setSearch(true)} />
+        <Header lang={lang} nav={shell.nav.header} subnav={shell.subnav} onSearch={() => setSearch(true)} />
         <main className={mainCls}>{children}</main>
         <Footer lang={lang} nav={shell.nav} social={shell.social} offices={shell.offices} />
         <SearchDialog lang={lang} index={shell.searchIndex} syn={shell.syn} open={search} onClose={() => setSearch(false)} />
