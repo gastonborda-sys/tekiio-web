@@ -3,13 +3,14 @@ export const dynamic = 'force-dynamic';
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const sb = (path: string, init: RequestInit = {}) => fetch(`${URL_}/rest/v1/${path}`, { ...init, headers: { apikey: KEY!, ...(KEY!.startsWith('sb_') ? {} : { Authorization: `Bearer ${KEY}` }), 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init.headers ?? {}) }, cache: 'no-store' });
 const json = (b: unknown, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'no-store' } });
+const dbErr = async (r: Response) => json({ error: 'db', status: r.status, detail: (await r.text().catch(() => '')).slice(0, 300) }, 502);
 const off = () => (!FEEDBACK_ON || !URL_ || !KEY ? json({ error: 'off' }, 404) : null);
 const clean = (s: unknown, n: number) => String(s ?? '').trim().slice(0, n);
 const num = (v: unknown) => (Number.isFinite(+v!) ? +v! : NaN);
 
 export async function GET() {
   const o = off(); if (o) return o;
-  const r = await sb('feedback_threads?select=*,comments:feedback_comments(*)&order=num.asc&limit=1000'); if (!r.ok) return json({ error: 'db' }, 502);
+  const r = await sb('feedback_threads?select=*,comments:feedback_comments(*)&order=num.asc&limit=1000'); if (!r.ok) return dbErr(r);
   const threads = ((await r.json()) as { comments: { created_at: string }[] }[]).map((t) => ({ ...t, comments: [...t.comments].sort((a, b) => a.created_at.localeCompare(b.created_at)) }));
   return json({ threads });
 }
@@ -27,8 +28,8 @@ export async function POST(req: Request) {
       const body = clean(b.body, 2000), path = clean(b.path, 300), lang = clean(b.lang, 5), bucket = clean(b.bucket, 1), kind = clean(b.kind, 3);
       const x = num(b.x), y = num(b.y), w = b.w == null ? null : num(b.w), h = b.h == null ? null : num(b.h);
       if (!body || !path.startsWith('/') || !['m', 't', 'd'].includes(bucket) || !['pin', 'box'].includes(kind) || [x, y].some(Number.isNaN) || x < 0 || x > 1 || y < 0 || y > 200000) return json({ error: 'datos' }, 400);
-      const t = await sb('feedback_threads', { method: 'POST', body: JSON.stringify({ path, lang, bucket, kind, x, y, w: kind === 'box' ? w : null, h: kind === 'box' ? h : null, created_by: email }) }); if (!t.ok) return json({ error: 'db' }, 502);
-      const [thread] = await t.json(); const c = await sb('feedback_comments', { method: 'POST', body: JSON.stringify({ thread_id: thread.id, author: email, body }) }); if (!c.ok) return json({ error: 'db' }, 502);
+      const t = await sb('feedback_threads', { method: 'POST', body: JSON.stringify({ path, lang, bucket, kind, x, y, w: kind === 'box' ? w : null, h: kind === 'box' ? h : null, created_by: email }) }); if (!t.ok) return dbErr(t);
+      const [thread] = await t.json(); const c = await sb('feedback_comments', { method: 'POST', body: JSON.stringify({ thread_id: thread.id, author: email, body }) }); if (!c.ok) return dbErr(c);
       return json({ ok: true });
     }
     case 'comment': {
