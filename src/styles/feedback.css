@@ -83,3 +83,5 @@
 .fbk-warn{margin:0;padding:6px 8px;background:#fff3da;border-radius:8px;color:#8a5a00;font-size:12px}
 .fbk-x{width:28px;height:28px;font-size:15px}
 .fbk-pop{width:296px}
+
+.fbk-ask{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;background:#fff3da;border-radius:8px;color:#8a5a00;font-size:12px}
