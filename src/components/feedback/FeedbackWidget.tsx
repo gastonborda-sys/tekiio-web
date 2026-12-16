@@ -15,12 +15,15 @@ type Draft = { x: number; y: number }; // px de documento
 type Win = { x: number; y: number; w: number; h: number };
 const clampWin = (v: Win): Win => { const W = innerWidth, H = innerHeight; const w = Math.min(Math.max(v.w, 320), W - 8), h = Math.min(Math.max(v.h, 300), H - 8); return { w, h, x: Math.min(Math.max(v.x, 4), W - w - 4), y: Math.min(Math.max(v.y, 4), H - h - 4) }; };
 const defWin = (): Win => { const w = innerWidth < 640 ? innerWidth * 0.94 : innerWidth * 0.7, h = innerHeight * (innerWidth < 640 ? 0.85 : 0.7); return clampWin({ w, h, x: (innerWidth - w) / 2, y: (innerHeight - h) / 2 }); };
+const SEC: Record<string, string> = { 'quienes-somos': 'Quiénes somos', 'casos-de-exito': 'Casos de éxito', industrias: 'Industrias', servicios: 'Servicios', productos: 'Productos', alianzas: 'Alianzas', contacto: 'Contacto', legales: 'Legales' };
+/** Sección legible a partir de la ruta: /es/servicios/xyz → «Servicios › Xyz». */
+export const secOf = (path: string) => { const seg = path.split('/').filter(Boolean).slice(1); if (!seg.length) return 'Inicio'; return seg.map((x) => SEC[x] ?? (x[0]!.toUpperCase() + x.slice(1).replace(/-/g, ' '))).join(' › '); };
 export const fmtDT = (iso: string) => new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
 
 export function FeedbackWidget() {
   const path = usePathname(); const lang = path.split('/')[1] ?? 'es';
   const [email, setEmail] = useState<string | null>(null); const [panel, setPanel] = useState(true); const [win, setWin] = useState<Win | null>(null);
-  const [threads, setThreads] = useState<FbThread[]>([]); const [mode, setMode] = useState(false); const [vis, setVis] = useState(false); const [mine, setMine] = useState<Set<string>>(new Set());
+  const [threads, setThreads] = useState<FbThread[]>([]); const [mode, setMode] = useState(false); const [tab, setTab] = useState<'mine' | 'all'>('mine'); const [fPage, setFPage] = useState(''); const [fAuthor, setFAuthor] = useState(''); const [view, setView] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null); const [draft, setDraft] = useState<Draft | null>(null); const [err, setErr] = useState(''); const [dd, setDd] = useState(false); const [lo, setLo] = useState<0 | 1 | 2>(0);
   const [docH, setDocH] = useState(0); const [bucket, setBucket] = useState<'m' | 't' | 'd'>('d'); const [placed, setPlaced] = useState<Record<string, Placed | null>>({}); const [pulse, setPulse] = useState<string | null>(null);
   const [editC, setEditC] = useState<string | null>(null); const [delC, setDelC] = useState<string | null>(null);
@@ -40,25 +43,25 @@ export function FeedbackWidget() {
   const toggle = (v: boolean) => { setPanel(v); lsSet(LS_OPEN, v ? '1' : '0'); };
   const saveWin = (w: Win | null) => lsSet(LS_WIN, JSON.stringify(w ? { ...w, on: true } : { on: false }));
   const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const em = String(fd.get('email') ?? '').trim().toLowerCase(); const pw = String(fd.get('pw') ?? ''); setErr(''); lsSet(LS_PW, pw); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); } catch (x) { setErr(x instanceof Error && x.message === 'clave' ? 'Clave incorrecta.' : 'Ingrese un mail válido.'); } };
-  const logout = () => { try { localStorage.removeItem(LS); localStorage.removeItem(LS_PW); } catch { /* */ } setEmail(null); setThreads([]); setLo(0); setVis(false); };
+  const logout = () => { try { localStorage.removeItem(LS); localStorage.removeItem(LS_PW); } catch { /* */ } setEmail(null); setThreads([]); setLo(0); setView(null); };
 
-  const mineHere = threads.filter((t) => t.path === path && t.comments[0]?.author === email);
+  const here = threads.filter((t) => t.path === path && t.comments[0]);
   useEffect(() => { // posición actual de cada marca anclada al elemento; si está oculto no se muestra
     const calc = () => { const m: Record<string, Placed | null> = {}; const W = document.documentElement.clientWidth;
-      for (const t of mineHere) m[t.id] = t.sel ? place(t) : t.bucket === bucket ? { left: Math.round(t.x * W), top: Math.round(t.y) } : null;
+      for (const t of here) m[t.id] = t.sel ? place(t) : t.bucket === bucket ? { left: Math.round(t.x * W), top: Math.round(t.y) } : null;
       setPlaced((o) => (JSON.stringify(o) === JSON.stringify(m) ? o : m)); };
     calc(); const id = setInterval(calc, 600); const mo = new MutationObserver(calc); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
     addEventListener('resize', calc); addEventListener('load', calc); document.addEventListener('transitionend', calc);
     return () => { clearInterval(id); mo.disconnect(); removeEventListener('resize', calc); removeEventListener('load', calc); document.removeEventListener('transitionend', calc); };
   }, [threads, path, bucket, email]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const goTo = useCallback((id: string) => { const p = placed[id]; setMine((s) => new Set(s).add(id)); if (p) window.scrollTo({ top: Math.max(0, p.top - innerHeight * 0.4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setPulse(id); setTimeout(() => setPulse((c) => (c === id ? null : c)), 3200); }, [placed]);
+  const goTo = useCallback((id: string) => { const p = placed[id]; setView(id); if (p) window.scrollTo({ top: Math.max(0, p.top - innerHeight * 0.4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setPulse(id); setTimeout(() => setPulse((c) => (c === id ? null : c)), 3200); }, [placed]);
   useEffect(() => { const id = hash.current; if (!id || !threads.length) return; const t = threads.find((x) => x.id === id); if (!t) { hash.current = null; return; } if (t.path !== path) return; setSel(id); if (placed[id]) { hash.current = null; goTo(id); history.replaceState(null, '', location.pathname + location.search); } }, [threads, placed, path, goTo]);
 
   const pos = (e: React.PointerEvent) => ({ x: Math.min(document.documentElement.clientWidth, Math.max(0, e.pageX)), y: Math.max(0, e.pageY) });
   const clickCap = (e: React.PointerEvent) => { const p = pos(e); setDraft(p); setMode(false); };
   const send = async (body: string) => { if (!draft) return; const a = anchorAt(draft.x, draft.y); const Wd = document.documentElement.clientWidth;
-    const j = await api('thread', { path, lang, bucket, kind: 'pin', x: draft.x / Wd, y: draft.y, ...a, body }); setDraft(null); if (j.id) setMine((s) => new Set(s).add(j.id)); await load(); };
+    const j = await api('thread', { path, lang, bucket, kind: 'pin', x: draft.x / Wd, y: draft.y, ...a, body }); setDraft(null); if (j.id) setView(j.id); await load(); };
   const edit = (c: string) => async (body: string) => { await api('edit', { comment_id: c, body }); setEditC(null); await load(); };
   const del = async (c: string) => { try { await api('delete', { comment_id: c }); setDelC(null); await load(); } catch { setErr('No se pudo eliminar.'); } };
 
@@ -70,8 +73,22 @@ export function FeedbackWidget() {
   const gup = () => { if (gest.current && win) saveWin(win); gest.current = null; };
   const toggleWin = () => { if (win) { setWin(null); saveWin(null); } else { const w = defWin(); setWin(w); saveWin(w); } };
 
-  const marks = mineHere.filter((t) => placed[t.id] && (vis || mine.has(t.id) || pulse === t.id));
-  const noMark = (t: FbThread) => !placed[t.id];
+  const marks = here.filter((t) => placed[t.id]);
+  const noMark = (t: FbThread) => t.path === path && !placed[t.id];
+  const byPath = (a: FbThread, b: FbThread) => a.path.localeCompare(b.path) || a.num - b.num;
+  const pages = [...new Set(threads.map((t) => t.path))].sort(); const authors = [...new Set(threads.map((t) => t.comments[0]?.author).filter(Boolean) as string[])].sort();
+  const rows = (tab === 'mine' ? threads.filter((t) => t.comments[0]?.author === email) : threads.filter((t) => t.comments[0] && (!fPage || t.path === fPage) && (!fAuthor || t.comments[0].author === fAuthor))).sort(byPath);
+  const vt = view ? here.find((t) => t.id === view) : undefined; const vp = vt ? placed[vt.id] : null;
+  const open = (t: FbThread) => { if (t.path === path) { setSel(t.id); goTo(t.id); } else location.assign(`${t.path}#fbk-${t.id}`); };
+  /** Contenido de un comentario (lista y pop-up): sección, autor, fecha y hora, texto y acciones propias. */
+  const cmt = (t: FbThread, pop = false) => { const c = t.comments[0]; if (!c) return null; const own = c.author === email; return (<>
+    <p className="fbk-sec">{secOf(t.path)}</p>
+    <p className="fbk-mh"><i>{t.num}</i><span className="fbk-au">{c.author}</span><time>{fmtDT(c.created_at)}{c.edited_at ? ' · editado' : ''}</time></p>
+    {editC === c.id ? <div onClick={(e) => e.stopPropagation()}><Composer initial={c.body} rows={2} label="Guardar" onSubmit={edit(c.id)} onCancel={() => setEditC(null)} /></div> : <p className="fbk-tx">{c.body}</p>}
+    {!pop && noMark(t) && editC !== c.id && <p className="fbk-warn">Marca no visible ahora: {t.sel ? 'el elemento está oculto (colapsable, slide o menú) o cambió.' : `se creó en vista ${BN[t.bucket]}.`}</p>}
+    {own && editC !== c.id && (delC === c.id ? <span className="fbk-acts" onClick={(e) => e.stopPropagation()}>¿Eliminar? <button type="button" className="fbk-lnk" onClick={() => del(c.id)}>Sí</button> · <button type="button" className="fbk-lnk" onClick={() => setDelC(null)}>No</button></span>
+      : <span className="fbk-acts" onClick={(e) => e.stopPropagation()}><button type="button" className="fbk-lnk" onClick={() => setEditC(c.id)}>Editar</button><button type="button" className="fbk-lnk" onClick={() => setDelC(c.id)}>Eliminar</button></span>)}
+  </>); };
 
   const panelEl = (
     <section className={`fbk-panel ${win ? 'win' : ''}`} aria-label="Feedback" style={win ? { left: win.x, top: win.y, width: win.w, height: win.h } : undefined}>
@@ -85,25 +102,15 @@ export function FeedbackWidget() {
       ) : (<>
         <div className="fbk-tools">
           <button type="button" className={`fbk-add ${mode ? 'on' : ''}`} onClick={() => { setMode(!mode); setDraft(null); }} aria-pressed={mode}>{mode ? 'Hacé clic en la página…' : '＋ Agregar comentario'}</button>
-          <label className="fbk-sw"><input type="checkbox" checked={vis} onChange={(e) => setVis(e.target.checked)} /><span>Ver marcas</span></label>
         </div>
         {mode && <p className="fbk-hint">Hacé clic en el punto de la página que querés comentar. Esc cancela.</p>}
         {err && <p className="fbk-err" role="alert">{err}</p>}
-        <h3 className="fbk-h">Mis comentarios <span>({mineHere.length})</span></h3>
+        <div className="fbk-tabs" role="tablist"><button role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>Mis comentarios ({threads.filter((t) => t.comments[0]?.author === email).length})</button><button role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>Todos ({threads.length})</button></div>
+        {tab === 'all' && (<div className="fbk-flt"><label>Sección<select value={fPage} onChange={(e) => setFPage(e.target.value)}><option value="">Todas</option>{pages.map((x) => <option key={x} value={x}>{secOf(x)}</option>)}</select></label><label>Autor<select value={fAuthor} onChange={(e) => setFAuthor(e.target.value)}><option value="">Todos</option>{authors.map((x) => <option key={x} value={x}>{x}</option>)}</select></label></div>)}
         <ul className="fbk-list">
-          {mineHere.length === 0 && <li className="fbk-empty">Todavía no comentaste en esta página.</li>}
-          {mineHere.map((t) => { const c = t.comments[0]; if (!c) return null; return (
-            <li key={t.id} className={`fbk-th ${sel === t.id ? 'sel' : ''}`}>
-              <div className="fbk-mc" onClick={() => { setSel(t.id); goTo(t.id); }}>
-                <p className="fbk-mh"><i>{t.num}</i><time>{fmtDT(c.created_at)}{c.edited_at ? ' · editado' : ''}</time></p>
-                {editC === c.id ? <div onClick={(e) => e.stopPropagation()}><Composer initial={c.body} rows={2} label="Guardar" onSubmit={edit(c.id)} onCancel={() => setEditC(null)} /></div> : <p className="fbk-tx">{c.body}</p>}
-                {noMark(t) && editC !== c.id && <p className="fbk-warn">Marca no visible ahora: {t.sel ? 'el elemento está oculto (colapsable, slide o menú) o cambió.' : `se creó en vista ${BN[t.bucket]}.`}</p>}
-                {editC !== c.id && (delC === c.id ? <span className="fbk-acts" onClick={(e) => e.stopPropagation()}>¿Eliminar? <button type="button" className="fbk-lnk" onClick={() => del(c.id)}>Sí</button> · <button type="button" className="fbk-lnk" onClick={() => setDelC(null)}>No</button></span>
-                  : <span className="fbk-acts" onClick={(e) => e.stopPropagation()}><button type="button" className="fbk-lnk" onClick={() => setEditC(c.id)}>Editar</button><button type="button" className="fbk-lnk" onClick={() => setDelC(c.id)}>Eliminar</button></span>)}
-              </div>
-            </li>); })}
+          {rows.length === 0 && <li className="fbk-empty">{tab === 'mine' ? 'Todavía no hiciste comentarios.' : 'No hay comentarios con ese filtro.'}</li>}
+          {rows.map((t) => (<li key={t.id} className={`fbk-th ${sel === t.id ? 'sel' : ''}`}><div className="fbk-mc" role="button" tabIndex={0} onClick={() => open(t)} onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) open(t); }}>{cmt(t)}</div></li>))}
         </ul>
-        <p className="fbk-all"><a href="/feedback" target="_blank" rel="noopener">Ver todos los comentarios →</a></p>
       </>)}
       {/* eslint-disable-next-line react-hooks/refs */}
       {win && (['nw', 'ne', 'sw', 'se'] as const).map((c) => <span key={c} className={`fbk-rz ${c}`} onPointerDown={(e) => gdown(c, e)} onPointerMove={(e) => gmove(e)} onPointerUp={() => gup()} aria-hidden="true" />)}
@@ -113,10 +120,16 @@ export function FeedbackWidget() {
   return (
     <div className="fbk" data-fbk>
       <div className="fbk-layer" style={{ height: docH }} aria-hidden={!mode}>
-        {marks.map((t) => (<button key={t.id} type="button" className={`fbk-m pin ${sel === t.id ? 'sel' : ''} ${pulse === t.id ? 'pulse' : ''}`} style={{ left: placed[t.id]!.left, top: placed[t.id]!.top }} onClick={() => { setSel(t.id); toggle(true); goTo(t.id); }} aria-label={`Comentario ${t.num}`}><i>{t.num}</i></button>))}
+        {marks.map((t) => (<button key={t.id} type="button" className={`fbk-m pin ${sel === t.id ? 'sel' : ''} ${pulse === t.id ? 'pulse' : ''}`} style={{ left: placed[t.id]!.left, top: placed[t.id]!.top }} onClick={() => { setSel(t.id); goTo(t.id); }} aria-label={`Comentario ${t.num}`}><i>{t.num}</i></button>))}
         {draft && <div className="fbk-m pin ghost" style={{ left: draft.x, top: draft.y }}><i>+</i></div>}
         {mode && <div className="fbk-cap" onPointerUp={clickCap} style={{ cursor: 'crosshair' }} />}
       </div>
+      {vt && vp && !draft && (
+        <div className="fbk-pop fbk-view" style={{ left: Math.min(Math.max(8, vp.left + 18), Math.max(8, document.documentElement.clientWidth - 304)), top: vp.top + 18 }} role="dialog" aria-label={`Comentario ${vt.num}`}>
+          <button type="button" className="fbk-x fbk-vx" onClick={() => { setView(null); setEditC(null); setDelC(null); }} aria-label="Cerrar">×</button>
+          {cmt(vt, true)}
+        </div>
+      )}
       {draft && (
         <div className="fbk-pop" style={{ left: Math.min(Math.max(8, draft.x + 14), Math.max(8, document.documentElement.clientWidth - 304)), top: draft.y + 14 }}>
           <Composer autoFocus onSubmit={send} onCancel={() => setDraft(null)} />

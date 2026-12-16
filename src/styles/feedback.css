@@ -110,3 +110,13 @@
 .fbp-login{display:grid;gap:10px;max-width:340px}.fbp-login input{font:inherit;padding:9px 11px;border:1px solid #dfe4dc;border-radius:8px}
 .fbp-login button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:8px;background:#27b7c7;cursor:pointer}
 @media(min-width:1024px){.fbk-fix{top:100px}}
+
+/* v4 */
+.fbk-sec{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#157683}
+.fbk-au{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0c1123}
+.fbk-flt{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid #eef1ea}.fbk-flt label{flex:1;min-width:0;display:grid;gap:2px;font-size:11px;color:#5b6670}
+.fbk-flt select{font:inherit;font-size:12px;padding:5px 6px;border:1px solid #dfe4dc;border-radius:8px;background:#fff;color:#0c1123;width:100%;min-width:0}
+.fbk-view{padding-top:12px}.fbk-vx{position:absolute;right:8px;top:8px}
+.fbk-view .fbk-mc{padding:0}
+.fbk-m.pin{background:#27b7c7}
+.fbk-th .fbk-mc:focus-visible{outline:2px solid #27b7c7;outline-offset:-2px}
