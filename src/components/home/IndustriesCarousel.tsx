@@ -28,7 +28,7 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
   const Wd = W || Math.min(vw, 1440) - pad; const cw = (Wd - GAP * Math.floor(vis)) / vis; const step = cw + GAP;
   const trackW = ind8.length * cw + (ind8.length - 1) * GAP; const maxTx = Math.max(0, trackW - Wd); const maxIx = Math.ceil(maxTx / step);
   const go = useCallback((d: number) => setIx((cur) => { let n = cur + d; if (n > maxIx) n = 0; if (n < 0) n = maxIx; return n; }), [maxIx]);
-  useEffect(() => { if (rm || !seen || !inView || hold) return; const t = setTimeout(() => go(1), EVERY); return () => clearTimeout(t); }, [ix, rm, seen, inView, hold, go]);
+  useEffect(() => { if (rm || !seen || !inView || hold || vw >= 1280) return; const t = setTimeout(() => go(1), EVERY); return () => clearTimeout(t); }, [ix, rm, seen, inView, hold, go, vw]);
   const tx = Math.min(Math.min(ix, maxIx) * step, maxTx); const pre = !seen && !rm;
   const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
   return (
@@ -54,7 +54,7 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
               const left = k * step; const visible = left >= tx - 2 && left + cw <= tx + Wd + 2;
               return (
                 <li key={p.label} style={{ width: cw }}>
-                  <Link className={`ind-c ${pre ? 'pre' : ''}`} href={`/${lang}/industrias/${p.slug}`} tabIndex={visible ? 0 : -1} style={d(k * 60)}>
+                  <Link className={`ind-c ${pre ? 'pre' : ''}`} href={`/${lang}/industrias/${p.slug}`} tabIndex={visible || vw >= 1280 ? 0 : -1} style={d(k * 60)}>
                     <img className="ind-img" src={img(p.img)} alt="" aria-hidden="true" />
                     <span className="ind-veil" aria-hidden="true" />
                     <span className="ind-body"><span className="ind-disc" aria-hidden="true"><img src={img(p.icon)} alt="" width={42} height={42} /></span><span className="ind-t">{p.label}</span><i className="ind-raya" aria-hidden="true" /></span>

@@ -8,9 +8,10 @@ import type { SiteData } from '@/lib/data/types';
 const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
 export function MetricsPanels({ metrics, embedded = false }: { metrics: SiteData['metrics']; embedded?: boolean }) {
   const [sel, setSel] = useState(0); const [counts, setCounts] = useState(metrics.map(() => 0)); const [shown, setShown] = useState(metrics.map(() => false));
-  const [vw, setVw] = useState(1440); const [rm, setRm] = useState(false); const [hold, setHold] = useState(false); const [inView, setInView] = useState(false);
+  const [bw, setBw] = useState(0); const [vw, setVw] = useState(1440); const [rm, setRm] = useState(false); const [hold, setHold] = useState(false); const [inView, setInView] = useState(false);
   const started = useRef(metrics.map(() => false)); const barRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const f = () => setVw(window.innerWidth); f(); window.addEventListener('resize', f); const r = mm('(prefers-reduced-motion: reduce)'); setRm(r); if (r) setCounts(metrics.map((m) => m.v)); return () => window.removeEventListener('resize', f); }, []);
+  useEffect(() => { const el = barRef.current; if (!el) return; const ro = new ResizeObserver(() => setBw(el.clientWidth)); ro.observe(el); setBw(el.clientWidth); return () => ro.disconnect(); }, []);
   useEffect(() => {
     const start = (k: number) => {
       if (started.current[k]) return; started.current[k] = true; setShown((a) => a.map((x, j) => (j === k ? true : x)));
@@ -28,7 +29,11 @@ export function MetricsPanels({ metrics, embedded = false }: { metrics: SiteData
   useEffect(() => { // el panel activo avanza solo cada 4 s; se frena con hover/foco y fuera de pantalla
     if (rm || !shown.some(Boolean) || !inView || hold) return; const t = setTimeout(() => setSel((s) => (s + 1) % metrics.length), 4000); return () => clearTimeout(t);
   }, [sel, rm, shown, inView, hold]);
-  const mSize = vw >= 1280 ? Math.round(Math.min(embedded ? 56 : 76, vw * (embedded ? 0.036 : 0.0528))) : embedded ? 64 : 84;
+  // Misma cifra para todas: el tamaño se ajusta para que la más ancha (+300 / +150) entre en el panel en reposo con aire a los separadores.
+  const maxNc = Math.max(...metrics.map((m) => m.sign.length + String(m.v).length + m.unit.length * 0.8));
+  const cellW = vw >= 1280 && bw ? bw / (metrics.length - 1 + 2.2) : 0;
+  const cap = Math.round(Math.min(embedded ? 56 : 76, vw * (embedded ? 0.036 : 0.0528)));
+  const mSize = vw >= 1280 ? (cellW ? Math.max(36, Math.min(cap, Math.floor((cellW - 48) / (maxNc * 0.62)))) : cap) : embedded ? 64 : 84;
   const canHover = () => mm('(hover: hover)');
   return (
     <section className={`metrics${embedded ? ' metrics-emb' : ' home-only'}`} aria-labelledby={embedded ? undefined : 'mt'}>

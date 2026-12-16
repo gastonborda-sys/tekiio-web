@@ -10,10 +10,12 @@ const apath = (v: unknown) => { const s = clean(v, 120); return /^[\w.-]{8,120}$
 const own = async (id: string, email: string): Promise<'no' | null | { author: string; audio_path: string | null; thread_id: string }> => { const r = await sb(`feedback_comments?id=eq.${id}&select=author,audio_path,thread_id`); if (!r.ok) return null; const [c] = await r.json(); return !c ? null : c.author === email ? c : 'no'; };
 const num = (v: unknown) => (Number.isFinite(+v!) ? +v! : NaN);
 
-export async function GET() {
+export async function GET(req: Request) {
   const o = off(); if (o) return o;
+  const q = new URL(req.url).searchParams; const em = (q.get('email') ?? '').trim().toLowerCase(); const full = teamOf(em) === 'dd' && ddPassOk(q.get('pw')); // vista del cliente: sin comentarios internos de Deployday
   const r = await sb('feedback_threads?select=*,comments:feedback_comments(*)&order=num.asc&limit=1000'); if (!r.ok) return dbErr(r);
-  const threads = ((await r.json()) as { comments: { created_at: string }[] }[]).map((t) => ({ ...t, comments: [...t.comments].sort((a, b) => a.created_at.localeCompare(b.created_at)) }));
+  const internal = (e: string) => teamOf(e) === 'dd';
+  const threads = ((await r.json()) as { created_by: string; comments: { created_at: string; author: string }[] }[]).filter((t) => full || !internal(t.created_by)).map((t) => ({ ...t, comments: t.comments.filter((c) => full || !internal(c.author)).sort((a, b) => a.created_at.localeCompare(b.created_at)) }));
   return json({ threads });
 }
 
@@ -34,7 +36,7 @@ export async function POST(req: Request) {
       if ((!body && !audio) || !path.startsWith('/') || !['m', 't', 'd'].includes(bucket) || !['pin', 'box'].includes(kind) || [x, y].some(Number.isNaN) || x < 0 || x > 1 || y < 0 || y > 200000) return json({ error: 'datos' }, 400);
       const t = await sb('feedback_threads', { method: 'POST', body: JSON.stringify({ path, lang, bucket, kind, x, y, w: kind === 'box' ? w : null, h: kind === 'box' ? h : null, sel, ax: sel ? an(b.ax) : null, ay: sel ? an(b.ay) : null, aw: sel && kind === 'box' ? an(b.aw) : null, ah: sel && kind === 'box' ? an(b.ah) : null, created_by: email }) }); if (!t.ok) return dbErr(t);
       const [thread] = await t.json(); const c = await sb('feedback_comments', { method: 'POST', body: JSON.stringify({ thread_id: thread.id, author: email, body, audio_path: audio }) }); if (!c.ok) return dbErr(c);
-      return json({ ok: true });
+      return json({ ok: true, id: thread.id });
     }
     case 'comment': {
       const body = clean(b.body, 2000), id = clean(b.thread_id, 40), audio = apath(b.audio_path); if ((!body && !audio) || !/^[0-9a-f-]{36}$/.test(id)) return json({ error: 'datos' }, 400);

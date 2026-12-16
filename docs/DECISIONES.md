@@ -55,3 +55,13 @@ El sitio está con `noindex` hasta el go-live (src/app/layout.tsx).
 - Servicios: catálogo compacto (chips en 1–2 filas, sin panel lateral; elegir uno baja a la ficha).
 - Menú principal (desktop): árbol de subsecciones al pasar el cursor en Servicios, Productos, Industrias y Alianzas. Casos de Éxito sin árbol (la lista crecerá). Mobile sin cambios.
 - Feedback: solo emails @tekiio.com (y países) y @deployday.com; corregido el blanco bajo el pie (la capa de marcas agrandaba el documento).
+
+## Cambios del PO · 16 dic 2026
+- Grilla común: contenido al 95 % del ancho (tope 1760 px), centrado (`--gx` en globals.css); header, heroes, banners y secciones alineados. Fondos de ancho completo sin cambios.
+- Cifras del home: mismo tamaño para todas (se ajusta a la más ancha), alineadas arriba, etiqueta con 2 líneas reservadas y descripción fuera del flujo (nada se mueve al activar).
+- Industrias (home): ≥1280 px las 8 en una fila pareja; <1280 conserva el carrusel.
+- Quiénes somos: sección propia «Partner of the Year LATAM 2025» con el sello; el fundamento oficial queda marcado «pendiente de confirmación» (no hay material fuente).
+- «Por qué Tekiio»: textos acortados/parejos (parafraseo del contenido existente; a validar). SQL para Producción: docs/sql-dif-textos.sql.
+- Slide 3 del home: bloque con logo Oracle NetSuite + 8 banderas (a validar sobre la web).
+- Presencia global: pendiente imagen nueva de Deployday.
+- Feedback v3: panel abierto por defecto, «Agregar comentario» como acción principal, marcas ocultas (switch «Ver marcas»), «Mis comentarios», página /feedback con todos; sin audio, recuadros, respuestas ni resolución en la UI. El equipo Tekiio no ve comentarios de Deployday (filtro en servidor).

@@ -14,6 +14,9 @@ Leer primero `docs/DECISIONES.md`. El front aprobado manda; el CMS/BD se adaptan
 6. **Verificar:** `tests/visual` contra `reference/screens` y checklist por fase con evidencia. No avanzar de fase con ✘.
 7. **Dudas:** preguntar a Gaston con opciones (multiple choice), concisas. No inventar datos.
 
+## Enlace fijo de trabajo
+Producción: https://tekiio-web.vercel.app/es (rama `main`). Al reportar, dar siempre el link directo a la página tratada.
+
 ## Stack decidido
 - **Front:** Next.js (App Router, React, TypeScript) con SSG + ISR; SSR/route handlers solo donde hace falta.
 - **Backend/CMS:** Supabase (Postgres + Auth + Storage + RLS) con **panel admin propio** basado en el prototipo "Tekiio CMS Prototipo v2" (ver docs/cms-prototype.md).

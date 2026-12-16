@@ -9,6 +9,10 @@ import { img } from '@/lib/content';
 import type { SiteData } from '@/lib/data/types';
 import graph from '@/data/hero_graph.json';
 import { HeroGlobe } from './HeroGlobe';
+import { OracleMark } from '@/components/layout/Partners';
+import flagsSvg from '@/data/flags_svg.json';
+const FLAGS = ['AR', 'BR', 'CL', 'CO', 'MX', 'UY', 'ES', 'US'];
+const FL = flagsSvg as Record<string, string>;
 import { AiBackdrop } from './AiBackdrop';
 const INTERVAL = 5000; // ref: L2171
 const ARIA: Record<string, string> = { ai: 'inteligencia artificial', map: 'propuesta global y local', photo: 'localizaciones', graph: 'integraciones y evolución' };
@@ -39,6 +43,7 @@ export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['her
               <p className="eyebrow"><span>{s.eyebrow}</span><i className="dash" aria-hidden="true" /></p>
               <h2 className="t"><span className="t1">{s.t1}</span><span className="t2">{s.t2}</span></h2>
               <p className="lead">{s.lead}</p>
+              {s.kind === 'photo' && (<div className="s3-flags"><OracleMark /><ul aria-label="Países con presencia local">{FLAGS.map((c) => (<li key={c}><img src={FL[c]} alt={c} width={36} height={36} /></li>))}</ul></div>)}
               <div className="btns ds-btn"><Button size={size} onClick={() => router.push(`/${lang}${s.target}`)}>{s.cta}</Button></div>
             </div></div>
           </article>

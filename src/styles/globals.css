@@ -136,3 +136,51 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .ai-halo{animation:aiPulse 4s ease-in-out infinite}
 @media(max-width:1023px){.ai-lb.out{display:none}}
 @media(prefers-reduced-motion:reduce){.ai-spin,.ai-ring,.ai-halo{animation:none}.ai-in{animation:none;opacity:1}.ai-flow{display:none}}
+
+/* ===== Grilla común (PO 16-dic): contenido al 95 % del ancho, centrado; los fondos de ancho completo llegan a los bordes ===== */
+:root{--gx:max(2.5%,calc((100% - 1760px)/2))}
+/* contenedores con ancho propio → ocupan toda la fila y reciben el margen de la grilla como padding */
+.hdr-in,.controls,.copy,.slide .copy,.lg-wrap,.vx,.cx-kpi,.cx-wrap,.mc,.ct-grid,.sl-cat,.sd-body{max-width:none;margin-left:0;margin-right:0;padding-left:var(--gx);padding-right:var(--gx)}
+.ind-in,.casos-in,.close-in,.ftr-in,.ab-in,.ct-in,.vfin-in,.sl-link-in,.sl-fin-in,.pnp-in,.idt-hero .wrap,.pgx-wrap{max-width:none;margin-left:0;margin-right:0}
+/* secciones de fondo completo: el padding lateral es la grilla */
+.close,.ftr,.hx,.idt-hero,.vfin,.ab-s,.ct-hero,.contact .ct-hero,.sl-link,.sl-fin,.pnp,.trust-h,.ind-head,.casos-head,.casos-list{padding-left:var(--gx);padding-right:var(--gx)}
+.ind-vp{margin-left:var(--gx);margin-right:var(--gx)}
+.pgx-wrap{padding-left:var(--gx);padding-right:var(--gx)}
+.metrics:not(.metrics-emb) .bar-in{padding-left:var(--gx);padding-right:var(--gx)}
+.hdr-in{padding-left:var(--gx);padding-right:var(--gx)}
+@media(min-width:1024px) and (max-width:1279px){.hdr-in{padding-left:var(--gx);padding-right:var(--gx)}}
+.n-sub-in{max-width:none;padding-left:var(--gx);padding-right:var(--gx)}
+
+/* Reconocimiento: sello Partner of the Year (sección propia en Quiénes somos) */
+.poty-c{display:grid;gap:24px;align-items:center;padding:28px 24px;border-radius:var(--radius-xl);background:var(--color-navy);color:var(--color-cream-light)}
+.poty-seal{width:min(220px,60%);height:auto;justify-self:center}
+.poty-ey{margin:0 0 6px;font:700 13px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--color-cyan)}
+.poty-t h2{margin:0 0 12px;font:700 clamp(26px,3.4vw,44px)/1.08 var(--font-display);text-transform:uppercase;color:#fff}.poty-t h2 span{color:var(--color-cyan)}
+.poty-t p{margin:0 0 10px;font:400 clamp(16px,1.4vw,20px)/1.45 var(--font-body)}
+.poty-t .poty-pend{padding:10px 14px;border-radius:var(--radius-md);background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);font-size:15px;color:#d9e6e5}
+@media(min-width:900px){.poty-c{grid-template-columns:auto minmax(0,1fr);gap:48px;padding:40px 48px}.poty-seal{width:240px}}
+
+/* Cifras (PO 16-dic): cifras alineadas arriba en todos los paneles, etiqueta con 2 líneas reservadas y descripción fuera del flujo (nada se mueve al activar) */
+@media(min-width:1280px){
+  .metrics .c-body{justify-content:flex-start;align-items:flex-start;padding:calc(var(--bh)*.15) 24px 0}
+  .metrics .cell:not(.on) .mx>div>p:nth-of-type(2){min-height:calc(2*1.15*var(--c)*.38)}
+  .metrics .c-desc{position:absolute;left:24px;right:24px;top:calc(var(--bh)*.15 + var(--c)*1.1 + 12px);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-height:none;overflow:hidden}
+  .metrics .cell.on .c-desc{max-height:none}
+  .cell+.cell::before{top:calc(var(--bh)*.1);bottom:calc(var(--bh)*.1)}
+}
+
+/* Industrias en el home (PO 16-dic): desktop = las 8 a la vez, repartidas parejo en todo el ancho; <1280 conserva el carrusel */
+@media(min-width:1280px){
+  .ind-vp{overflow:visible}
+  .ind-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;transform:none!important;transition:none}
+  .ind-list li{width:auto!important}
+  .ind-arrows{display:none}
+  .ind-body{padding:14px 10px}
+  .ind-t{font-size:clamp(11px,.95vw,14px);overflow-wrap:anywhere}
+}
+
+/* Slide 3 (Act local): banderas junto al logo Oracle NetSuite, bloque visual con poco texto (a validar sobre la web) */
+.s3-flags{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--radius-xl);background:rgba(255,255,255,.94);box-shadow:var(--shadow-md);width:max-content;max-width:100%}
+.s3-flags .ns-mark{margin:0}.s3-flags ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.s3-flags li img{display:block;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px rgba(12,17,35,.12)}
+@media(min-width:1024px){.slide .s3-flags{position:absolute;right:var(--gx);top:50%;transform:translateY(-50%);padding:22px 26px;gap:18px}.s3-flags ul{gap:10px;flex-wrap:nowrap}.s3-flags li img{width:40px;height:40px}}

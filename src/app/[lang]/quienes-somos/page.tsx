@@ -28,6 +28,12 @@ export default async function QuienesSomos({ params }: { params: Promise<{ lang:
   return (
     <section id="abw" className="abw pg" aria-labelledby="abw-t">
       <PageHero id="abw-t" eyebrow="Quiénes somos" a="Tecnología global." b="Conocimiento regional." sub="Hacemos que la tecnología empresarial compleja funcione de manera precisa, ágil y adaptada a cada organización." image={img('/_blob/162be0c1108d10f1b92ad04b3b1e64a8')} />
+      <div className="ab-s poty-s"><div className="ab-in"><div className="poty-c" data-rv>
+        <img className="poty-seal" src="/brand/poty-latam-2025.svg" alt="Oracle NetSuite · Latin America Partner of the Year 2025" width={220} height={110} />
+        <div className="poty-t"><p className="poty-ey">Reconocimiento</p><h2>Partner of the Year <span>LATAM 2025</span></h2>
+          <p>Oracle NetSuite reconoció a Tekiio como Latin America Partner of the Year 2025.</p>
+          <p className="poty-pend"><b>Pendiente de confirmación:</b> los motivos de la elección por parte de Oracle NetSuite (criterios, resultados y fecha del reconocimiento). Contenido a proveer por Tekiio.</p></div>
+      </div></div></div>
       <div className="ab-s"><div className="ab-in">
         <h2 data-rv style={d(0)}>Por qué <span>Tekiio</span></h2>
         <ul className="ab-dg">{abDif.map((x, i) => (<li key={x[0]} className="ab-dc" data-rv style={d(i * 70)}><span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span className="cx-ic big" aria-hidden="true"><img src={iconOf(DIF_ICONS[i]!)} alt="" /></span><b>{x[0]}</b><span className="t">{x[1]}</span></li>))}</ul>
