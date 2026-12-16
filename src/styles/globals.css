@@ -184,3 +184,15 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .s3-flags .ns-mark{margin:0}.s3-flags ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .s3-flags li img{display:block;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px rgba(12,17,35,.12)}
 @media(min-width:1024px){.slide .s3-flags{position:absolute;right:var(--gx);top:50%;transform:translateY(-50%);padding:22px 26px;gap:18px}.s3-flags ul{gap:10px;flex-wrap:nowrap}.s3-flags li img{width:40px;height:40px}}
+
+/* ===== Espaciados (PO 16-dic): 10–20 px entre bloques, fluidos con el ancho; bandas de color un poco más holgadas ===== */
+:root{--sp:clamp(10px,1.4vw,20px);--spb:clamp(20px,2.6vw,40px)}
+.ab-s,.lg-wrap,.vx,.mc,.cx-wrap,.ct-grid,.sl-cat,.sd-body,.ind,.trust{padding-top:var(--sp);padding-bottom:var(--sp)}
+.ab-s.alt,.close,.vfin,.sl-fin,.pnp,.sl-link,.hx{padding-top:var(--spb);padding-bottom:var(--spb)}
+.casos{padding-top:var(--sp);padding-bottom:var(--spb)}
+.ftr{padding-top:var(--spb)}
+.ab-s h2,.trust-h{margin-bottom:var(--sp)}
+.ind-in,.casos-in,.cx-wrap,.pnp-in,.vfin-in,.sl-fin-in,.sl-link-in,.close-in{gap:var(--sp)}
+.ind-head,.casos-head{gap:var(--sp)}
+.poty-c{margin-bottom:var(--sp)}
+@media(min-width:1280px){.idt{gap:var(--spb)}}
