@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/lib/ui';
 // ref: Main.dc.html:L1285-L1327 (C2) · lógica L2755-L2778 (país por defecto), L2860-L2923 (combobox, validación, envío) · captura *-contacto
 // Sin backend en Fase 1: el envío se simula como en el prototipo (Fase 4: /api/leads). D-3: casilla de privacidad (obligatoria) + marketing destildada.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -10,7 +11,7 @@ import { Turnstile, TURNSTILE_SITE_KEY } from './Turnstile';
 import tzc from '@/data/tzc.json';
 import contact from '@/data/contact_t.json';
 import type { SiteData } from '@/lib/data/types';
-const T = contact.es; const TZ = tzc as Record<string, string>;
+const T0 = contact.es; const TZ = tzc as Record<string, string>;
 const cNorm = (x: string) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 type Country = SiteData['countries'][number];
 const makeHelpers = (C: Country[]) => {
@@ -26,7 +27,8 @@ const Chev = ({ s = 20 }: { s?: number }) => (<svg className="chev" width={s} he
 const Tick = () => (<span className="bx" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>);
 type F = { name: string; last: string; company: string; email: string; phone: string; reason: string; msg: string; priv: boolean; mkt: boolean };
 const EMPTY: F = { name: '', last: '', company: '', email: '', phone: '', reason: '', msg: '', priv: false, mkt: false };
-export function ContactForm({ lang, countries: C, reasons }: { lang: string; countries: SiteData['countries']; reasons: string[] }) {
+export function ContactForm({ lang, countries: C, reasons, reasonsEs }: { lang: string; countries: SiteData['countries']; reasons: string[]; reasonsEs: string[] }) {
+  const tl = useT(); const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, tl(v)])) as typeof T0;
   const { name, dialOf, filter } = useMemo(() => makeHelpers(C), [C]);
   const size = useBtnSize(); const [f, setF] = useState<F>(EMPTY); const [sending, setSending] = useState(false); const [sendErr, setSendErr] = useState(''); const [hp, setHp] = useState(''); const [token, setToken] = useState(''); const [tsReset, setTsReset] = useState(0); const onToken = useCallback((t: string) => setToken(t), []); const [errs, setErrs] = useState<Record<string, string>>({}); const [sent, setSent] = useState(false);
   const [cIso, setCIso] = useState(''); const [cText, setCText] = useState(''); const [cOpen, setCOpen] = useState(false); const [cSel, setCSel] = useState(0); const [cTouched, setCTouched] = useState(false); const [cChanges, setCChanges] = useState(0);
@@ -57,15 +59,15 @@ export function ContactForm({ lang, countries: C, reasons }: { lang: string; cou
     if (!cIso) er.country = cText.trim() ? T.pickCountry : T.req;
     if (!f.email.trim()) er.email = T.req; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) er.email = T.badMail;
     if (f.phone.trim() && !/^[0-9 ()\-.]{6,20}$/.test(f.phone.trim())) er.phone = T.badPhone;
-    if (!f.priv) er.priv = 'Aceptá la Política de privacidad para continuar.'; // copy derivado de D-3
+    if (!f.priv) er.priv = tl('Aceptá la Política de privacidad para continuar.'); // copy derivado de D-3
     if (Object.keys(er).length) { setErrs(er); const first = ['name', 'last', 'company', 'country', 'email', 'phone', 'reason', 'priv'].find((k) => er[k]); setTimeout(() => document.getElementById(first === 'priv' ? 'ct-priv' : 'ct-' + first)?.focus(), 0); return; }
     const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].map((k) => [k, new URLSearchParams(location.search).get(k) ?? '']).filter((x) => x[1]));
-    const payload = { firstName: f.name.trim(), lastName: f.last.trim(), company: f.company.trim(), email: f.email.trim(), countryIso: cIso, phoneDial: String(dialOf(pIso) ?? ''), phone: f.phone.trim(), reason: f.reason, message: f.msg.trim(), consentReply: f.priv, consentMarketing: f.mkt, lang, landing: location.pathname, utm, website: hp, turnstileToken: token };
-    if (TURNSTILE_SITE_KEY && !token) { setSendErr('Estamos verificando que no seas un robot. Probá de nuevo en unos segundos.'); return; } // copy derivado
+    const payload = { firstName: f.name.trim(), lastName: f.last.trim(), company: f.company.trim(), email: f.email.trim(), countryIso: cIso, phoneDial: String(dialOf(pIso) ?? ''), phone: f.phone.trim(), reason: reasonsEs[reasons.indexOf(f.reason)] ?? f.reason, message: f.msg.trim(), consentReply: f.priv, consentMarketing: f.mkt, lang, landing: location.pathname, utm, website: hp, turnstileToken: token };
+    if (TURNSTILE_SITE_KEY && !token) { setSendErr(tl('Estamos verificando que no seas un robot. Probá de nuevo en unos segundos.')); return; } // copy derivado
     setSending(true); setSendErr('');
     fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(async (r) => { if (r.ok) { window.dispatchEvent(new Event('tk-lead')); setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } else setSendErr(r.status === 429 ? 'Recibimos varias consultas desde tu conexión. Probá de nuevo en un rato.' : 'No pudimos enviar tu consulta. Probá de nuevo.'); })
-      .catch(() => setSendErr('No pudimos enviar tu consulta. Probá de nuevo.')).finally(() => { setSending(false); setToken(''); setTsReset((n) => n + 1); }); // copy de error derivado
+      .then(async (r) => { if (r.ok) { window.dispatchEvent(new Event('tk-lead')); setSent(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } else setSendErr(r.status === 429 ? tl('Recibimos varias consultas desde tu conexión. Probá de nuevo en un rato.') : tl('No pudimos enviar tu consulta. Probá de nuevo.')); })
+      .catch(() => setSendErr(tl('No pudimos enviar tu consulta. Probá de nuevo.'))).finally(() => { setSending(false); setToken(''); setTsReset((n) => n + 1); }); // copy de error derivado
     return;
   };
   const reset = () => { setSent(false); setErrs({}); setF(EMPTY); };
@@ -115,7 +117,7 @@ export function ContactForm({ lang, countries: C, reasons }: { lang: string; cou
             <select id="ct-reason" className={`ct-i ${err('reason')}`} value={f.reason} onChange={(e) => set('reason', e.target.value)}><option value="">{T.fReasonPh}</option>{reasons.map((r) => <option key={r} value={r}>{r}</option>)}</select>{errMsg('reason')}</div>
           <div className="ct-f full"><label className="ct-l" htmlFor="ct-msg">{T.fMsg}</label><textarea id="ct-msg" className="ct-i" placeholder={T.fMsgPh} value={f.msg} onChange={(e) => set('msg', e.target.value)} /></div>
           <div className="ct-f full">
-            <label className="ct-chk"><input id="ct-priv" type="checkbox" checked={f.priv} onChange={(e) => set('priv', e.target.checked)} /><Tick /><span>Acepto la <Link href={`/${lang}/legales#lg-priv`} target="_blank">Política de privacidad</Link>. <em aria-hidden="true">*</em></span></label>{errMsg('priv')}
+            <label className="ct-chk"><input id="ct-priv" type="checkbox" checked={f.priv} onChange={(e) => set('priv', e.target.checked)} /><Tick /><span>{tl("Acepto la")} <Link href={`/${lang}/legales#lg-priv`} target="_blank">{tl("Política de privacidad")}</Link>. <em aria-hidden="true">*</em></span></label>{errMsg('priv')}
             <label className="ct-chk" style={{ marginTop: 12 }}><input id="ct-mkt" type="checkbox" checked={f.mkt} onChange={(e) => set('mkt', e.target.checked)} /><Tick /><span>{T.mkt}</span></label>
           </div>
         </div>

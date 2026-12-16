@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/lib/ui';
 // ref: Main.dc.html:L1645-L1652 · mcStart L2842 (autoplay 3,5 s, se frena con hover/foco y reduced-motion)
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -7,6 +8,7 @@ import { img } from '@/lib/content';
 import { caseSlug, type Case } from '@/lib/cases';
 const Chev = ({ d }: { d: string }) => (<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
 export function MoreCases({ lang, items }: { lang: string; items: Case[] }) {
+  const tl = useT();
   const hold = useRef(false); const vp = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -15,10 +17,10 @@ export function MoreCases({ lang, items }: { lang: string; items: Case[] }) {
   }, []);
   const move = (d: number) => vp.current?.scrollBy({ left: d * 316, behavior: 'smooth' });
   return (
-    <div className="mc" role="region" aria-label="Más casos de éxito" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)} onFocus={() => (hold.current = true)} onBlur={() => (hold.current = false)}>
-      <div className="mc-hd"><h2>Más casos de éxito</h2><div className="mc-ar">
-        <IconButton variant="outline" label="Anteriores" icon={<Chev d="M12 4l-6 6 6 6" />} onClick={() => move(-1)} />
-        <IconButton variant="outline" label="Siguientes" icon={<Chev d="M8 4l6 6-6 6" />} onClick={() => move(1)} />
+    <div className="mc" role="region" aria-label={tl("Más casos de éxito")} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)} onFocus={() => (hold.current = true)} onBlur={() => (hold.current = false)}>
+      <div className="mc-hd"><h2>{tl("Más casos de éxito")}</h2><div className="mc-ar">
+        <IconButton variant="outline" label={tl("Anteriores")} icon={<Chev d="M12 4l-6 6 6 6" />} onClick={() => move(-1)} />
+        <IconButton variant="outline" label={tl("Siguientes")} icon={<Chev d="M8 4l6 6-6 6" />} onClick={() => move(1)} />
       </div></div>
       <div id="mc-vp" ref={vp} className="mc-vp">
         {items.map((c) => (

@@ -15,7 +15,7 @@ export function generateStaticParams() { return LANGS.map((l) => ({ lang: l.code
 export default async function LangLayout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const d = await getSiteData();
-  const shell = { nav: d.nav, social: d.social, offices: d.offices, searchIndex: buildIndex(d), syn: d.syn, subnav: buildSubnav(d) };
+  const d = await getSiteData(lang);
+  const shell = { nav: d.nav, social: d.social, offices: d.offices, searchIndex: buildIndex(d, lang), syn: d.syn, subnav: buildSubnav(d, lang) };
   return (<><SiteShell lang={lang} shell={shell}>{children}</SiteShell><Analytics />{FEEDBACK_ON && <FeedbackWidget />}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgLd, siteLd]) }} /></>);
 }

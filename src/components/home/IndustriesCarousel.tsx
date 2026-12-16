@@ -1,4 +1,5 @@
 'use client';
+import { useT } from '@/lib/ui';
 // ref: Main.dc.html:L1203-L1237 · lógica indGeom L2439, indGo, syncInd L2460 · IND8 + INDS[k] (imagen/ícono) · captura *-home
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ const GAP = 12, EVERY = 4000; // ref: L2167-L2168
 const mm = (q: string) => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches;
 const Chev = ({ d }: { d: string }) => (<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
 export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; industries: SiteData['industries'] }) {
+  const tl = useT();
   const router = useRouter(); const size = useBtnSize(); const secRef = useRef<HTMLElement>(null); const vpRef = useRef<HTMLDivElement>(null);
   const [vw, setVw] = useState(1440); const [W, setW] = useState(0); const [ix, setIx] = useState(0); const [hold, setHold] = useState(false);
   const [inView, setInView] = useState(false); const [seen, setSeen] = useState(false); const [rm, setRm] = useState(false);
@@ -36,18 +38,18 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
       <div className="ind-in">
         <div className="ind-head">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'flex-start' }}>
-            <h2 id="ind-t" className="rv" style={d(0)}><span>Experiencia en distintas industrias.</span><span className="c2">Conocimiento aplicado a tu operación.</span></h2>
-            <p className="sub rv" style={d(80)}>Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector.</p>
+            <h2 id="ind-t" className="rv" style={d(0)}><span>{tl("Experiencia en distintas industrias.")}</span><span className="c2">{tl("Conocimiento aplicado a tu operación.")}</span></h2>
+            <p className="sub rv" style={d(80)}>{tl("Combinamos tecnología y conocimiento de negocio para adaptar Oracle NetSuite a los desafíos de cada sector.")}</p>
           </div>
           <div className="ind-ctl rv" style={d(160)}>
-            <div className="ds-btn"><Button variant="secondary" size={size} onClick={() => router.push(`/${lang}/industrias`)}>Ver todas las industrias</Button></div>
+            <div className="ds-btn"><Button variant="secondary" size={size} onClick={() => router.push(`/${lang}/industrias`)}>{tl("Ver todas las industrias")}</Button></div>
             <div className="ind-arrows">
-              <IconButton variant="outline" label="Industrias anteriores" icon={<Chev d="M12 4l-6 6 6 6" />} onClick={() => go(-1)} />
-              <IconButton variant="outline" label="Industrias siguientes" icon={<Chev d="M8 4l6 6-6 6" />} onClick={() => go(1)} />
+              <IconButton variant="outline" label={tl("Industrias anteriores")} icon={<Chev d="M12 4l-6 6 6 6" />} onClick={() => go(-1)} />
+              <IconButton variant="outline" label={tl("Industrias siguientes")} icon={<Chev d="M8 4l6 6-6 6" />} onClick={() => go(1)} />
             </div>
           </div>
         </div>
-        <div id="ind-vp" ref={vpRef} className="ind-vp" role="region" aria-roledescription="carrusel" aria-label="Industrias"
+        <div id="ind-vp" ref={vpRef} className="ind-vp" role="region" aria-roledescription={tl("carrusel")} aria-label={tl("Industrias")}
           onMouseEnter={() => mm('(hover: hover)') && setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}>
           <ul className="ind-list" aria-live={!rm && !hold ? 'off' : 'polite'} style={{ transform: `translateX(${-tx}px)` }}>
             {ind8.map((p, k) => {

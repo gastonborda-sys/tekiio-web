@@ -3,11 +3,13 @@ import type { SiteData, SolDetail } from './types';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = Record<string, any>; export type Rows = Record<string, Row[]>;
 export const TABLES = ['site_settings', 'nav_items', 'social_links', 'offices', 'countries', 'form_reasons', 'hero_slides', 'metrics', 'trust_logos', 'clients', 'industries', 'industry_items', 'industry_solutions', 'why_items', 'differentiators', 'cases', 'case_blocks', 'case_block_items', 'solution_groups', 'solutions', 'solution_details', 'solution_blocks', 'solution_block_items', 'process_steps', 'pnp_items', 'integration_groups', 'search_synonyms', 'legal_docs', 'legal_articles', 'icons', 'media_assets', 'contents'] as const;
-const es = (v: Row | null | undefined): string => (v && typeof v === 'object' ? (v.es ?? '') : '') as string;
+let L = 'es'; // idioma de la lectura en curso (fromRows es síncrona). Si la BD no trae el idioma, cae al español y translate.ts completa.
+const es = (v: Row | null | undefined): string => (v && typeof v === 'object' ? (v[L] || v.es || '') : '') as string;
 const by = (k = 'orden') => (a: Row, b: Row) => (a[k] ?? 0) - (b[k] ?? 0);
 const LABEL: Record<string, string> = { instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', facebook: 'Facebook' };
 const LEGAL_ID: Record<string, string> = { privacy: 'lg-priv', cookies: 'lg-cook', accessibility: 'lg-acc' };
-export function fromRows(r: Rows): SiteData {
+export function fromRows(r: Rows, lang = 'es'): SiteData {
+  L = lang;
   const T = (t: string) => (r[t] ?? []).slice().sort(by());
   const media = new Map<string, Row>(T('media_assets').map((m) => [m.id, m])); const blob = (id: string | null | undefined) => (id ? `/_blob/${media.get(id)?.legacy_blob}` : '');
   const bare = (id: string | null | undefined) => (id ? String(media.get(id)?.legacy_blob) : '');
@@ -22,7 +24,7 @@ export function fromRows(r: Rows): SiteData {
   T('solution_details').forEach((d) => {
     const sol = solRows.find((s) => s.id === d.solution_id)!; const blocks = T('solution_blocks').filter((b) => b.solution_id === d.solution_id); const items = (bid: string) => T('solution_block_items').filter((i) => i.block_id === bid);
     const det: SolDetail = { kicker: es(d.kicker), title: es(d.title), desc: es(d.descr), demo: d.show_demo, valueTitle: es(d.value_title), valueText: es(d.value_text), cardsTitle: es(d.cards_title), finA: es(d.fin_a), finB: es(d.fin_b), finText: es(d.fin_text), blocks: blocks.filter((b) => b.type === 'bullets').map((b) => ({ title: es(b.title), items: items(b.id).map((i) => es(i.body)) })) };
-    const cards = blocks.find((b) => b.type === 'cards'); if (cards) det.cards = items(cards.id).map((i) => ({ ic: i.icon_key, t: es(i.heading), d: es(i.body), chips: (i.chips?.es as string[]) ?? [] }));
+    const cards = blocks.find((b) => b.type === 'cards'); if (cards) det.cards = items(cards.id).map((i) => ({ ic: i.icon_key, t: es(i.heading), d: es(i.body), chips: ((i.chips?.[L] ?? i.chips?.es) as string[]) ?? [] }));
     const flow = blocks.find((b) => b.type === 'flow'); det.flow = flow ? { title: es(flow.title), nodes: items(flow.id).map((i) => es(i.body)), note: es(flow.note) } : null;
     solDetail[sol.code] = det;
   });
