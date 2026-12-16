@@ -2,7 +2,7 @@
 // Vista general: comentarios de todas las páginas del sitio, con página, autor, fecha y hora.
 import { useEffect, useState } from 'react';
 import type { FbThread } from '@/lib/feedback';
-import { fmtDT, nameOf } from './FeedbackWidget';
+import { fmtDT } from './FeedbackWidget';
 const lsGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 export function AllComments() {
   const [email, setEmail] = useState<string | null>(null); const [ready, setReady] = useState(false); const [threads, setThreads] = useState<FbThread[] | null>(null); const [err, setErr] = useState(''); const [dd, setDd] = useState(false);
@@ -16,10 +16,10 @@ export function AllComments() {
   const by = new Map<string, FbThread[]>(); for (const t of threads ?? []) { if (!t.comments[0]) continue; by.set(t.path, [...(by.get(t.path) ?? []), t]); }
   const pages = [...by.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   return (
-    <main className="fbp"><h1>Todos los comentarios</h1><p className="sub">Sesión: {nameOf(email)} · {email} · <a className="go" href="/es">Volver al sitio</a></p>
+    <main className="fbp"><h1>Todos los comentarios</h1><p className="sub">Sesión: {email} · <a className="go" href="/es">Volver al sitio</a></p>
       {err && <p role="alert">{err}</p>}{threads === null && !err && <p>Cargando…</p>}{threads && pages.length === 0 && <p>Todavía no hay comentarios.</p>}
       {pages.map(([path, list]) => (<section key={path}><h2><a href={path}>{path}</a> <small>({list.length})</small></h2>
-        <ul>{list.map((t) => { const c = t.comments[0]!; return (<li key={t.id}><div className="meta"><span><b>{nameOf(c.author)}</b> · {c.author}</span><time>{fmtDT(c.created_at)}</time><a className="go" href={`${t.path}#fbk-${t.id}`}>Ver en la página →</a></div><p>{c.body}</p></li>); })}</ul></section>))}
+        <ul>{list.map((t) => { const c = t.comments[0]!; return (<li key={t.id}><div className="meta"><span><b>{c.author}</b></span><time>{fmtDT(c.created_at)}</time><a className="go" href={`${t.path}#fbk-${t.id}`}>Ver en la página →</a></div><p>{c.body}</p></li>); })}</ul></section>))}
     </main>
   );
 }

@@ -13,11 +13,8 @@ const lsGet = (k: string) => { try { return localStorage.getItem(k); } catch { r
 const lsSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin storage */ } };
 type Draft = { x: number; y: number }; // px de documento
 type Win = { x: number; y: number; w: number; h: number };
-const SPEECH = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' } as Record<string, string>;
 const clampWin = (v: Win): Win => { const W = innerWidth, H = innerHeight; const w = Math.min(Math.max(v.w, 320), W - 8), h = Math.min(Math.max(v.h, 300), H - 8); return { w, h, x: Math.min(Math.max(v.x, 4), W - w - 4), y: Math.min(Math.max(v.y, 4), H - h - 4) }; };
 const defWin = (): Win => { const w = innerWidth < 640 ? innerWidth * 0.94 : innerWidth * 0.7, h = innerHeight * (innerWidth < 640 ? 0.85 : 0.7); return clampWin({ w, h, x: (innerWidth - w) / 2, y: (innerHeight - h) / 2 }); };
-/** Nombre legible a partir del email (no hay otro dato de la persona). */
-export const nameOf = (email: string) => (email.split('@')[0] ?? '').split(/[._-]+/).filter(Boolean).map((w) => w[0]!.toUpperCase() + w.slice(1)).join(' ');
 export const fmtDT = (iso: string) => new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
 
 export function FeedbackWidget() {
@@ -79,7 +76,7 @@ export function FeedbackWidget() {
   const panelEl = (
     <section className={`fbk-panel ${win ? 'win' : ''}`} aria-label="Feedback" style={win ? { left: win.x, top: win.y, width: win.w, height: win.h } : undefined}>
       <header onPointerDown={(e) => gdown('move', e)} onPointerMove={(e) => gmove(e)} onPointerUp={() => gup()} className={win ? 'drag' : ''}><b>Feedback</b><span>
-        {email ? <button type="button" className="fbk-who" onClick={() => setLo(lo ? 0 : 1)} title="Opciones de sesión" aria-expanded={lo > 0}><b>{nameOf(email)}</b><small>{email}</small></button> : null}
+        {email ? <button type="button" className="fbk-who" onClick={() => setLo(lo ? 0 : 1)} title="Opciones de sesión" aria-expanded={lo > 0}><span>{email}</span></button> : null}
         <button type="button" className="fbk-x" onClick={toggleWin} aria-label={win ? 'Volver al panel normal' : 'Agrandar (ventana flotante)'} title={win ? 'Panel normal' : 'Ventana flotante'}>{win ? '❐' : '⤢'}</button>
         <button type="button" className="fbk-x" onClick={() => toggle(false)} aria-label="Minimizar">–</button></span></header>
       {lo > 0 && email && (<div className="fbk-lo" role="group" aria-label="Sesión">{lo === 1 ? <button type="button" className="fbk-b" onClick={() => setLo(2)}>Cerrar sesión</button> : (<><span>¿Querés cerrar sesión?</span><button type="button" className="fbk-b pri" onClick={logout}>Sí</button><button type="button" className="fbk-b" onClick={() => setLo(0)}>No</button></>)}</div>)}
@@ -99,7 +96,7 @@ export function FeedbackWidget() {
             <li key={t.id} className={`fbk-th ${sel === t.id ? 'sel' : ''}`}>
               <div className="fbk-mc" onClick={() => { setSel(t.id); goTo(t.id); }}>
                 <p className="fbk-mh"><i>{t.num}</i><time>{fmtDT(c.created_at)}{c.edited_at ? ' · editado' : ''}</time></p>
-                {editC === c.id ? <div onClick={(e) => e.stopPropagation()}><Composer initial={c.body} audio={false} rows={2} label="Guardar" speechLang={SPEECH[lang] ?? 'es-AR'} onSubmit={edit(c.id)} onCancel={() => setEditC(null)} /></div> : <p className="fbk-tx">{c.body}</p>}
+                {editC === c.id ? <div onClick={(e) => e.stopPropagation()}><Composer initial={c.body} rows={2} label="Guardar" onSubmit={edit(c.id)} onCancel={() => setEditC(null)} /></div> : <p className="fbk-tx">{c.body}</p>}
                 {noMark(t) && editC !== c.id && <p className="fbk-warn">Marca no visible ahora: {t.sel ? 'el elemento está oculto (colapsable, slide o menú) o cambió.' : `se creó en vista ${BN[t.bucket]}.`}</p>}
                 {editC !== c.id && (delC === c.id ? <span className="fbk-acts" onClick={(e) => e.stopPropagation()}>¿Eliminar? <button type="button" className="fbk-lnk" onClick={() => del(c.id)}>Sí</button> · <button type="button" className="fbk-lnk" onClick={() => setDelC(null)}>No</button></span>
                   : <span className="fbk-acts" onClick={(e) => e.stopPropagation()}><button type="button" className="fbk-lnk" onClick={() => setEditC(c.id)}>Editar</button><button type="button" className="fbk-lnk" onClick={() => setDelC(c.id)}>Eliminar</button></span>)}
@@ -122,7 +119,7 @@ export function FeedbackWidget() {
       </div>
       {draft && (
         <div className="fbk-pop" style={{ left: Math.min(Math.max(8, draft.x + 14), Math.max(8, document.documentElement.clientWidth - 304)), top: draft.y + 14 }}>
-          <Composer autoFocus audio={false} speechLang={SPEECH[lang] ?? 'es-AR'} onSubmit={send} onCancel={() => setDraft(null)} />
+          <Composer autoFocus onSubmit={send} onCancel={() => setDraft(null)} />
         </div>
       )}
       {!panel ? (

@@ -1107,14 +1107,14 @@ insert into why_items (id, title, body, orden) values
 on conflict do nothing;
 
 insert into differentiators (id, title, body, orden) values
-  ('5179e3c4-2910-57ad-a151-9b0a4d68115d', '{"es":"Plug and Play"}'::jsonb, '{"es":"Integrá aplicaciones y funcionalidades preconfiguradas con NetSuite sin desarrollar desde cero. Hay conectores con bancos y pagos, e-commerce y marketplaces, logística, WMS y CRM. Resultado: puesta en marcha más rápida, menos dependencia de TI y sin silos de datos."}'::jsonb, 0),
+  ('5179e3c4-2910-57ad-a151-9b0a4d68115d', '{"es":"Plug and Play"}'::jsonb, '{"es":"Aplicaciones y funcionalidades preconfiguradas integradas a NetSuite."}'::jsonb, 0),
   ('ffee8f6d-b752-5f67-a8cc-9ec3ca46d8cb', '{"es":"Negocio y tecnología"}'::jsonb, '{"es":"Conocimiento funcional y técnico combinado con entendimiento de negocio."}'::jsonb, 1),
-  ('04004371-2223-5964-a332-eaaa1a107b5e', '{"es":"Operación multipaís"}'::jsonb, '{"es":"Acompañamos a empresas que operan en distintos mercados con un solo interlocutor. Nuestras localizaciones incorporan los requisitos fiscales de cada país para cumplir con la normativa local."}'::jsonb, 2),
-  ('9181d66f-15d8-53f9-ad77-f83c6834ee89', '{"es":"Localizaciones"}'::jsonb, '{"es":"Adaptación a la realidad de cada mercado."}'::jsonb, 3),
-  ('5c0b325b-8305-5b10-a0ce-0468ae8cc6a0', '{"es":"Servicio de punta a punta"}'::jsonb, '{"es":"Continuidad después de implementar."}'::jsonb, 4),
-  ('f3059680-9029-58f8-a2f4-b8e69f7fb6c5', '{"es":"Productos e integraciones complementarias"}'::jsonb, '{"es":"NetSuite cubre la gestión de base. Tekiio suma productos propios e integraciones, como Xtract para facturas de proveedores y la Suite Hospitality para Oracle Hospitality y Restaurant Suite."}'::jsonb, 5),
-  ('d20709a0-23c2-5e3b-ac90-72f2b60261fe', '{"es":"Equipos multiculturales"}'::jsonb, '{"es":"Soporte multilingüe."}'::jsonb, 6),
-  ('f7b4f9cb-2058-5763-a48c-3c3fd1fb01cc', '{"es":"Trayectoria NetSuite"}'::jsonb, '{"es":"Experiencia dentro del ecosistema NetSuite."}'::jsonb, 7)
+  ('04004371-2223-5964-a332-eaaa1a107b5e', '{"es":"Operación multipaís"}'::jsonb, '{"es":"Acompañamiento a empresas que operan en distintos mercados con un solo interlocutor."}'::jsonb, 2),
+  ('9181d66f-15d8-53f9-ad77-f83c6834ee89', '{"es":"Localizaciones"}'::jsonb, '{"es":"Adaptación de NetSuite a la realidad fiscal de cada mercado."}'::jsonb, 3),
+  ('5c0b325b-8305-5b10-a0ce-0468ae8cc6a0', '{"es":"Servicio de punta a punta"}'::jsonb, '{"es":"Acompañamiento continuo, también después de implementar."}'::jsonb, 4),
+  ('f3059680-9029-58f8-a2f4-b8e69f7fb6c5', '{"es":"Productos e integraciones complementarias"}'::jsonb, '{"es":"Productos propios e integraciones que complementan la gestión de base de NetSuite."}'::jsonb, 5),
+  ('d20709a0-23c2-5e3b-ac90-72f2b60261fe', '{"es":"Equipos multiculturales"}'::jsonb, '{"es":"Equipos multiculturales con soporte multilingüe."}'::jsonb, 6),
+  ('f7b4f9cb-2058-5763-a48c-3c3fd1fb01cc', '{"es":"Trayectoria NetSuite"}'::jsonb, '{"es":"Más de 20 años de experiencia dentro del ecosistema NetSuite."}'::jsonb, 7)
 on conflict do nothing;
 
 insert into cases (id, content_id, code, name, industry_label, employees, region_label, solution_summary, search_keywords, logo_id, logo_height, image_id, home_featured, home_order, home_tagline, home_image_id, home_logo_id, intro, result, cta_title, detail_pending, orden) values
