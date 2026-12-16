@@ -54,7 +54,7 @@ export default async function QuienesSomos({ params }: { params: Promise<{ lang:
         <MetricsPanels metrics={orderMetrics(metrics)} embedded />
       </div></div>
       <div className="ab-s"><div className="ab-in"><div className="ab-pn" data-rv>
-        <img className="bg" src={img('/_blob/82684e293e01e713ef5809a94f583620')} alt="" aria-hidden="true" /><span className="veil" aria-hidden="true" />
+        <img className="bg" src={'/img/presencia-global.webp'} alt="" aria-hidden="true" /><span className="veil" aria-hidden="true" />
         <div className="tp"><h2>Presencia <span>global</span>, en todas las regiones</h2><p>Equipos locales que conocen la regulación, el idioma y la operación de cada mercado.</p></div>
         <ul className="fls">{ISO.map((iso, i) => { const g = globe.find((x) => x[0] === iso)!; return (<li key={iso} style={d(i * 70)}><img className="fl44" src={FL[iso]} alt="" aria-hidden="true" /><span><b>{g[1]}</b><small>{g[2]}</small></span></li>); })}</ul>
       </div></div></div>

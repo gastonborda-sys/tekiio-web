@@ -196,3 +196,7 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 .ind-head,.casos-head{gap:var(--sp)}
 .poty-c{margin-bottom:var(--sp)}
 @media(min-width:1280px){.idt{gap:var(--spb)}}
+
+/* Presencia global: foto nueva de Deployday (equipo en oficina); el velo se aclara a la derecha para que se vea la gente */
+.ab-pn .bg{object-position:72% 50%}
+.ab-pn .veil{background:linear-gradient(90deg,rgba(12,17,35,.84) 0%,rgba(12,17,35,.55) 45%,rgba(12,17,35,.08) 100%),linear-gradient(180deg,rgba(12,17,35,.1) 0%,rgba(12,17,35,0) 45%,rgba(12,17,35,.82) 100%)}
