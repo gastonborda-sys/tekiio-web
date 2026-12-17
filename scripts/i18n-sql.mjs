@@ -11,7 +11,7 @@ for (const [k, v] of Object.entries(T)) {
 }
 const stmts = [];
 for (const [g, rows] of groups) {
-  const [table, col] = g.split('|'); const pk = table === 'countries' ? 'iso' : 'id';
+  const [table, col] = g.split('|'); const pk = ({ countries: 'iso', solution_details: 'solution_id', cookie_categories: 'key' })[table] ?? 'id';
   for (let i = 0; i < rows.length; i += 60) {
     const part = rows.slice(i, i + 60);
     stmts.push(`update ${table} t set ${col} = t.${col} || v.j from (values\n${part.map(([id, j]) => `  (${q(id)}, ${q(j)}::jsonb)`).join(',\n')}\n) as v(id, j) where t.${pk}::text = v.id;`);

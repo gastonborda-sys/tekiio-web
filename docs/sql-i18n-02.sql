@@ -473,19 +473,19 @@ update cookie_categories t set title = t.title || v.j from (values
   ('essential', '{"en":"Essential","pt":"Essenciais"}'::jsonb),
   ('analytics', '{"en":"Analytics","pt":"Analíticos"}'::jsonb),
   ('marketing', '{"en":"Marketing","pt":"Marketing"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.key::text = v.id;
 
 update cookie_categories t set banner_desc = t.banner_desc || v.j from (values
   ('essential', '{"en":"Necessary for the site to work. Always active.","pt":"Necessários para o funcionamento do site. Sempre ativos."}'::jsonb),
   ('analytics', '{"en":"They help us understand how the site is used and improve it.","pt":"Ajudam-nos a entender como o site é usado e a melhorá-lo."}'::jsonb),
   ('marketing', '{"en":"They measure campaigns and personalize Tekiio content.","pt":"Medem campanhas e personalizam conteúdos da Tekiio."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.key::text = v.id;
 
 update cookie_categories t set policy_desc = t.policy_desc || v.j from (values
   ('essential', '{"en":"Necessary for the site to work: navigation, security, language and the record of your cookie preferences. They cannot be disabled.","pt":"Necessários para o funcionamento do site: navegação, segurança, idioma e o registro das suas preferências de cookies. Não podem ser desativados."}'::jsonb),
   ('analytics', '{"en":"They help us understand how the site is used (pages visited, time spent, traffic source) to improve its content and performance. Data is analyzed in aggregate form.","pt":"Ajudam-nos a conhecer como o site é usado (páginas visitadas, tempo de permanência, origem do tráfego) para melhorar seu conteúdo e desempenho. Os dados são analisados de forma agregada."}'::jsonb),
   ('marketing', '{"en":"They allow us to measure the effectiveness of our campaigns and show you more relevant Tekiio content on other sites and platforms.","pt":"Permitem medir a eficácia das nossas campanhas e mostrar a você conteúdos da Tekiio mais relevantes em outros sites e plataformas."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.key::text = v.id;
 
 update form_reasons t set label = t.label || v.j from (values
   ('e0526487-364f-5104-aab0-65c60c884a6d', '{"en":"ERP","pt":"ERP"}'::jsonb),

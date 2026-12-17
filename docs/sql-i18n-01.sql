@@ -440,7 +440,7 @@ update solution_details t set kicker = t.kicker || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"Specialized solutions · Oracle NetSuite","pt":"Soluções especializadas · Oracle NetSuite"}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"Specialized solutions · Oracle NetSuite","pt":"Soluções especializadas · Oracle NetSuite"}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"Specialized solutions · Tekiio product","pt":"Soluções especializadas · Produto Tekiio"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set title = t.title || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"Argentina tax localization for Oracle NetSuite","pt":"Localização fiscal da Argentina para Oracle NetSuite"}'::jsonb),
@@ -463,7 +463,7 @@ update solution_details t set title = t.title || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"NetSuite platform","pt":"Plataforma NetSuite"}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"Artificial intelligence in Oracle NetSuite","pt":"Inteligência artificial no Oracle NetSuite"}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"Suite Hospitality","pt":"Suite Hospitality"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set descr = t.descr || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"E-invoicing with ARCA, withholdings, perceptions and the Digital VAT Ledger from NetSuite.","pt":"Faturamento eletrônico junto à ARCA, retenções, percepções e Livro IVA Digital a partir do NetSuite."}'::jsonb),
@@ -486,7 +486,7 @@ update solution_details t set descr = t.descr || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"Extend and adapt NetSuite with configurations, automations and integrations.","pt":"Estenda e adapte o NetSuite com configurações, automações e integrações."}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"Explore AI capabilities relevant to tasks and processes already covered in NetSuite.","pt":"Explore capacidades de IA pertinentes para tarefas e processos já contemplados no NetSuite."}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"Connect Oracle NetSuite with Oracle Hospitality and Restaurant Suite systems to integrate operational and financial information for hotels and restaurants.","pt":"Conecte o Oracle NetSuite aos sistemas Oracle Hospitality e Restaurant Suite para integrar informações operacionais e financeiras de hotéis e restaurantes."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set value_title = t.value_title || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"Adapt NetSuite to each country''s regulations","pt":"Adapte o NetSuite à regulamentação de cada país"}'::jsonb),
@@ -509,7 +509,7 @@ update solution_details t set value_title = t.value_title || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"SuiteCloud: the foundation for adapting NetSuite","pt":"SuiteCloud: a base para adaptar o NetSuite"}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"AI applied to processes you already have","pt":"IA aplicada a processos que você já tem"}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"Hotel and restaurant operations inside NetSuite","pt":"Operação hoteleira e gastronômica dentro do NetSuite"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set value_text = t.value_text || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"Tekiio''s localizations bring the tax and accounting requirements of each market into Oracle NetSuite processes. Depending on the country, they automate tax calculation, manage documents and generate tax ledgers and reports from the ERP.","pt":"As localizações da Tekiio incorporam os requisitos tributários e contábeis de cada mercado aos processos do Oracle NetSuite. Conforme o país, automatizam o cálculo de impostos, gerenciam documentos fiscais e geram livros e relatórios fiscais a partir do ERP."}'::jsonb),
@@ -532,7 +532,7 @@ update solution_details t set value_text = t.value_text || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"We customize, extend and integrate NetSuite according to each company''s processes.","pt":"Personalizamos, estendemos e integramos o NetSuite conforme os processos de cada empresa."}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"Vendor artificial intelligence capabilities. We assess with you which ones apply to your processes.","pt":"Capacidades de inteligência artificial do fabricante. Avaliamos com você quais se aplicam aos seus processos."}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"A Tekiio integration that consolidates administrative and operational information. It is not a POS of its own and does not replace the functions of the connected systems.","pt":"Uma integração da Tekiio que consolida informações administrativas e operacionais. Não é um POS próprio nem substitui as funções dos sistemas conectados."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set cards_title = t.cards_title || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"What''s included in Argentina","pt":"O que inclui na Argentina"}'::jsonb),
@@ -542,7 +542,7 @@ update solution_details t set cards_title = t.cards_title || v.j from (values
   ('2211f9ba-7d8e-5ded-a2f6-1a2502acbe13', '{"en":"What''s included in Panama","pt":"O que inclui no Panamá"}'::jsonb),
   ('53b31dc3-6a9f-59bb-af2a-5ce28f6c02af', '{"en":"What''s included in Paraguay","pt":"O que inclui no Paraguai"}'::jsonb),
   ('360dcfda-d8ca-5fb7-a5c4-93486ef5b731', '{"en":"What''s included in Uruguay","pt":"O que inclui no Uruguai"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set fin_a = t.fin_a || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"Do you operate","pt":"Você opera"}'::jsonb),
@@ -565,7 +565,7 @@ update solution_details t set fin_a = t.fin_a || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"Tell us","pt":"Conte-nos"}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"Tell us","pt":"Conte-nos"}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"Tell us","pt":"Conte-nos"}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set fin_b = t.fin_b || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"in Argentina?","pt":"na Argentina?"}'::jsonb),
@@ -588,7 +588,7 @@ update solution_details t set fin_b = t.fin_b || v.j from (values
   ('98769b80-a0a3-5103-a1bd-83b4bb4b48c8', '{"en":"what you need to solve.","pt":"o que você precisa resolver."}'::jsonb),
   ('267d1c5e-13c7-5228-a5b9-79baa565c4fc', '{"en":"what you need to solve.","pt":"o que você precisa resolver."}'::jsonb),
   ('1fa415d1-3e3d-5307-a898-b7654c1d9a50', '{"en":"what you need to solve.","pt":"o que você precisa resolver."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_details t set fin_text = t.fin_text || v.j from (values
   ('a07059e2-eac2-5388-a42c-50850fdded53', '{"en":"We''ll show you how the localization works in your NetSuite account.","pt":"Mostramos como a localização funciona na sua conta do NetSuite."}'::jsonb),
@@ -598,7 +598,7 @@ update solution_details t set fin_text = t.fin_text || v.j from (values
   ('2211f9ba-7d8e-5ded-a2f6-1a2502acbe13', '{"en":"We''ll show you how the localization works in your NetSuite account.","pt":"Mostramos como a localização funciona na sua conta do NetSuite."}'::jsonb),
   ('53b31dc3-6a9f-59bb-af2a-5ce28f6c02af', '{"en":"We''ll show you how the localization works in your NetSuite account.","pt":"Mostramos como a localização funciona na sua conta do NetSuite."}'::jsonb),
   ('360dcfda-d8ca-5fb7-a5c4-93486ef5b731', '{"en":"We''ll show you how the localization works in your NetSuite account.","pt":"Mostramos como a localização funciona na sua conta do NetSuite."}'::jsonb)
-) as v(id, j) where t.id::text = v.id;
+) as v(id, j) where t.solution_id::text = v.id;
 
 update solution_blocks t set title = t.title || v.j from (values
   ('c6b82dae-45f0-5f52-a948-94da806c2dec', '{"en":"What every localization covers","pt":"O que toda localização cobre"}'::jsonb),
