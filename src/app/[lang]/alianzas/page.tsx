@@ -18,7 +18,7 @@ export default async function Alianzas({ params }: { params: Promise<{ lang: str
   const tl = (s: string) => tu(lang, s); if (!isLang(lang)) notFound();
   return (
     <section className="pgx pg" aria-labelledby="aln-t">
-      <PageHero id="aln-t" eyebrow={tl("Alianzas")} a={tl("Alianzas")} b={tl("que suman")} sub={SUB} image={img('/_blob/d313408a8614f8942d5280f9328f5f75')} />
+      <PageHero id="aln-t" eyebrow={tl("Alianzas")} a={tl("Alianzas")} b={tl("que suman")} sub={tl(SUB)} image={img('/_blob/d313408a8614f8942d5280f9328f5f75')} />
       <div className="pgx-wrap">{DEMO_ALIANZAS && <p className="pgx-note">{tl("Contenido de muestra. Se reemplaza con las alianzas reales de Tekiio.")}</p>}<CardsGrid items={ITEMS.map((c) => ({ ...c, title: c.title.replace('Aliado demo', tl('Aliado demo')), tag: c.tag && tl(c.tag), text: c.text && tl(c.text) }))} lang={lang} /></div>
       <CtaBand lang={lang} a={tl("¿Querés ser")} b={tl("parte de nuestra red?")} text={tl("Contanos y evaluamos cómo trabajar juntos.")} />
     </section>

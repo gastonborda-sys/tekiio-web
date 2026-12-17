@@ -20,7 +20,7 @@ export default async function Productos({ params }: { params: Promise<{ lang: st
   const tl = (s: string) => tu(lang, s); if (!isLang(lang)) notFound();
   return (
     <section className="pgx pg" aria-labelledby="prd-t">
-      <PageHero id="prd-t" eyebrow={tl("Productos")} a={tl("Productos")} b={tl("Tekiio")} sub={SUB} image={img('/_blob/d313408a8614f8942d5280f9328f5f75')} />
+      <PageHero id="prd-t" eyebrow={tl("Productos")} a={tl("Productos")} b={tl("Tekiio")} sub={tl(SUB)} image={img('/_blob/d313408a8614f8942d5280f9328f5f75')} />
       <div className="pgx-wrap"><CardsGrid items={ITEMS.map((c) => ({ ...c, title: tl(c.title), tag: c.tag && tl(c.tag), text: c.text && tl(c.text), cta: c.cta && tl(c.cta) }))} lang={lang} /></div>
       <CtaBand lang={lang} a={tl("¿Querés conocer")} b={tl("nuestros productos?")} text={tl("Contanos qué necesitás y armamos la solución para tu operación.")} />
     </section>

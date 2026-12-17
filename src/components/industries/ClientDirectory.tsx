@@ -16,7 +16,7 @@ export function ClientDirectory({ clients }: { clients: Client[] }) {
         <label className="csf-q" htmlFor="cd-q">{tl("Buscar por empresa o industria")}<input id="cd-q" type="search" placeholder={tl("Ej.: pagos, logística, Rappi…")} value={f.q} onChange={set('q')} /></label>
         <label>{tl("Industria")}<select value={f.ind} onChange={set('ind')}><option value="">{tl("Todas")}</option>{o.ind.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
         <label>{tl("Cantidad de empleados")}<select value={f.size} onChange={set('size')}><option value="">{tl("Todos")}</option>{o.size.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
-        <div className="csf-r" style={{ gridColumn: '1/-1' }}><span aria-live="polite">{list.length} {list.length === 1 ? 'empresa' : 'empresas'}</span><button type="button" className="csf-x" onClick={() => setF(EMPTY)}>{tl("Limpiar filtros")}</button></div>
+        <div className="csf-r" style={{ gridColumn: '1/-1' }}><span aria-live="polite">{list.length} {list.length === 1 ? tl('empresa') : tl('empresas')}</span><button type="button" className="csf-x" onClick={() => setF(EMPTY)}>{tl("Limpiar filtros")}</button></div>
       </form>
       <ul className="cdir-g">{list.map((c) => (<li key={c.id}><img className={c.dark ? 'bk' : ''} src={c.logo!} alt={c.name} loading="lazy" /><span>{c.industry}</span></li>))}</ul>
       {list.length === 0 && <p className="vempty">{tl("No encontramos empresas con esos criterios. Probá con otras palabras o limpiá los filtros.")}</p>}
