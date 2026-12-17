@@ -4,6 +4,7 @@ import { useT } from '@/lib/ui';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ContactButton } from '@/components/layout/ContactButton';
 import { img } from '@/lib/content';
+import { WhiteMark } from '@/components/layout/Partners';
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export function ClosingCta({ lang }: { lang: string }) {
   const tl = useT();
@@ -17,7 +18,9 @@ export function ClosingCta({ lang }: { lang: string }) {
         <h2 id="close-t" className="rv" style={d(60)}><span>{tl("Hablemos sobre")}</span><span className="c2">{tl("tu próximo paso")}</span></h2>
         <p className="sub rv" style={d(140)}>{tl("Conocé cómo podemos acompañar a tu organización en cada etapa de su evolución.")}</p>
         <div className="rv" style={d(220)}><ContactButton lang={lang} /></div>
-      </div></div>
+      </div>
+        <WhiteMark />
+      </div>
     </section>
   );
 }

@@ -11,3 +11,7 @@ export function Partners() {
     </div>
   );
 }
+/** Logo Tekiio + Oracle NetSuite en blanco para bandas oscuras (abajo a la derecha, alineado al botón). */
+export function WhiteMark() {
+  return <img className="wmark" src="/brand/lockup-sp.svg" alt="Tekiio, Oracle NetSuite Solution Provider Partner" width={190} height={36} />;
+}

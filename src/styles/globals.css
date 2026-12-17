@@ -200,3 +200,10 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 /* Presencia global: foto nueva de Deployday (equipo en oficina); el velo se aclara a la derecha para que se vea la gente */
 .ab-pn .bg{object-position:72% 50%}
 .ab-pn .veil{background:linear-gradient(90deg,rgba(12,17,35,.84) 0%,rgba(12,17,35,.55) 45%,rgba(12,17,35,.08) 100%),linear-gradient(180deg,rgba(12,17,35,.1) 0%,rgba(12,17,35,0) 45%,rgba(12,17,35,.82) 100%)}
+/* CTA de cierre: tipografía −20 % y logo Tekiio + Oracle NetSuite en blanco, abajo a la derecha, alineado al botón */
+.close h2{font-size:clamp(24px,6.9vw,51px)}
+@media (min-width:768px){.close h2{font-size:clamp(45px,6.7vw,96px)}}
+@media (min-width:1280px){.close h2{font-size:clamp(70px,6.1vw,102px)}}
+.close-in,.vfin-in{position:relative}
+.wmark{display:block;margin-left:auto;height:40px;width:auto;filter:brightness(0) invert(1);margin-top:20px;align-self:flex-end}
+@media (min-width:768px){.close-in>.wmark,.vfin-in>.wmark{position:absolute;right:0;bottom:0;margin:0}}
