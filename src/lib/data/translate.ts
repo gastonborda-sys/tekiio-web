@@ -14,7 +14,7 @@ const SKIP = new Set(['id', 'url', 'target', 'path', 'slug', 'img', 'logo', 'ico
 function walk(v: unknown, lang: string, key?: string): unknown {
   if (typeof v === 'string') return key && SKIP.has(key) ? v : translateStr(lang, v);
   if (Array.isArray(v)) return v.map((x) => walk(x, lang, key));
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'icons' || k === 'syn' || k === 'clients' || k === 'trust' ? x : walk(x, lang, k)]));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'icons' || k === 'syn' || k === 'trust' ? x : k === 'clients' ? (x as Array<Record<string, unknown>>).map((c) => ({ ...c, industry: typeof c.industry === 'string' ? translateStr(lang, c.industry) : c.industry })) : walk(x, lang, k)]));
   return v;
 }
 export function translateData(d: SiteData, lang: Lang | string): SiteData { return IDX[lang] === undefined ? d : (walk(d, lang) as SiteData); }
