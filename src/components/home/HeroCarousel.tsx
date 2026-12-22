@@ -18,11 +18,12 @@ const INTERVAL = 5000; // ref: L2171
 const ARIA: Record<string, string> = { ai: 'inteligencia artificial', map: 'propuesta global y local', photo: 'localizaciones', graph: 'integraciones y evolución' };
 export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['hero'] }) {
   const tl = useT();
-  const [i, setI] = useState(0); const [paused, setPaused] = useState(false); const size = useBtnSize(); const router = useRouter();
+  const [i, setI] = useState(0); const [paused, setPaused] = useState(false); const [hold, setHold] = useState(false); const size = useBtnSize(); const router = useRouter();
   const vids = useRef<(HTMLVideoElement | null)[]>([]); const touch = useRef<{ x: number; y: number } | null>(null);
   const N = hero.length; const go = useCallback((n: number) => setI(((n % N) + N) % N), [N]);
-  useEffect(() => { if (paused) return; const t = setTimeout(() => go(i + 1), INTERVAL); return () => clearTimeout(t); }, [i, go, paused]); // cada cambio reinicia un período completo
+  useEffect(() => { if (paused || hold) return; const t = setTimeout(() => go(i + 1), INTERVAL); return () => clearTimeout(t); }, [i, go, paused, hold]); // cada cambio reinicia un período completo
   useEffect(() => { const f = (e: Event) => { const n = (e as CustomEvent<number>).detail; if (Number.isInteger(n) && n >= 0 && n < N) { setI(n); setPaused(true); } }; addEventListener('tk-hero-goto', f); return () => removeEventListener('tk-hero-goto', f); }, [N]); // feedback: ir al slide de un comentario
+  useEffect(() => { const f = (e: Event) => setHold(!!(e as CustomEvent<boolean>).detail); addEventListener('tk-hero-hold', f); return () => removeEventListener('tk-hero-hold', f); }, []); // feedback: congelar mientras se comenta
   useEffect(() => {
     vids.current.forEach((v, k) => { if (!v) return; try { v.currentTime = 0; } catch {} if (k === i && !document.hidden) v.play().catch(() => {}); else v.pause(); });
   }, [i]);

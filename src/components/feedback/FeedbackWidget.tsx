@@ -60,6 +60,7 @@ export function FeedbackWidget() {
   const goTo = useCallback((id: string) => { const p = placed[id]; setView(id); if (p) window.scrollTo({ top: Math.max(0, p.top - innerHeight * 0.4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setPulse(id); setTimeout(() => setPulse((c) => (c === id ? null : c)), 3200); }, [placed]);
   useEffect(() => { const id = hash.current; if (!id || !threads.length) return; const t = threads.find((x) => x.id === id); if (!t) { hash.current = null; return; } if (t.path !== path) return; setSel(id); const hs = heroSlideOf(t.sel); if (!placed[id] && hs != null && heroSent.current !== id) { heroSent.current = id; showHeroSlide(hs); } if (placed[id]) { hash.current = null; goTo(id); history.replaceState(null, '', location.pathname + location.search); } }, [threads, placed, path, goTo]);
 
+  useEffect(() => { window.dispatchEvent(new CustomEvent('tk-hero-hold', { detail: !!(mode || draft) })); }, [mode, draft]); // el hero se congela mientras se comenta
   const pos = (e: React.PointerEvent) => ({ x: Math.min(document.documentElement.clientWidth, Math.max(0, e.pageX)), y: Math.max(0, e.pageY) });
   const clickCap = (e: React.PointerEvent) => { const p = pos(e); setDraft(p); setMode(false); };
   const send = async (body: string) => { if (!draft) return; const a = anchorAt(draft.x, draft.y); const Wd = document.documentElement.clientWidth;
