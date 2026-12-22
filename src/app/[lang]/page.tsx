@@ -19,5 +19,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const tl = (s: string) => tu(lang, s);
   if (!isLang(lang)) notFound();
   const d = await getSiteData(lang);
-  return (<><h1 className="sr-only home-only">{tl("Tekiio")}</h1><HeroCarousel lang={lang} hero={d.hero} /><MetricsPanels metrics={orderMetrics(d.metrics)} /><TrustMarquee trust={trustLogos(d)} /><IndustriesCarousel lang={lang} industries={d.industries} /><FeaturedCases lang={lang} casos={d.homeCases} /><ClosingCta lang={lang} /></>);
+  const isos = [...new Set(d.clients.filter((c) => c.status === 'activo' && c.scope === 'por_pais' && c.countryStatus !== 'pendiente').flatMap((c) => c.countries.map((x) => x.toUpperCase())))];
+  const byCountry = Object.fromEntries(isos.map((iso) => [iso, trustLogos(d, iso)]));
+  return (<><h1 className="sr-only home-only">{tl("Tekiio")}</h1><HeroCarousel lang={lang} hero={d.hero} /><MetricsPanels metrics={orderMetrics(d.metrics)} /><TrustMarquee trust={trustLogos(d)} byCountry={byCountry} /><IndustriesCarousel lang={lang} industries={d.industries} /><FeaturedCases lang={lang} casos={d.homeCases} /><ClosingCta lang={lang} /></>);
 }
