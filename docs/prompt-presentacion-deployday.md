@@ -6,10 +6,22 @@ Armá una **presentación de avance del nuevo sitio web de Tekiio para presentar
 - Español, lenguaje simple y de negocio. **Nada técnico**: sin nombres de tecnologías, tests, código ni herramientas internas.
 - Pocas palabras por slide, sin párrafos. Cada ítem empieza con ✔.
 - Solo lo **hecho**. No incluir pendientes, próximos pasos, pedidos ni comentarios del PO, ni cifras inventadas.
-- Estructura: portada, una slide por bloque (3–5 ítems), cierre con el enlace del sitio: https://tekiio-web.vercel.app/es
+- Estructura: portada, **slide 1 «Cambios de la última reunión»** (ver abajo), luego una slide por bloque (3–5 ítems), cierre con el enlace del sitio: https://tekiio-web.vercel.app/es
 - Si usás capturas, que sean del sitio en producción.
 
 **Contenido**
+
+0. **Slide 1 — Cambios de la última reunión** (introducción; no mencionar fecha ni reunión puntual)
+   - ✔ Logo completo Tekiio + Oracle NetSuite Solution Provider Partner en el encabezado
+   - ✔ Menú con desplegables
+   - ✔ Servicios agrupados al desplegar el menú
+   - ✔ Productos agrupados al desplegar el menú
+   - ✔ Industrias agrupadas al desplegar el menú
+   - ✔ Alianzas incorporada al menú, también con desplegable
+   - ✔ Mejor visualización de los indicadores numéricos del inicio
+   - ✔ Logo Tekiio presente en múltiples secciones para reforzar la identidad de marca
+   - ✔ Logos de clientes organizados por país, a medida que se incorporan
+   - ✔ Administrador de logos por país (alta, baja y modificación)
 
 1. **Un sitio completo, listo para mostrar**
    - ✔ Inicio, Servicios, Productos, Industrias, Casos de éxito, Quiénes somos, Alianzas, Contacto y Legales
