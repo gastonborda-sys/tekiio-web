@@ -9,6 +9,8 @@ import { Composer } from './Composer';
 const LS_WIN = 'tk-fb-win', LS_PW = 'tk-fb-pw', LS = 'tk-fb-email', LS_OPEN = 'tk-fb-open';
 const bucketOf = () => (innerWidth < 640 ? 'm' : innerWidth < 1024 ? 't' : 'd') as 'm' | 't' | 'd';
 const BN = { m: 'móvil', t: 'tablet', d: 'escritorio' };
+const ssGet = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const ssSet = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* sin storage */ } };
 const lsGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const lsSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin storage */ } };
 type Draft = { x: number; y: number }; // px de documento
@@ -35,12 +37,12 @@ export function FeedbackWidget() {
   }, [email]);
   const load = useCallback(async () => { try { const q = new URLSearchParams({ email: email ?? '', pw: lsGet(LS_PW) ?? '' }); const r = await fetch(`/api/feedback?${q}`, { cache: 'no-store' }); if (r.ok) setThreads((await r.json()).threads); } catch { /* reintenta */ } }, [email]);
 
-  useEffect(() => { const e = lsGet(LS); setPanel(lsGet(LS_OPEN) !== '0'); setBucket(bucketOf()); try { const w = JSON.parse(lsGet(LS_WIN) ?? 'null') as ({ on?: boolean } & Win) | null; if (w?.on) setWin(clampWin(w)); } catch { /* */ } hash.current = /^#fbk-[0-9a-f-]{36}$/.test(location.hash) ? location.hash.slice(5) : null; if (e) { setEmail(e); fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'login', email: e, pw: lsGet(LS_PW) ?? undefined }) }).then((r) => { if (!r.ok) { try { localStorage.removeItem(LS); } catch { /* */ } setEmail(null); } }).catch(() => {}); } }, []);
+  useEffect(() => { const e = lsGet(LS); setPanel(ssGet(LS_OPEN) !== '0'); setBucket(bucketOf()); try { const w = JSON.parse(lsGet(LS_WIN) ?? 'null') as ({ on?: boolean } & Win) | null; if (w?.on) setWin(clampWin(w)); } catch { /* */ } hash.current = /^#fbk-[0-9a-f-]{36}$/.test(location.hash) ? location.hash.slice(5) : null; if (e) { setEmail(e); fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'login', email: e, pw: lsGet(LS_PW) ?? undefined }) }).then((r) => { if (!r.ok) { try { localStorage.removeItem(LS); } catch { /* */ } setEmail(null); } }).catch(() => {}); } }, []);
   useEffect(() => { if (!email) return; load(); const id = setInterval(load, 15000); const f = () => { if (document.visibilityState === 'visible') load(); }; document.addEventListener('visibilitychange', f); return () => { clearInterval(id); document.removeEventListener('visibilitychange', f); }; }, [email, load]);
   useEffect(() => { const upd = () => { const r = document.body.getBoundingClientRect(); setDocH(Math.ceil(r.height + r.top + window.scrollY)); setBucket(bucketOf()); }; upd(); const ro = new ResizeObserver(upd); ro.observe(document.documentElement); ro.observe(document.body); addEventListener('resize', upd); return () => { ro.disconnect(); removeEventListener('resize', upd); }; }, [path]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMode(false); setDraft(null); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
 
-  const toggle = (v: boolean) => { setPanel(v); lsSet(LS_OPEN, v ? '1' : '0'); };
+  const toggle = (v: boolean) => { setPanel(v); ssSet(LS_OPEN, v ? '1' : '0'); };
   const saveWin = (w: Win | null) => lsSet(LS_WIN, JSON.stringify(w ? { ...w, on: true } : { on: false }));
   const login = async (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const em = String(fd.get('email') ?? '').trim().toLowerCase(); const pw = String(fd.get('pw') ?? ''); setErr(''); lsSet(LS_PW, pw); try { const j = await api('login', {}, em); lsSet(LS, j.email); setEmail(j.email); } catch (x) { setErr(x instanceof Error && x.message === 'clave' ? 'Clave incorrecta.' : 'Ingrese un mail válido.'); } };
   const logout = () => { try { localStorage.removeItem(LS); localStorage.removeItem(LS_PW); } catch { /* */ } setEmail(null); setThreads([]); setLo(0); setView(null); };

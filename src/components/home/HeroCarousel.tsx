@@ -19,15 +19,16 @@ const INTERVAL = 5000; // ref: L2171
 const ARIA: Record<string, string> = { ai: 'inteligencia artificial', map: 'propuesta global y local', photo: 'localizaciones', graph: 'integraciones y evolución' };
 export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['hero'] }) {
   const tl = useT();
-  const [i, setI] = useState(0); const size = useBtnSize(); const router = useRouter();
+  const [i, setI] = useState(0); const [paused, setPaused] = useState(false); const size = useBtnSize(); const router = useRouter();
   const vids = useRef<(HTMLVideoElement | null)[]>([]); const touch = useRef<{ x: number; y: number } | null>(null);
   const N = hero.length; const go = useCallback((n: number) => setI(((n % N) + N) % N), [N]);
-  useEffect(() => { const t = setTimeout(() => go(i + 1), INTERVAL); return () => clearTimeout(t); }, [i, go]); // cada cambio reinicia un período completo
+  useEffect(() => { if (paused) return; const t = setTimeout(() => go(i + 1), INTERVAL); return () => clearTimeout(t); }, [i, go, paused]); // cada cambio reinicia un período completo
   useEffect(() => {
     vids.current.forEach((v, k) => { if (!v) return; try { v.currentTime = 0; } catch {} if (k === i && !document.hidden) v.play().catch(() => {}); else v.pause(); });
   }, [i]);
   return (
-    <section id="hero" className="hero home-only" aria-roledescription={tl("carrusel")} aria-label={tl("Propuesta de Tekiio")}
+    <section id="hero" className="hero home-only" aria-roledescription={tl("carrusel")} aria-label={tl("Propuesta de Tekiio")} data-paused={paused || undefined}
+      onClick={(e) => { if ((e.target as HTMLElement).closest('a,button,input,select,textarea,summary,[role="button"]')) return; setPaused((p) => !p); }}
       onTouchStart={(e) => { const t = e.touches[0]; touch.current = t ? { x: t.clientX, y: t.clientY } : null; }}
       onTouchEnd={(e) => { const t = e.changedTouches[0]; const s = touch.current; touch.current = null; if (!s || !t) return; const dx = t.clientX - s.x, dy = t.clientY - s.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1)); }}>
       <svg className="orbits" viewBox="0 0 760 760" aria-hidden="true" focusable="false"><g fill="none" stroke="#27b7c7" strokeOpacity=".45" strokeWidth="1.2"><circle cx="380" cy="380" r="330" /><circle cx="380" cy="380" r="262" strokeOpacity=".3" /></g><g fill="#27b7c7"><circle cx="86" cy="250" r="7" /><circle cx="640" cy="205" r="6" /><circle cx="560" cy="640" r="5" /></g></svg>
