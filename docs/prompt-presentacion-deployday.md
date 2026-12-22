@@ -1,46 +1,51 @@
 # Prompt para generar la presentación de avance (pegar en una sesión con acceso al sistema de diseño de Deployday)
 
-Armá una **presentación de cierre de avance** del sitio institucional de Tekiio, con el **sistema de diseño de Deployday** y el estilo de nuestras presentaciones habituales (usá como referencia las presentaciones anteriores de Deployday y su design system). Incluí el **logo de Tekiio** (cliente) y el de Deployday (autor).
+Armá una **presentación de avance del nuevo sitio web de Tekiio para presentar al cliente**, con el **sistema de diseño de Deployday** y el estilo de nuestras presentaciones habituales (tomá como referencia las presentaciones anteriores de Deployday). Incluí el logo de Tekiio (cliente) y el de Deployday (autor).
 
 **Reglas**
-- Español, directa, pocas palabras por slide, sin párrafos.
-- Solo lo **hecho**: lista con ✔. No incluir pendientes, backlog, comentarios ni pedidos del PO, ni cifras inventadas.
-- Una slide de portada, una por bloque (3–5 ítems con ✔ por slide) y una de cierre con el enlace: https://tekiio-web.vercel.app/es
-- Si aparecen capturas, usar las de `reference/screens` o del sitio en producción.
+- Español, lenguaje simple y de negocio. **Nada técnico**: sin nombres de tecnologías, tests, código ni herramientas internas.
+- Pocas palabras por slide, sin párrafos. Cada ítem empieza con ✔.
+- Solo lo **hecho**. No incluir pendientes, próximos pasos, pedidos ni comentarios del PO, ni cifras inventadas.
+- Estructura: portada, una slide por bloque (3–5 ítems), cierre con el enlace del sitio: https://tekiio-web.vercel.app/es
+- Si usás capturas, que sean del sitio en producción.
 
-**Contenido (todo entregado y verificado en producción)**
+**Contenido**
 
-1. **Base técnica**
-   - ✔ Sitio en Next.js (SSG + ISR) sobre Vercel, con Supabase (base, auth, storage)
-   - ✔ Código en GitHub con CI: lint, typecheck, tests y Lighthouse
-   - ✔ 94 pruebas automáticas verdes (visual, layout, títulos y accesibilidad)
+1. **Un sitio completo, listo para mostrar**
+   - ✔ Inicio, Servicios, Productos, Industrias, Casos de éxito, Quiénes somos, Alianzas, Contacto y Legales
+   - ✔ Buscador y menú con todas las secciones
+   - ✔ Se ve bien en celular, tablet y computadora
 
-2. **Páginas y diseño**
-   - ✔ Home: hero animado con 4 slides, métricas, logos, industrias, casos y cierre
-   - ✔ Servicios (localizaciones y soluciones), Productos, Industrias, Casos de éxito, Quiénes somos, Alianzas, Contacto y Legales
-   - ✔ Header con mega-menú, buscador, pie, banner de cookies y página 404
-   - ✔ Diseño mobile first, íconos y banderas en SVG, animaciones con respeto a `prefers-reduced-motion`
-   - ✔ Logo Tekiio a un color en heros y bandas de llamado a la acción
-   - ✔ Directorio de clientes con búsqueda y filtros por industria y empleados
+2. **Una marca Tekiio consistente**
+   - ✔ Colores, tipografías e íconos de la marca en todas las páginas
+   - ✔ Banderas e íconos nítidos en cualquier pantalla
+   - ✔ Animaciones suaves que se desactivan si el usuario lo prefiere
+   - ✔ Presencia de Tekiio y Oracle NetSuite Solution Provider Partner en el encabezado y el pie de página
+   - ✔ Logo de Tekiio en un solo color sobre las portadas y los llamados a la acción de cada sección
 
-3. **Multi-idioma**
-   - ✔ Español, inglés y portugués (BR) con selector de idioma
-   - ✔ Contenido e interfaz traducidos y cargados en la base
-   - ✔ Rutas por idioma, `hreflang` y sitemap por idioma
+3. **Mensaje comercial claro**
+   - ✔ Portada del inicio con cuatro mensajes: inteligencia artificial, propuesta global y local, localizaciones y alcance de Tekiio
+   - ✔ Indicadores clave de Tekiio en el inicio y en Quiénes somos
+   - ✔ Reconocimiento Oracle NetSuite Partner of the Year LATAM 2025
+   - ✔ Casos de éxito, industrias y directorio de clientes con búsqueda y filtros
 
-4. **Contenido y administración**
-   - ✔ Contenido en base de datos, no en el código
-   - ✔ Panel admin: acceso, leads y contenidos
-   - ✔ ABM de logos de clientes con filtro por país
-   - ✔ Formulario de contacto con consentimiento, ruteo por país y protección anti-spam
+4. **Tres idiomas**
+   - ✔ Español, inglés y portugués, con selector de idioma
+   - ✔ Todo el contenido y los menús traducidos
+   - ✔ Cada idioma con su propia dirección, para que los buscadores lo encuentren
 
-5. **SEO, analítica y accesibilidad**
-   - ✔ Metadata, canonical, Open Graph y JSON-LD en cada ruta
-   - ✔ `llms.txt` y `robots` listos
-   - ✔ GA4/GTM con consentimiento de cookies (Consent Mode v2)
-   - ✔ Accesibilidad WCAG 2.2 AA verificada
+5. **Contacto y generación de oportunidades**
+   - ✔ Formulario de contacto con consentimiento de privacidad
+   - ✔ Cada consulta se deriva al equipo del país correspondiente
+   - ✔ Protección contra mensajes no deseados
+   - ✔ Aviso de cookies y medición de visitas respetando la elección del usuario
 
-6. **Herramienta de feedback (Deployday)**
-   - ✔ Comentarios anclados a cada elemento de la página, con estado resuelto
-   - ✔ Funciona sobre el carrusel del hero: el comentario queda en el slide correcto
-   - ✔ Acceso solo para dominios autorizados de Tekiio y Deployday
+6. **Fácil de encontrar y de usar**
+   - ✔ Preparado para aparecer bien en Google y en buscadores con inteligencia artificial
+   - ✔ Vista previa cuidada al compartir los enlaces en redes
+   - ✔ Accesible para personas con distintas capacidades: buen contraste, navegación con teclado y lectores de pantalla
+   - ✔ Carga rápida y página de error amigable
+
+7. **Contenido administrable**
+   - ✔ Textos e imágenes guardados en una base de datos, listos para editar sin tocar el diseño
+   - ✔ Panel de administración con acceso seguro, consultas recibidas y carga de logos de clientes
