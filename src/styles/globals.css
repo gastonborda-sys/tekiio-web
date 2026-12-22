@@ -58,7 +58,7 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
   .cell.on .mx>div>div{flex-direction:row!important;align-items:center!important;gap:calc(var(--c)*.22)}
   .c-body{container-type:inline-size}
   /* etiqueta en UNA línea: el tamaño se ajusta al ancho disponible (panel − cifra − aire), con tope en .5c */
-  .cell.on .mx>div>div>p:nth-of-type(2){font-size:clamp(11px,calc((100cqw - 32px - var(--c)*.6*var(--nc) - var(--c)*.22) / (var(--ll)*.64)),calc(var(--c)*.5))!important;line-height:1.05!important;margin:0!important;white-space:nowrap}
+  .cell.on .mx>div>div>p:nth-of-type(2){font-size:clamp(11px,var(--lsz,calc((100cqw - 32px - var(--c)*.6*var(--nc) - var(--c)*.22) / (var(--ll)*.64))),calc(var(--c)*.5))!important;line-height:1.05!important;margin:0!important;white-space:nowrap}
   .cell.on .mx>div>div>span[aria-hidden="true"]{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.c-desc{transition:none}}
@@ -230,7 +230,7 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
   .copy-in{gap:14px}
   .t{font-size:30px}
   .lead{font-size:15px;line-height:1.4}
-  .s3-flags{padding:10px 12px;gap:8px}.s3-logo{height:26px}.s3-flags li img{width:28px;height:28px}.s3-flags ul{gap:6px}
+  .s3-flags{padding:8px 12px;gap:8px}.s3-logo{height:26px}.s3-flags li img{width:28px;height:28px}.s3-flags ul{gap:6px}
   .media{height:128px}
   .graph{top:6px;width:116px;height:116px;margin-left:-58px}.graph svg{width:232px;margin:-12px 0 0 -58px}
   .copy{margin-top:-28px;padding-bottom:44px}.controls-wrap{position:absolute;left:0;right:0;bottom:0}.controls{padding-bottom:14px}.copy{padding-bottom:62px}.copy-in{gap:12px}.t{font-size:28px}.lead{font-size:14px}
@@ -266,3 +266,9 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
   .slide .s3-flags{position:absolute;top:-86px;right:12px;z-index:4;padding:8px 10px;gap:6px;width:auto;max-width:calc(100% - 24px)}
   .s3-logo{height:20px}.s3-flags li img{width:22px;height:22px}.s3-flags ul{gap:4px;flex-wrap:nowrap}
 }
+
+@media(max-width:1023px){
+  .slide .s3-flags{flex-direction:row;align-items:center;top:-70px;gap:8px;padding:6px 10px}
+  .s3-logo{height:17px}.s3-flags li img{width:19px;height:19px}.s3-flags ul{gap:3px}
+}
+@media(max-width:1023px){.ai-hub{left:auto;right:6px;width:62%;height:100%;opacity:1}}
