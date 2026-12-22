@@ -215,3 +215,7 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 @media (min-width:768px){.ct-hero{min-height:0}}
 /* Pie: menú en 2 columnas (4 + 3) */
 .ftr-2c{display:grid!important;grid-auto-flow:column;column-gap:32px}
+.s3-logo{display:block;height:36px;width:auto}
+/* CTA del home: velo navy translúcido de derecha a izquierda detrás del logo (cubre su ancho + un poco y se diluye) */
+.close::after{content:"";position:absolute;top:0;right:0;bottom:0;z-index:1;pointer-events:none;width:calc(var(--gx) + 147px + 56px + 36vw);background:linear-gradient(270deg,rgba(12,17,35,.78) 0,rgba(12,17,35,.78) calc(var(--gx) + 147px + 56px),rgba(12,17,35,.35) calc(var(--gx) + 147px + 56px + 14vw),rgba(12,17,35,0) 100%)}
+@media(max-width:767px){.close::after{top:auto;height:130px;width:100%;background:linear-gradient(0deg,rgba(12,17,35,.78) 0,rgba(12,17,35,.5) 55%,rgba(12,17,35,0) 100%)}}

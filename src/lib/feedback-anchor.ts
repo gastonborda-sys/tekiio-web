@@ -40,3 +40,8 @@ export function place(t: { sel: string | null; ax: number | null; ay: number | n
   if (t.aw != null && t.ah != null) { o.width = Math.round(t.aw * r.width); o.height = Math.round(t.ah * r.height); }
   return o;
 }
+
+/** Índice (0-based) del slide del hero al que está anclado un comentario; null si no es del hero. */
+export const heroSlideOf = (sel: string | null | undefined): number | null => { const m = sel?.match(/^#hero\b.*?article:nth-of-type\((\d+)\)/); return m ? Number(m[1]) - 1 : null; };
+/** Pide al carrusel del hero mostrar un slide (y lo deja en pausa). */
+export const showHeroSlide = (n: number) => window.dispatchEvent(new CustomEvent('tk-hero-goto', { detail: n }));

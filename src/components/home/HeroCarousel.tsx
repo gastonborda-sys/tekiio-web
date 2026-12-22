@@ -10,7 +10,6 @@ import { img } from '@/lib/content';
 import type { SiteData } from '@/lib/data/types';
 import graph from '@/data/hero_graph.json';
 import { HeroGlobe } from './HeroGlobe';
-import { OracleMark } from '@/components/layout/Partners';
 import flagsSvg from '@/data/flags_svg.json';
 const FLAGS = ['AR', 'BR', 'CL', 'CO', 'MX', 'UY', 'ES', 'US'];
 const FL = flagsSvg as Record<string, string>;
@@ -23,6 +22,7 @@ export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['her
   const vids = useRef<(HTMLVideoElement | null)[]>([]); const touch = useRef<{ x: number; y: number } | null>(null);
   const N = hero.length; const go = useCallback((n: number) => setI(((n % N) + N) % N), [N]);
   useEffect(() => { if (paused) return; const t = setTimeout(() => go(i + 1), INTERVAL); return () => clearTimeout(t); }, [i, go, paused]); // cada cambio reinicia un período completo
+  useEffect(() => { const f = (e: Event) => { const n = (e as CustomEvent<number>).detail; if (Number.isInteger(n) && n >= 0 && n < N) { setI(n); setPaused(true); } }; addEventListener('tk-hero-goto', f); return () => removeEventListener('tk-hero-goto', f); }, [N]); // feedback: ir al slide de un comentario
   useEffect(() => {
     vids.current.forEach((v, k) => { if (!v) return; try { v.currentTime = 0; } catch {} if (k === i && !document.hidden) v.play().catch(() => {}); else v.pause(); });
   }, [i]);
@@ -46,7 +46,7 @@ export function HeroCarousel({ lang, hero }: { lang: string; hero: SiteData['her
               <p className="eyebrow"><span>{s.eyebrow}</span><i className="dash" aria-hidden="true" /></p>
               <h2 className="t"><span className="t1">{s.t1}</span><span className="t2">{s.t2}</span></h2>
               <p className="lead">{s.lead}</p>
-              {s.kind === 'photo' && (<div className="s3-flags"><OracleMark /><ul aria-label={tl("Países con presencia local")}>{FLAGS.map((c) => (<li key={c}><img src={FL[c]} alt={c} width={36} height={36} /></li>))}</ul></div>)}
+              {s.kind === 'photo' && (<div className="s3-flags"><img className="s3-logo" src="/brand/logo-positive-full-color.svg" alt="Tekiio" width={147} height={42} /><ul aria-label={tl("Países con presencia local")}>{FLAGS.map((c) => (<li key={c}><img src={FL[c]} alt={c} width={36} height={36} /></li>))}</ul></div>)}
               <div className="btns ds-btn"><Button size={size} onClick={() => router.push(`/${lang}${s.target}`)}>{s.cta}</Button></div>
             </div></div>
           </article>

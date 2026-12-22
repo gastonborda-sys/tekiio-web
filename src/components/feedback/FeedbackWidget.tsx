@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { FbThread } from '@/lib/feedback';
-import { anchorAt, place, type Placed } from '@/lib/feedback-anchor';
+import { anchorAt, heroSlideOf, place, showHeroSlide, type Placed } from '@/lib/feedback-anchor';
 import { Composer } from './Composer';
 const LS_WIN = 'tk-fb-win', LS_PW = 'tk-fb-pw', LS = 'tk-fb-email', LS_OPEN = 'tk-fb-open';
 const bucketOf = () => (innerWidth < 640 ? 'm' : innerWidth < 1024 ? 't' : 'd') as 'm' | 't' | 'd';
@@ -27,7 +27,7 @@ export function FeedbackWidget() {
   const [email, setEmail] = useState<string | null>(null); const [panel, setPanel] = useState(true); const [win, setWin] = useState<Win | null>(null);
   const [threads, setThreads] = useState<FbThread[]>([]); const [mode, setMode] = useState(false); const [tab, setTab] = useState<'mine' | 'all'>('mine'); const [fPage, setFPage] = useState(''); const [fAuthor, setFAuthor] = useState(''); const [view, setView] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null); const [draft, setDraft] = useState<Draft | null>(null); const [err, setErr] = useState(''); const [dd, setDd] = useState(false); const [lo, setLo] = useState<0 | 1 | 2>(0);
-  const [docH, setDocH] = useState(0); const [bucket, setBucket] = useState<'m' | 't' | 'd'>('d'); const [placed, setPlaced] = useState<Record<string, Placed | null>>({}); const [pulse, setPulse] = useState<string | null>(null);
+  const heroSent = useRef<string | null>(null); const [docH, setDocH] = useState(0); const [bucket, setBucket] = useState<'m' | 't' | 'd'>('d'); const [placed, setPlaced] = useState<Record<string, Placed | null>>({}); const [pulse, setPulse] = useState<string | null>(null);
   const [editC, setEditC] = useState<string | null>(null); const [delC, setDelC] = useState<string | null>(null);
   const gest = useRef<{ m: string; sx: number; sy: number; w0: Win } | null>(null); const hash = useRef<string | null>(null);
 
@@ -58,7 +58,7 @@ export function FeedbackWidget() {
   }, [threads, path, bucket, email]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const goTo = useCallback((id: string) => { const p = placed[id]; setView(id); if (p) window.scrollTo({ top: Math.max(0, p.top - innerHeight * 0.4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setPulse(id); setTimeout(() => setPulse((c) => (c === id ? null : c)), 3200); }, [placed]);
-  useEffect(() => { const id = hash.current; if (!id || !threads.length) return; const t = threads.find((x) => x.id === id); if (!t) { hash.current = null; return; } if (t.path !== path) return; setSel(id); if (placed[id]) { hash.current = null; goTo(id); history.replaceState(null, '', location.pathname + location.search); } }, [threads, placed, path, goTo]);
+  useEffect(() => { const id = hash.current; if (!id || !threads.length) return; const t = threads.find((x) => x.id === id); if (!t) { hash.current = null; return; } if (t.path !== path) return; setSel(id); const hs = heroSlideOf(t.sel); if (!placed[id] && hs != null && heroSent.current !== id) { heroSent.current = id; showHeroSlide(hs); } if (placed[id]) { hash.current = null; goTo(id); history.replaceState(null, '', location.pathname + location.search); } }, [threads, placed, path, goTo]);
 
   const pos = (e: React.PointerEvent) => ({ x: Math.min(document.documentElement.clientWidth, Math.max(0, e.pageX)), y: Math.max(0, e.pageY) });
   const clickCap = (e: React.PointerEvent) => { const p = pos(e); setDraft(p); setMode(false); };
@@ -81,13 +81,13 @@ export function FeedbackWidget() {
   const pages = [...new Set(threads.map((t) => t.path))].sort(); const authors = [...new Set(threads.map((t) => t.comments[0]?.author).filter(Boolean) as string[])].sort();
   const rows = (tab === 'mine' ? threads.filter((t) => t.comments[0]?.author === email) : threads.filter((t) => t.comments[0] && (!fPage || t.path === fPage) && (!fAuthor || t.comments[0].author === fAuthor))).sort(byPath);
   const vt = view ? here.find((t) => t.id === view) : undefined; const vp = vt ? placed[vt.id] : null;
-  const open = (t: FbThread) => { if (t.path === path) { setSel(t.id); goTo(t.id); } else location.assign(`${t.path}#fbk-${t.id}`); };
+  const open = (t: FbThread) => { if (t.path === path) { setSel(t.id); const hs = heroSlideOf(t.sel); if (!placed[t.id] && hs != null) { hash.current = t.id; heroSent.current = t.id; showHeroSlide(hs); } else goTo(t.id); } else location.assign(`${t.path}#fbk-${t.id}`); };
   /** Contenido de un comentario (lista y pop-up): sección, autor, fecha y hora, texto y acciones propias. */
   const cmt = (t: FbThread, pop = false) => { const c = t.comments[0]; if (!c) return null; const own = c.author === email; return (<>
     <p className="fbk-sec">{secOf(t.path)}</p>
     <p className="fbk-mh"><i>{t.num}</i><span className="fbk-au">{c.author}</span><time>{fmtDT(c.created_at)}{c.edited_at ? ' · editado' : ''}</time></p>
     {editC === c.id ? <div onClick={(e) => e.stopPropagation()}><Composer initial={c.body} rows={2} label="Guardar" onSubmit={edit(c.id)} onCancel={() => setEditC(null)} /></div> : <p className="fbk-tx">{c.body}</p>}
-    {!pop && noMark(t) && editC !== c.id && <p className="fbk-warn">Marca no visible ahora: {t.sel ? 'el elemento está oculto (colapsable, slide o menú) o cambió.' : `se creó en vista ${BN[t.bucket]}.`}</p>}
+    {!pop && noMark(t) && heroSlideOf(t.sel) == null && editC !== c.id && <p className="fbk-warn">Marca no visible ahora: {t.sel ? 'el elemento está oculto (colapsable, slide o menú) o cambió.' : `se creó en vista ${BN[t.bucket]}.`}</p>}
     {own && editC !== c.id && (delC === c.id ? <span className="fbk-acts" onClick={(e) => e.stopPropagation()}>¿Eliminar? <button type="button" className="fbk-lnk" onClick={() => del(c.id)}>Sí</button> · <button type="button" className="fbk-lnk" onClick={() => setDelC(null)}>No</button></span>
       : <span className="fbk-acts" onClick={(e) => e.stopPropagation()}><button type="button" className="fbk-lnk" onClick={() => setEditC(c.id)}>Editar</button><button type="button" className="fbk-lnk" onClick={() => setDelC(c.id)}>Eliminar</button></span>)}
   </>); };
