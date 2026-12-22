@@ -1,4 +1,5 @@
 'use client';
+import { BrandMark } from '@/components/layout/Partners';
 import { useT } from '@/lib/ui';
 // ref: Main.dc.html:L1358-L1446 (S1–S8) · lógica solPick/solPickTab/solScroll L2929-L2950 · captura *-soluciones (= solucion-ficha, ficha inline de Argentina)
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
@@ -40,6 +41,7 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
             <div className="ds-btn"><Button size={size} onClick={() => document.getElementById('sol-cat')?.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' })}>{tl("Encontrá tu solución")}</Button></div>
             <div className="ds-btn"><Button variant="secondary" size={size} onClick={contact}>{tl("Hablar con un experto")}</Button></div>
           </div>
+          <BrandMark tone="dark" />
         </div>
       </div>
       <div id="sol-cat" className="sl-cat">
@@ -88,6 +90,7 @@ export function SolutionsView({ lang, initialId, data }: { lang: string; initial
       <div className="sl-fin"><div className="sl-fin-in">
         <h2 data-rv style={d(0)}><span>{tl("Contanos")}</span> {tl("qué necesitás resolver.")}</h2>
         <div className="ds-btn" data-rv style={d(120)}><Button variant="accent" size={size} onClick={contact}>{tl("Hablar con un experto")}</Button></div>
+        <BrandMark tone="light" />
       </div></div>
     </section>
   );

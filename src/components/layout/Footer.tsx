@@ -23,7 +23,7 @@ export function Footer({ lang, nav, social, offices }: { lang: string; nav: Site
           </div>
           <nav className="ftr-links" aria-label={tl("Pie de página")} data-rv style={rv(120)}>
             <h3>{tl("Menú")}</h3>
-            <ul>{nav.footer.filter((l) => l.visible).map((l) => (<li key={l.url}><Link href={withLang(lang, l.url)}>{l.label}</Link></li>))}</ul>
+            <ul className="ftr-2c" style={{ gridTemplateRows: `repeat(${Math.ceil(nav.footer.filter((l) => l.visible).length / 2)}, auto)` }}>{nav.footer.filter((l) => l.visible).map((l) => (<li key={l.url}><Link href={withLang(lang, l.url)}>{l.label}</Link></li>))}</ul>
           </nav>
           <div data-rv style={rv(240)}>
             <h3>{tl("Oficinas")}</h3>

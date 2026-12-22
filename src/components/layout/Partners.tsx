@@ -13,5 +13,9 @@ export function Partners() {
 }
 /** Logo Tekiio + Oracle NetSuite en blanco para bandas oscuras (abajo a la derecha, alineado al botón). */
 export function WhiteMark() {
-  return <img className="wmark" src="/brand/lockup-sp.svg" alt="Tekiio, Oracle NetSuite Solution Provider Partner" width={190} height={36} />;
+  return <BrandMark tone="light" />;
+}
+/** Logotipo Tekiio a un solo color (versión 1 color del design-system): `dark` = carbón #2E4240 (fondos claros), `light` = crema (bandas oscuras). */
+export function BrandMark({ tone, left = false }: { tone: 'dark' | 'light'; left?: boolean }) {
+  return <img className={`tkmark ${left ? 'tk-left' : ''}`} src={tone === 'dark' ? '/brand/logo-1c-carbon.svg' : '/brand/logo-1c-cream.svg'} alt="Tekiio" width={147} height={42} />;
 }

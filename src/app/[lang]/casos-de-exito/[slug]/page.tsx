@@ -7,6 +7,7 @@ import { pageMeta, crumbLd, SITE_URL } from '@/lib/seo';
 import { img, iconUrl } from '@/lib/content';
 import { getSiteData } from '@/lib/data';
 import { caseBySlug, caseImage, caseSlug } from '@/lib/cases';
+import { BrandMark } from '@/components/layout/Partners';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { MoreCases } from '@/components/cases/MoreCases';
 import type { CSSProperties } from 'react';
@@ -25,6 +26,7 @@ export default async function Caso({ params }: { params: Promise<{ lang: string;
         <p className="ct-eb" data-rv style={d(0)}><i aria-hidden="true" /><span>{tl("Caso de éxito")}</span></p>
         <h1 id="cdw-t" data-rv="sweep" style={d(80)}><span>{c.name}</span></h1>
         <p className="ct-sub" data-rv style={d(200)}>{c.sol}</p>
+        <BrandMark tone="dark" />
       </div></div>
       <ul className="cx-kpi">{kpi.map((k) => (<li key={k[1]}><span className="cx-ic" aria-hidden="true"><img src={iconOf(k[0])} alt="" /></span><span><small>{k[1]}</small><b>{k[2]}</b></span></li>))}</ul>
       <div className="cx-wrap">

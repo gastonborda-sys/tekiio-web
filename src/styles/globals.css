@@ -205,5 +205,13 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 @media (min-width:768px){.close h2{font-size:clamp(45px,6.7vw,96px)}}
 @media (min-width:1280px){.close h2{font-size:clamp(70px,6.1vw,102px)}}
 .close-in,.vfin-in{position:relative}
-.wmark{display:block;margin-left:auto;height:40px;width:auto;filter:brightness(0) invert(1);margin-top:20px;align-self:flex-end}
-@media (min-width:768px){.close-in>.wmark,.vfin-in>.wmark{position:absolute;right:0;bottom:0;margin:0}}
+/* Logotipo Tekiio a 1 color (70 % del lockup anterior): carbón en heros claros, crema en bandas oscuras; abajo a la derecha sobre la grilla */
+.tkmark{display:block;height:34px;width:auto;max-width:none!important;margin:20px 0 0 auto;align-self:flex-end}
+.tkmark.tk-left{margin-left:0;align-self:flex-start}
+.ct-in,.idt-hero .wrap,.sl-fin-in{position:relative}
+@media (min-width:768px){.tkmark{height:42px}.close-in>.tkmark,.vfin-in>.tkmark,.ct-in>.tkmark:not(.tk-left),.idt-hero .wrap>.tkmark,.sl-fin-in>.tkmark{position:absolute;right:0;bottom:0;margin:0}}
+/* Heros más bajos (-25 % de relleno vertical) */
+.hx,.ct-hero{padding-top:calc(var(--spb) * .7);padding-bottom:calc(var(--spb) * .7);min-height:0}
+@media (min-width:768px){.ct-hero{min-height:0}}
+/* Pie: menú en 2 columnas (4 + 3) */
+.ftr-2c{display:grid!important;grid-auto-flow:column;column-gap:32px}

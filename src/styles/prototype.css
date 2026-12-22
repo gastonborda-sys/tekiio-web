@@ -417,7 +417,7 @@ button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color
 }
 @media (min-width:1024px){
   .ftr-links a,.ftr-legal a{min-height:32px}
-  .ftr-top{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.9fr)}
+  .ftr-top{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr)}
 }
 @media (min-width:1280px){
   .close{padding:120px 120px}
