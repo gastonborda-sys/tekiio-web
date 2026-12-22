@@ -16,7 +16,7 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
   const tl = useT();
   const router = useRouter(); const size = useBtnSize(); const secRef = useRef<HTMLElement>(null); const vpRef = useRef<HTMLDivElement>(null);
   const [vw, setVw] = useState(1440); const [W, setW] = useState(0); const [ix, setIx] = useState(0); const [hold, setHold] = useState(false);
-  const [inView, setInView] = useState(false); const [seen, setSeen] = useState(false); const [rm, setRm] = useState(false);
+  const [openK, setOpenK] = useState<number | null>(null); const [inView, setInView] = useState(false); const [seen, setSeen] = useState(false); const [rm, setRm] = useState(false);
   useEffect(() => {
     setRm(mm('(prefers-reduced-motion: reduce)'));
     const f = () => { setVw(window.innerWidth); if (vpRef.current?.clientWidth) setW(vpRef.current.clientWidth); }; f(); window.addEventListener('resize', f);
@@ -30,7 +30,7 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
   const Wd = W || Math.min(vw, 1440) - pad; const cw = (Wd - GAP * Math.floor(vis)) / vis; const step = cw + GAP;
   const trackW = ind8.length * cw + (ind8.length - 1) * GAP; const maxTx = Math.max(0, trackW - Wd); const maxIx = Math.ceil(maxTx / step);
   const go = useCallback((d: number) => setIx((cur) => { let n = cur + d; if (n > maxIx) n = 0; if (n < 0) n = maxIx; return n; }), [maxIx]);
-  useEffect(() => { if (rm || !seen || !inView || hold || vw >= 1280) return; const t = setTimeout(() => go(1), EVERY); return () => clearTimeout(t); }, [ix, rm, seen, inView, hold, go, vw]);
+  useEffect(() => { if (rm || !seen || !inView || hold || vw >= 1280 || vw < 768) return; const t = setTimeout(() => go(1), EVERY); return () => clearTimeout(t); }, [ix, rm, seen, inView, hold, go, vw]);
   const tx = Math.min(Math.min(ix, maxIx) * step, maxTx); const pre = !seen && !rm;
   const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
   return (
@@ -49,6 +49,20 @@ export function IndustriesCarousel({ lang, industries: ind8 }: { lang: string; i
             </div>
           </div>
         </div>
+        <ul className="ind-acc" aria-label={tl("Industrias")}>
+          {ind8.map((p, k) => (
+            <li key={p.slug} className={`ind-a ${openK === k ? 'open' : ''}`}>
+              <div className="ia-row">
+                <Link className="ia-link" href={`/${lang}/industrias/${p.slug}`}><span className="ind-disc" aria-hidden="true"><img src={img(p.icon)} alt="" width={42} height={42} /></span><span className="ia-t">{p.label}</span></Link>
+                <button type="button" className="ia-more" aria-expanded={openK === k} aria-controls={`ia-p-${k}`} onClick={() => setOpenK(openK === k ? null : k)}>{openK === k ? tl('Ver menos') : tl('Ver más')}</button>
+              </div>
+              <div id={`ia-p-${k}`} className="ia-panel" role="region" aria-label={p.label}><div className="ia-in">
+                <img src={img(p.img)} alt="" aria-hidden="true" loading="lazy" />
+                {p.sub && <p>{p.sub}</p>}
+              </div></div>
+            </li>
+          ))}
+        </ul>
         <div id="ind-vp" ref={vpRef} className="ind-vp" role="region" aria-roledescription={tl("carrusel")} aria-label={tl("Industrias")}
           onMouseEnter={() => mm('(hover: hover)') && setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false); }}>
           <ul className="ind-list" aria-live={!rm && !hold ? 'off' : 'polite'} style={{ transform: `translateX(${-tx}px)` }}>
