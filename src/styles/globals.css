@@ -219,3 +219,25 @@ a.pgx-card:hover{transform:translateY(-4px);border-color:var(--color-cyan);box-s
 /* CTA del home: velo navy translúcido de derecha a izquierda detrás del logo (cubre su ancho + un poco y se diluye) */
 .close::after{content:"";position:absolute;top:0;right:0;bottom:0;z-index:1;pointer-events:none;width:calc(var(--gx) + 147px + 56px + 36vw);background:linear-gradient(270deg,rgba(12,17,35,.78) 0,rgba(12,17,35,.78) calc(var(--gx) + 147px + 56px),rgba(12,17,35,.35) calc(var(--gx) + 147px + 56px + 14vw),rgba(12,17,35,0) 100%)}
 @media(max-width:767px){.close::after{top:auto;height:130px;width:100%;background:linear-gradient(0deg,rgba(12,17,35,.78) 0,rgba(12,17,35,.5) 55%,rgba(12,17,35,0) 100%)}}
+/* Header móvil/tablet: más alto y con el lockup Tekiio + Oracle NetSuite legible */
+@media(max-width:1023px){.hdr-in{height:84px}.scrim{top:84px}.logo img{height:38px}}
+@media(max-width:380px){.logo img{height:31px}.hdr-in{gap:6px}}
+@media(min-width:640px) and (max-width:1023px){.logo img{height:42px}}
+/* Home en móvil: hero más compacto (se asoman las métricas) e industrias en tarjetas apaisadas */
+@media(max-width:767px){
+  .media{height:150px}
+  .copy{margin-top:-36px;padding-bottom:12px}
+  .copy-in{gap:14px}
+  .t{font-size:30px}
+  .lead{font-size:15px;line-height:1.4}
+  .s3-flags{padding:10px 12px;gap:8px}.s3-logo{height:26px}.s3-flags li img{width:28px;height:28px}.s3-flags ul{gap:6px}
+  .media{height:128px}
+  .graph{top:-8px;width:112px;height:112px;margin-left:-56px}.graph svg{width:224px;margin:-16px 0 0 -56px}
+  .copy{margin-top:-28px;padding-bottom:44px}.controls-wrap{position:absolute;left:0;right:0;bottom:0}.controls{padding-bottom:14px}.copy{padding-bottom:36px}.copy-in{gap:12px}.t{font-size:28px}.lead{font-size:14px}
+}
+@media(max-width:767px){.ind{padding:40px 0 36px}.ind h2{font-size:32px;line-height:1.05}.ind .sub{font-size:17px}.ind-head{gap:12px}}
+@media(max-width:1279px){
+  .ind-c{aspect-ratio:3/2}
+  .ind-disc{width:32px;height:32px}.ind-disc img{width:26px;height:26px}
+  .ind-body{gap:6px;padding:12px 14px}.ind-t{font-size:13px}
+}
